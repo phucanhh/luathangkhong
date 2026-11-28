@@ -388,11 +388,6 @@
               '<span class="slot-q-badge">CÂU ' + qNum + ' / ' + qTotal + '</span>' +
               '<span class="slot-q-topic">' + escapeHtml(q.topic) + '</span>' +
             '</div>' +
-            '<div class="slot-toolbar">' +
-              '<span class="slot-pool-pill" id="slot-pool-pill">Còn lại: ' + pool.length + ' / ' + state.roster.length + ' SV</span>' +
-              '<button class="hud-btn" id="slot-btn-mute" type="button">' + (soundMuted ? 'Bật tiếng' : 'Tắt tiếng') + '</button>' +
-              '<button class="hud-btn" id="slot-btn-settings" type="button">Danh sách lớp (R)</button>' +
-            '</div>' +
           '</div>' +
           '<p class="slot-question-text">' + escapeHtml(q.question) + '</p>' +
         '</div>' +
