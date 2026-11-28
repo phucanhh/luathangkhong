@@ -1675,16 +1675,16 @@ body.hide-card .orbit-hint {
 
 .slot-answer-basis {
   pointer-events: auto;
-  max-width: min(1040px, 86vw);
-  padding: 7px 16px;
-  border-radius: 999px;
-  background: rgba(6, 46, 36, 0.88);
+  max-width: min(1140px, 90vw);
+  padding: 8px 16px;
+  border-radius: 12px;
+  background: rgba(6, 46, 36, 0.92);
   border: 1px solid rgba(52, 211, 153, 0.65);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  font-size: var(--fs-caption);
-  color: #A7F3D0;
+  font-size: clamp(0.84rem, 0.92vw, 0.98rem);
+  color: #D1FAE5;
   line-height: 1.32;
-  text-align: center;
+  text-align: left;
 }
 
 /* Lower Pedestal Console: Slot Machine 3 Reels + Red-Amber Lever */
@@ -2877,6 +2877,17 @@ html[data-theme="light"] .hud-counter-btn {
   .slide-card[data-slide-id="11"] .slide-citation,
   .slide-card[data-slide-id="19"] .slide-citation,
   .slide-card[data-slide-id="21"] .slide-citation { margin-top: 6px; padding-top: 5px; }
+
+  .cockpit-quiz-shell { gap: 4px; }
+  .cockpit-question-arch { padding: 8px 20px 7px; }
+  .slot-question-text { font-size: clamp(0.94rem, 1.08vw, 1.12rem); line-height: 1.24; }
+  .slot-options-grid { gap: 8px; }
+  .slot-option { min-height: 0; padding: 10px 12px; gap: 6px; font-size: clamp(0.84rem, 0.94vw, 0.96rem); line-height: 1.24; }
+  .slot-option-key { width: 26px; height: 26px; font-size: 0.85em; }
+  .cockpit-instrument-gap { min-height: 14px; }
+  .slot-answer-basis { padding: 5px 12px; font-size: 0.78rem; line-height: 1.24; }
+  .cockpit-console { padding: 8px 14px; gap: 6px; }
+  .reel-window { height: 52px; }
 }
 
 @media (max-width: 1366px) {

@@ -106,7 +106,7 @@
     if (id >= 13 && id <= 15) return '4. Mức Xử phạt Vi phạm Tiếng ồn HK';
     if (id >= 16 && id <= 18) return '5. Biện pháp Giảm thiểu Tiếng ồn';
     if (id >= 19 && id <= 22) return '6. Các Vụ kiện Thực tế & Liên hệ Việt Nam';
-    if (id === 23) return 'Tổng kết & Hàng không Xanh';
+    if (id === 23) return 'Kết luận & Kiến nghị';
     if (id === 24) return 'Minigame Ôn tập Pháp lý';
     return '';
   }
@@ -979,7 +979,7 @@
     { title: '3. Tiêu chuẩn Tiếng ồn Từng Loại Máy bay', ids: [10, 11, 12] },
     { title: '4. Mức Xử phạt Vi phạm Tiếng ồn HK', ids: [13, 14, 15] },
     { title: '5. Biện pháp Giảm thiểu Tiếng ồn', ids: [16, 17, 18] },
-    { title: '6. Vụ kiện Thực tế, Tổng kết & Minigame', ids: [19, 20, 21, 22, 23, 24] }
+    { title: '6. Án lệ Thực tế, Kết luận & Minigame', ids: [19, 20, 21, 22, 23, 24] }
   ];
 
   function openSlideDrawer() {
