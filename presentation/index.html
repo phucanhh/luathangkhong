@@ -298,10 +298,29 @@
     </div>
   </dialog>
 
+  <!-- Layer 3F: Full Legal Article Viewer Modal (Per-Slide Complete Statute Text) -->
+  <dialog id="legal-text-modal" class="slide-drawer legal-modal" aria-labelledby="legal-modal-title">
+    <div class="drawer-shell legal-modal-shell">
+      <div class="modal-header legal-modal-header">
+        <div>
+          <span class="legal-modal-kicker">VĂN BẢN ĐIỀU LUẬT &amp; CĂN CỨ PHÁP LÝ ĐẦY ĐỦ</span>
+          <h2 id="legal-modal-title" class="drawer-title">Trích dẫn điều luật hoàn chỉnh</h2>
+        </div>
+        <button id="btn-close-legal" class="hud-btn" type="button">Đóng để tiếp tục (Esc)</button>
+      </div>
+      <div id="legal-modal-body" class="legal-modal-body"></div>
+      <div class="legal-modal-footer">
+        <div id="legal-modal-links" class="legal-modal-links"></div>
+        <button id="btn-continue-slide" class="btn-primary" type="button">Đóng &amp; Tiếp tục bài thuyết trình</button>
+      </div>
+    </div>
+  </dialog>
+
   <!-- Scripts in strict load order (works offline via file://) -->
   <script src="vendor/three.min.js"></script>
   <script src="vendor/gsap.min.js"></script>
   <script src="js/data-slides.js"></script>
+  <script src="js/data-legal-texts.js"></script>
   <script src="js/data-quiz.js"></script>
   <script src="js/scene-aircraft.js"></script>
   <script src="js/scene-env.js"></script>

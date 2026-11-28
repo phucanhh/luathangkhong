@@ -194,8 +194,17 @@
     var slideObj = slideOrText && typeof slideOrText === 'object' ? slideOrText : null;
     var citationText = slideObj ? slideObj.citation : slideOrText;
     var links = slideObj && Array.isArray(slideObj.citations) ? slideObj.citations : null;
-    if (!citationText && (!links || !links.length)) return '';
+    var hasLegalText = Boolean(
+      slideObj && slideObj.id && AeroDeck.LEGAL_TEXTS && Array.isArray(AeroDeck.LEGAL_TEXTS[slideObj.id]) && AeroDeck.LEGAL_TEXTS[slideObj.id].length
+    );
+    if (!citationText && (!links || !links.length) && !hasLegalText) return '';
     var cls = compact ? 'zone-citation-bar' : 'slide-citation';
+    var legalBtnHtml = hasLegalText
+      ? '<button class="btn-legal-detail" type="button" data-legal-slide="' + Number(slideObj.id) + '" title="Xem đầy đủ nội dung điều luật (Phím L)">' +
+        '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m5 7-2 7h4l-2-7Z"/><path d="m19 7-2 7h4l-2-7Z"/><path d="M8 21h8"/></svg>' +
+        '<span>Xem điều luật đầy đủ (L)</span>' +
+        '</button>'
+      : '';
 
     if (links && links.length) {
       var linksHtml = links.map(function (c) {
@@ -212,6 +221,7 @@
         '<div class="' + cls + ' has-links">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' +
         '<div class="citation-links-wrap">' + linksHtml + '</div>' +
+        legalBtnHtml +
         '</div>'
       );
     }
@@ -219,7 +229,8 @@
     return (
       '<div class="' + cls + '">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' +
-      '<span>' + escapeHtml(citationText) + '</span>' +
+      '<span>' + escapeHtml(citationText || '') + '</span>' +
+      legalBtnHtml +
       '</div>'
     );
   }
@@ -1073,6 +1084,89 @@
     }
   }
 
+  /* ---- Full Legal Article Modal (Per-Slide Complete Legal Provisions) ---- */
+  function closeLegalModal() {
+    var modal = document.getElementById('legal-text-modal');
+    if (!modal) return;
+    if (typeof modal.close === 'function' && modal.open) {
+      modal.close();
+    } else {
+      modal.removeAttribute('open');
+    }
+  }
+
+  function openLegalModal(slideId) {
+    var modal = document.getElementById('legal-text-modal');
+    var titleEl = document.getElementById('legal-modal-title');
+    var body = document.getElementById('legal-modal-body');
+    var linksEl = document.getElementById('legal-modal-links');
+    if (!modal || !body) return;
+
+    var slides = AeroDeck.SLIDES || [];
+    var targetId = Number(slideId || (slides[appState.currentIndex] && slides[appState.currentIndex].id));
+    var slide = slides.find(function (s) { return Number(s.id) === targetId; }) || slides[appState.currentIndex];
+    var entries = AeroDeck.LEGAL_TEXTS && AeroDeck.LEGAL_TEXTS[targetId];
+    if (!entries || !entries.length) {
+      showToast('Slide này không có văn bản điều luật chi tiết.', 'error');
+      return;
+    }
+
+    if (titleEl && slide) {
+      titleEl.textContent = slide.title;
+    }
+
+    body.innerHTML = entries.map(function (entry) {
+      var tagCls = entry.badge === 'VN' ? 'citation-tag--vn' : 'citation-tag--intl';
+      var tagLbl = entry.badge === 'VN' ? 'PHÁP LUẬT VIỆT NAM' : 'QUỐC TẾ & ÁN LỆ';
+      var clausesHtml = (entry.clauses || []).map(function (cl) {
+        return '<li class="legal-clause-item">' + escapeHtml(cl) + '</li>';
+      }).join('');
+      return (
+        '<article class="legal-article-card">' +
+        '<div class="legal-article-head">' +
+        '<span class="citation-tag ' + tagCls + '">' + tagLbl + '</span>' +
+        '<span class="legal-article-doc">' + escapeHtml(entry.citationTitle) + '</span>' +
+        '</div>' +
+        '<h3 class="legal-article-title">' + escapeHtml(entry.articleTitle) + '</h3>' +
+        '<ul class="legal-clause-list">' + clausesHtml + '</ul>' +
+        '</article>'
+      );
+    }).join('');
+
+    if (linksEl) {
+      var links = (slide && Array.isArray(slide.citations)) ? slide.citations : [];
+      linksEl.innerHTML = links.map(function (c) {
+        var tagCls = c.type === 'VN' ? 'citation-tag--vn' : 'citation-tag--intl';
+        var tagLbl = c.type === 'VN' ? 'VN' : 'QT';
+        return (
+          '<a class="citation-link" href="' + escapeHtml(c.url) + '" target="_blank" rel="noopener noreferrer">' +
+          '<span class="citation-tag ' + tagCls + '">' + tagLbl + '</span>' +
+          '<span>Nguồn gốc: ' + escapeHtml(c.text) + '</span>' +
+          '</a>'
+        );
+      }).join('');
+    }
+
+    if (typeof modal.showModal === 'function') {
+      if (!modal.open) modal.showModal();
+    } else {
+      modal.setAttribute('open', 'open');
+    }
+  }
+
+  function toggleLegalModal() {
+    var modal = document.getElementById('legal-text-modal');
+    if (modal && modal.open) {
+      closeLegalModal();
+      return;
+    }
+    var slides = AeroDeck.SLIDES || [];
+    var currentSlide = slides[appState.currentIndex];
+    if (currentSlide && AeroDeck.LEGAL_TEXTS && AeroDeck.LEGAL_TEXTS[currentSlide.id]) {
+      openLegalModal(currentSlide.id);
+    }
+  }
+
   function toggleFullscreen() {
     if (!document.fullscreenElement) {
       document.documentElement.requestFullscreen().catch(function () { });
@@ -1114,6 +1208,26 @@
         if (r && r.open) r.close();
       });
     }
+
+    var btnCloseLegal = document.getElementById('btn-close-legal');
+    var btnContinueSlide = document.getElementById('btn-continue-slide');
+    var legalModal = document.getElementById('legal-text-modal');
+    var stageEl = document.getElementById('slide-stage');
+    if (btnCloseLegal) btnCloseLegal.addEventListener('click', closeLegalModal);
+    if (btnContinueSlide) btnContinueSlide.addEventListener('click', closeLegalModal);
+    if (legalModal) {
+      legalModal.addEventListener('click', function (e) {
+        if (e.target === legalModal) closeLegalModal();
+      });
+    }
+    if (stageEl) {
+      stageEl.addEventListener('click', function (e) {
+        var legalBtn = e.target.closest('.btn-legal-detail');
+        if (!legalBtn) return;
+        e.preventDefault();
+        openLegalModal(legalBtn.getAttribute('data-legal-slide'));
+      });
+    }
     if (btnFs) btnFs.addEventListener('click', toggleFullscreen);
     if (btnSettings) {
       btnSettings.addEventListener('click', function () {
@@ -1145,8 +1259,10 @@
       if (AeroDeck.SlotMachine && AeroDeck.SlotMachine.isModalOpen()) return;
       var drawer = document.getElementById('slide-drawer');
       var refsModal = document.getElementById('references-modal');
+      var legalModalEl = document.getElementById('legal-text-modal');
       if (drawer && drawer.open && e.key !== 'g' && e.key !== 'G' && e.key !== 'Escape') return;
       if (refsModal && refsModal.open && e.key !== 'Escape') return;
+      if (legalModalEl && legalModalEl.open && e.key !== 'l' && e.key !== 'L' && e.key !== 'Escape') return;
 
       var slides = AeroDeck.SLIDES || [];
       var currentSlide = slides[appState.currentIndex];
@@ -1176,6 +1292,9 @@
       } else if (e.key === 'r' || e.key === 'R') {
         e.preventDefault();
         if (AeroDeck.SlotMachine) AeroDeck.SlotMachine.openSettingsModal();
+      } else if (e.key === 'l' || e.key === 'L') {
+        e.preventDefault();
+        toggleLegalModal();
       } else if (e.key === 'Enter') {
         if (currentSlide && currentSlide.layout === 'slot-machine' && AeroDeck.SlotMachine) {
           e.preventDefault();
@@ -1210,6 +1329,8 @@
     toggleHideCard: toggleHideCard,
     toggleSlideDrawer: toggleSlideDrawer,
     openReferencesModal: openReferencesModal,
+    openLegalModal: openLegalModal,
+    closeLegalModal: closeLegalModal,
     playAcousticPreset: playAcousticPreset,
     showToast: showToast,
     getState: function () { return appState; },
