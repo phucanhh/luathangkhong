@@ -1,0 +1,1885 @@
+/* ==========================================================================
+   Vấn đề Ô nhiễm Hàng không — HTML 3D Presentation Stylesheet
+   Font: Roboto (required) | Spatial Open-Center Zones | Cockpit Quiz S15
+   ========================================================================== */
+
+:root {
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+
+  /* Aviation Stratosphere & Aero-Glass Surfaces */
+  --bg-stratosphere: #07111F;
+  --bg-horizon: #0F233D;
+  --surface-card: rgba(9, 20, 36, 0.78);
+  --surface-card-fallback: rgba(9, 20, 36, 0.92);
+  --surface-elevated: rgba(15, 33, 58, 0.82);
+  --surface-windshield: rgba(6, 18, 34, 0.44);
+  --surface-console: rgba(8, 19, 34, 0.88);
+  --hud-bg: rgba(9, 20, 36, 0.82);
+  --hud-bg-hover: rgba(18, 37, 63, 0.92);
+  --hud-bg-active: rgba(56, 189, 248, 0.20);
+  --hud-border: rgba(148, 197, 255, 0.22);
+  --border-subtle: rgba(148, 197, 255, 0.24);
+  --border-active: rgba(56, 189, 248, 0.58);
+
+  /* High-Contrast Projector Inks (WCAG AAA) */
+  --ink-primary: #F8FAFC;
+  --ink-secondary: #CBD5E1;
+  --ink-muted: #94A3B8;
+
+  /* Semantic Aviation Accents */
+  --accent-icao-cyan: #38BDF8;
+  --accent-runway-amber: #F59E0B;
+  --accent-tcas-red: #EF4444;
+  --accent-cleared-green: #10B981;
+
+  /* Projector Type Scale (strictly body >= 20px, title >= 40px @ 1280x720 & 1920x1080) */
+  --fs-hero: clamp(2.85rem, 4.1vw, 4.35rem);
+  --fs-title: clamp(2.5rem, 2.75vw, 3.1rem);
+  --fs-subtitle: clamp(1.25rem, 1.45vw, 1.55rem);
+  --fs-body: clamp(1.25rem, 1.32vw, 1.46rem);
+  --fs-stat: clamp(2.7rem, 4.2vw, 4.1rem);
+  --fs-caption: clamp(0.94rem, 1.0vw, 1.08rem);
+  --fs-reel: clamp(1.65rem, 2.35vw, 2.45rem);
+
+  --radius-card: 16px;
+  --radius-inner: 12px;
+  --shadow-card: 0 20px 56px rgba(2, 8, 20, 0.52);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-stratosphere);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea {
+  font-family: var(--font-sans);
+}
+
+/* Layer 0: 3D Canvas */
+#bg-3d {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  z-index: 0;
+}
+
+/* Layer 1: Zone-Aware Edge Scrim (Keeps 3D Aircraft Crystal Clear) */
+.stage-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background: transparent;
+  transition: opacity 0.35s ease, background 0.35s ease;
+}
+
+body[data-zone="left"] .stage-scrim {
+  background: linear-gradient(90deg, rgba(7, 17, 31, 0.56) 0%, rgba(7, 17, 31, 0.22) 44%, rgba(7, 17, 31, 0) 64%);
+}
+
+body[data-zone="right"] .stage-scrim {
+  background: linear-gradient(270deg, rgba(7, 17, 31, 0.56) 0%, rgba(7, 17, 31, 0.22) 44%, rgba(7, 17, 31, 0) 64%);
+}
+
+body[data-zone="bottom-left"] .stage-scrim {
+  background: radial-gradient(ellipse 68% 64% at 14% 88%, rgba(7, 17, 31, 0.58) 0%, rgba(7, 17, 31, 0.14) 60%, rgba(7, 17, 31, 0) 100%);
+}
+
+body[data-zone="split-wings"] .stage-scrim {
+  background:
+    linear-gradient(90deg, rgba(7, 17, 31, 0.48) 0%, rgba(7, 17, 31, 0) 32%, rgba(7, 17, 31, 0) 68%, rgba(7, 17, 31, 0.48) 100%);
+}
+
+body[data-zone="top-bottom"] .stage-scrim {
+  background:
+    linear-gradient(180deg, rgba(7, 17, 31, 0.52) 0%, rgba(7, 17, 31, 0) 26%, rgba(7, 17, 31, 0) 66%, rgba(7, 17, 31, 0.56) 100%);
+}
+
+body[data-zone="cockpit-quiz"] .stage-scrim {
+  background: linear-gradient(180deg, rgba(4, 11, 22, 0.24) 0%, rgba(4, 11, 22, 0.08) 54%, rgba(4, 11, 22, 0.46) 100%);
+}
+
+/* Layer 2: Spatial Slide Stage */
+.slide-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 62px 26px 68px;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Zone Positioning Rules (Never blocks the 3D aircraft center!) */
+.slide-stage.zone-left {
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.slide-stage.zone-right {
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.slide-stage.zone-bottom-left {
+  justify-content: flex-start;
+  align-items: flex-end;
+}
+
+.slide-stage.zone-split-wings,
+.slide-stage.zone-top-bottom,
+.slide-stage.zone-cockpit-quiz {
+  align-items: stretch;
+  justify-content: center;
+}
+
+/* Base Sleek Glass Panel */
+.slide-card,
+.zone-panel {
+  pointer-events: auto;
+  background: var(--surface-card-fallback);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 197, 255, 0.35) transparent;
+}
+
+@supports (backdrop-filter: blur(14px)) {
+  .slide-card,
+  .zone-panel {
+    background: var(--surface-card);
+    backdrop-filter: blur(14px) saturate(125%);
+    -webkit-backdrop-filter: blur(14px) saturate(125%);
+  }
+}
+
+/* Side Panel Zones (left / right / bottom-left) */
+.slide-card--left,
+.slide-card--right {
+  width: min(670px, 49vw);
+  max-height: calc(100vh - 130px);
+  overflow-y: auto;
+  padding: clamp(16px, 1.8vw, 28px) clamp(20px, 2.2vw, 32px);
+}
+
+.slide-card--bottom-left {
+  width: min(760px, 55vw);
+  max-height: calc(100vh - 130px);
+  overflow-y: auto;
+  padding: clamp(18px, 2vw, 30px) clamp(22px, 2.4vw, 34px);
+}
+
+/* Wide Two-Column Side Panels (Slide 06 & Slide 11 — Zero Scroll @1080p & 720p) */
+.slide-card[data-slide-id="6"],
+.slide-card[data-slide-id="11"] {
+  width: min(880px, 65vw);
+  padding: clamp(15px, 1.6vw, 24px) clamp(18px, 2vw, 28px);
+  overflow-y: visible;
+}
+
+.slide-card[data-slide-id="6"] .slide-subtitle,
+.slide-card[data-slide-id="11"] .slide-subtitle {
+  margin-bottom: 10px;
+}
+
+.slide-card[data-slide-id="6"] .content-block,
+.slide-card[data-slide-id="11"] .content-block {
+  padding: 12px 15px;
+  gap: 6px;
+}
+
+.slide-card[data-slide-id="6"] .bullet-list,
+.slide-card[data-slide-id="11"] .bullet-list {
+  gap: 7px;
+}
+
+.slide-card[data-slide-id="6"] .bullet-item,
+.slide-card[data-slide-id="11"] .bullet-item {
+  line-height: 1.32;
+}
+
+.slide-card[data-slide-id="11"] .bullet-item {
+  font-size: clamp(1.16rem, 1.24vw, 1.32rem);
+  line-height: 1.28;
+}
+
+.slide-card[data-slide-id="11"] .case-media-img {
+  height: clamp(110px, 13.5vh, 162px);
+}
+
+.slide-card[data-slide-id="6"] .slide-citation,
+.slide-card[data-slide-id="11"] .slide-citation {
+  margin-top: 8px;
+  padding-top: 7px;
+}
+
+/* Compact Timeline Side Panel (Slide 12 — Horizontal 3-Col + Case Image, Zero Scroll) */
+.slide-card[data-slide-id="12"] {
+  width: min(880px, 65vw);
+  padding: clamp(14px, 1.5vw, 22px) clamp(18px, 2vw, 28px);
+  overflow-y: visible;
+}
+
+.slide-card[data-slide-id="12"] .slide-subtitle {
+  margin-bottom: 8px;
+}
+
+.slide-card[data-slide-id="12"] .grid-3 {
+  gap: 10px;
+}
+
+.slide-card[data-slide-id="12"] .content-block {
+  padding: 10px 12px;
+  gap: 5px;
+}
+
+.slide-card[data-slide-id="12"] .block-title {
+  font-size: clamp(1.12rem, 1.24vw, 1.32rem);
+}
+
+.slide-card[data-slide-id="12"] .block-body {
+  font-size: clamp(1.25rem, 1.25vw, 1.3rem);
+  line-height: 1.3;
+}
+
+.slide-card[data-slide-id="12"] .slide-citation {
+  margin-top: 10px;
+  padding-top: 8px;
+}
+
+/* Slide 09 — Enlarged, Roomy Dual Penalty Wings flanking 3D Security Guard */
+.slide-card[data-slide-id="9"] .wing-col {
+  width: min(560px, 36.5vw);
+}
+
+.slide-card[data-slide-id="9"] .content-block {
+  padding: clamp(18px, 1.9vw, 28px) clamp(20px, 2.2vw, 30px);
+  gap: 12px;
+}
+
+.slide-card[data-slide-id="9"] .block-title {
+  font-size: clamp(1.36rem, 1.56vw, 1.66rem);
+}
+
+.slide-card[data-slide-id="9"] .bullet-list {
+  gap: 14px;
+}
+
+.slide-card[data-slide-id="9"] .bullet-item {
+  font-size: clamp(1.25rem, 1.42vw, 1.54rem);
+  line-height: 1.58;
+}
+
+/* Bold Highlighted Penalty Numbers (**...** in data-slides.js) */
+.penalty-num {
+  font-weight: 800;
+  color: #FDE68A;
+  font-variant-numeric: tabular-nums;
+}
+
+.content-block--red .penalty-num {
+  color: #FCA5A5;
+}
+
+.content-block--cyan .penalty-num {
+  color: #7DD3FC;
+}
+
+/* Case Study Illustration Media (Slide 11 Heathrow & Slide 12 Schiphol) */
+.case-media {
+  margin: 0 0 10px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: rgba(7, 17, 31, 0.6);
+}
+
+.case-media-img {
+  width: 100%;
+  height: clamp(128px, 15.5vh, 185px);
+  object-fit: cover;
+  display: block;
+}
+
+.case-media-cap {
+  padding: 6px 12px;
+  font-size: clamp(0.84rem, 0.92vw, 0.96rem);
+  font-weight: 500;
+  color: var(--ink-secondary);
+  background: rgba(7, 17, 31, 0.72);
+}
+
+/* Open-Center Wrappers (Transparent container — only edge panels hold glass!) */
+.slide-card--transparent {
+  pointer-events: none;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: visible;
+}
+
+/* Split-Wings Layout (S03, S07, S09, S10) — Center stays 100% open */
+.split-wings-shell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.zone-header-bar {
+  pointer-events: auto;
+  align-self: center;
+  max-width: min(960px, 84vw);
+  text-align: center;
+  padding: 9px 22px;
+  border-radius: 14px;
+}
+
+.zone-header-bar .slide-title {
+  margin: 0 0 3px;
+}
+
+.zone-header-bar .slide-subtitle {
+  margin: 0;
+}
+
+.split-wings-middle {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 0;
+}
+
+.wing-col {
+  pointer-events: auto;
+  width: min(450px, 32vw);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wing-col .content-block {
+  padding: clamp(10px, 1.25vw, 17px) clamp(13px, 1.4vw, 19px);
+  gap: 6px;
+}
+
+.wing-col .bullet-list {
+  gap: 7px;
+}
+
+.wing-col .bullet-item,
+.wing-col .block-body {
+  line-height: 1.32;
+}
+
+.wing-bottom-strip {
+  pointer-events: auto;
+  align-self: center;
+  width: min(760px, 64vw);
+}
+
+/* Top-Bottom Layout (S05, S14) — Middle band stays 100% open */
+.top-bottom-shell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.top-bottom-deck {
+  pointer-events: auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.zone-citation-bar {
+  pointer-events: auto;
+  align-self: center;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  font-size: var(--fs-caption);
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zone-citation-bar svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent-icao-cyan);
+  flex-shrink: 0;
+}
+
+/* 3D Inspection Mode (Phím H) */
+body.hide-card .stage-scrim,
+body.hide-card .slide-stage {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.hide-card .slide-card,
+body.hide-card .zone-panel,
+body.hide-card .wing-col,
+body.hide-card .top-bottom-deck {
+  pointer-events: none;
+}
+
+.orbit-hint {
+  position: fixed;
+  bottom: 78px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  z-index: 30;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(9, 20, 36, 0.88);
+  border: 1px solid var(--border-active);
+  color: var(--ink-primary);
+  font-size: var(--fs-caption);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+body.hide-card .orbit-hint {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   Typography & Slide Components
+   ========================================================================== */
+
+.slide-title {
+  margin: 0 0 8px;
+  font-size: var(--fs-title);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.slide-subtitle {
+  margin: 0 0 16px;
+  font-size: var(--fs-subtitle);
+  font-weight: 500;
+  line-height: 1.36;
+  letter-spacing: -0.01em;
+  color: var(--ink-secondary);
+}
+
+.slide-citation {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(148, 197, 255, 0.16);
+  font-size: var(--fs-caption);
+  font-weight: 400;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.slide-citation svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  color: var(--accent-icao-cyan);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hero Cover (Slide 01 — Bottom-Left) */
+.layout-hero {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.hero-kicker {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-icao-cyan);
+}
+
+.hero-title {
+  margin: 0;
+  font-size: var(--fs-hero);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+}
+
+.hero-subtitle {
+  margin: 0;
+  font-size: var(--fs-subtitle);
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--ink-secondary);
+}
+
+.hero-presenters {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.presenter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  font-size: clamp(1rem, 1.15vw, 1.18rem);
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.presenter-chip-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.presenter-chip-id {
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.88em;
+}
+
+/* Stat Stack inside Side Panels (S02, S04, S13) */
+.stat-row-compact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.stat-panel {
+  flex: 1;
+  min-width: 180px;
+  background: var(--surface-elevated);
+  border-radius: var(--radius-inner);
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-value {
+  font-size: var(--fs-stat);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-icao-cyan);
+}
+
+.stat-value--amber { color: var(--accent-runway-amber); }
+.stat-value--red { color: var(--accent-tcas-red); }
+.stat-value--green { color: var(--accent-cleared-green); }
+
+.stat-unit {
+  font-size: 0.45em;
+  font-weight: 700;
+  margin-left: 6px;
+  opacity: 0.88;
+}
+
+.stat-label {
+  font-size: clamp(1.02rem, 1.18vw, 1.2rem);
+  font-weight: 500;
+  line-height: 1.32;
+  color: var(--ink-secondary);
+}
+
+/* Bullet List */
+.bullet-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.42;
+  color: var(--ink-secondary);
+}
+
+.bullet-item strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.bullet-marker {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--accent-icao-cyan);
+  margin-top: 0.56em;
+  flex-shrink: 0;
+}
+
+/* Grids & Content Blocks */
+.stack-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.content-block {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-inner);
+  padding: clamp(14px, 1.5vw, 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@supports (backdrop-filter: blur(12px)) {
+  .content-block {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+.content-block--amber { border-left: 4px solid var(--accent-runway-amber); }
+.content-block--cyan { border-left: 4px solid var(--accent-icao-cyan); }
+.content-block--red { border-left: 4px solid var(--accent-tcas-red); }
+.content-block--green { border-left: 4px solid var(--accent-cleared-green); }
+
+.block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.block-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--accent-icao-cyan);
+}
+
+.content-block--amber .block-icon { color: var(--accent-runway-amber); }
+.content-block--red .block-icon { color: var(--accent-tcas-red); }
+.content-block--green .block-icon { color: var(--accent-cleared-green); }
+
+.block-label {
+  font-size: clamp(0.84rem, 0.92vw, 0.94rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-icao-cyan);
+}
+
+.content-block--amber .block-label { color: var(--accent-runway-amber); }
+.content-block--red .block-label { color: var(--accent-tcas-red); }
+.content-block--green .block-label { color: var(--accent-cleared-green); }
+
+.block-title {
+  margin: 0;
+  font-size: clamp(1.26rem, 1.42vw, 1.48rem);
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--ink-primary);
+}
+
+.block-body {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.42;
+  color: var(--ink-secondary);
+}
+
+.block-body strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+/* Compact Projector Table (Slide 08 QCVN 26:2025) */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+  font-variant-numeric: tabular-nums;
+  background: var(--surface-elevated);
+  border-radius: var(--radius-inner);
+  overflow: hidden;
+}
+
+.data-table th,
+.data-table td {
+  padding: 8px 11px;
+  text-align: left;
+  font-size: clamp(1.06rem, 1.18vw, 1.24rem);
+  font-weight: 400;
+  border-bottom: 1px solid rgba(148, 197, 255, 0.14);
+}
+
+.data-table th {
+  color: var(--accent-icao-cyan);
+  font-weight: 700;
+  background: rgba(7, 17, 31, 0.45);
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tr.is-highlight td {
+  color: var(--ink-primary);
+  font-weight: 600;
+  background: rgba(56, 189, 248, 0.14);
+}
+
+/* Slide 08 Zero-Scroll Compact Fit (1920x1080 & 1280x720) */
+.slide-card[data-slide-id="8"] {
+  width: min(820px, 61vw);
+  padding: clamp(16px, 1.8vw, 26px) clamp(20px, 2.2vw, 30px);
+  overflow-y: visible;
+}
+
+.slide-card[data-slide-id="8"] .slide-title {
+  margin-bottom: 6px;
+}
+
+.slide-card[data-slide-id="8"] .slide-subtitle {
+  margin-bottom: 10px;
+  font-size: clamp(1.14rem, 1.26vw, 1.36rem);
+  line-height: 1.3;
+}
+
+.slide-card[data-slide-id="8"] .content-block {
+  padding: 11px 14px;
+  gap: 5px;
+}
+
+.slide-card[data-slide-id="8"] .block-title {
+  font-size: clamp(1.16rem, 1.28vw, 1.34rem);
+}
+
+.slide-card[data-slide-id="8"] .block-body {
+  font-size: clamp(1.25rem, 1.25vw, 1.32rem);
+  line-height: 1.34;
+}
+
+.slide-card[data-slide-id="8"] .slide-citation {
+  margin-top: 10px;
+  padding-top: 8px;
+}
+
+/* 3-Second Audio Simulation Badge (Slide 02 & Slide 04) */
+.audio-sim-badge {
+  position: fixed;
+  left: 24px;
+  bottom: 72px;
+  z-index: 32;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: rgba(9, 20, 36, 0.90);
+  border: 1px solid rgba(245, 158, 11, 0.65);
+  color: var(--accent-runway-amber);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+.audio-sim-badge[hidden] {
+  display: none;
+}
+
+[data-theme="light"] .audio-sim-badge {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(217, 119, 6, 0.6);
+  color: #B45309;
+}
+
+/* ==========================================================================
+   Layer 3: Persistent HUD (Top & Bottom)
+   ========================================================================== */
+
+.hud-top,
+.hud-bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 22px;
+  pointer-events: none;
+}
+
+.hud-top { top: 0; }
+.hud-bottom { bottom: 0; gap: 18px; }
+
+.hud-brand,
+.hud-controls,
+.progress-segments,
+.hud-nav {
+  pointer-events: auto;
+}
+
+.hud-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 13px;
+  border-radius: 10px;
+  background: rgba(9, 20, 36, 0.78);
+  border: 1px solid rgba(148, 197, 255, 0.18);
+  font-size: var(--fs-caption);
+  color: var(--ink-secondary);
+}
+
+.hud-course { font-weight: 700; color: var(--ink-primary); }
+.hud-sep { color: var(--ink-muted); }
+.hud-camera-label { color: var(--accent-icao-cyan); font-weight: 500; }
+
+.hud-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.presenter-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 10px;
+  background: rgba(9, 20, 36, 0.82);
+  border: 1px solid rgba(148, 197, 255, 0.22);
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.presenter-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent-icao-cyan);
+}
+
+.hud-btn,
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--hud-border);
+  background: var(--hud-bg);
+  color: var(--ink-primary);
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.hud-btn:hover,
+.nav-btn:hover {
+  border-color: var(--border-active);
+  background: var(--hud-bg-hover);
+}
+
+.hud-btn.is-active {
+  border-color: var(--accent-icao-cyan);
+  background: var(--hud-bg-active);
+}
+
+.hud-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+/* Segmented 4-Part Progress Bar */
+.progress-segments {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 5fr 4fr 5fr 1.6fr;
+  gap: 10px;
+  align-items: end;
+}
+
+.progress-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.progress-group-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.progress-group.is-current .progress-group-label {
+  color: var(--ink-primary);
+}
+
+.progress-dots { display: flex; gap: 4px; }
+
+.progress-dot {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(148, 197, 255, 0.22);
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.2s ease;
+}
+
+.progress-dot:hover {
+  transform: scaleY(1.4);
+  background: rgba(148, 197, 255, 0.55);
+}
+
+.progress-dot.is-done {
+  background: var(--seg-color, var(--accent-icao-cyan));
+  opacity: 0.55;
+}
+
+.progress-dot.is-active {
+  background: var(--seg-color, var(--accent-icao-cyan));
+  opacity: 1;
+  transform: scaleY(1.35);
+}
+
+.hud-nav { display: inline-flex; align-items: center; gap: 8px; }
+
+.hud-counter {
+  min-width: 68px;
+  text-align: center;
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   Slide 15 — Wide-Angle Arched Cockpit Quiz (4 Curved Glass Panes + Pedestal)
+   ========================================================================== */
+
+.cockpit-quiz-shell {
+  width: min(1380px, 95vw);
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Top Arched Question Strip above the Windshield Arch */
+.cockpit-question-arch {
+  pointer-events: auto;
+  width: min(1160px, 86vw);
+  margin: 0 auto;
+  padding: clamp(11px, 1.15vw, 15px) clamp(24px, 2.8vw, 38px) clamp(9px, 0.95vw, 13px);
+  border-radius: 48% 48% 18px 18px / 34px 34px 12px 12px;
+  background: rgba(6, 17, 32, 0.80);
+  border: 1.5px solid rgba(56, 189, 248, 0.52);
+  box-shadow: 0 12px 30px rgba(2, 8, 20, 0.44), inset 0 2px 0 rgba(186, 230, 253, 0.28);
+  transform: perspective(1100px) rotateX(-11deg);
+  transform-origin: bottom center;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+@supports (backdrop-filter: blur(10px)) {
+  .cockpit-question-arch {
+    backdrop-filter: blur(10px) saturate(125%);
+    -webkit-backdrop-filter: blur(10px) saturate(125%);
+  }
+}
+
+.slot-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.slot-q-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.slot-q-badge {
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: rgba(245, 158, 11, 0.22);
+  border: 1px solid rgba(245, 158, 11, 0.55);
+  color: var(--accent-runway-amber);
+  font-weight: 800;
+  font-size: clamp(0.9rem, 1.02vw, 1.05rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.slot-q-topic {
+  font-size: var(--fs-caption);
+  font-weight: 700;
+  color: var(--accent-icao-cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.slot-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.slot-pool-pill {
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: rgba(9, 20, 36, 0.72);
+  border: 1px solid var(--border-subtle);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.slot-question-text {
+  margin: 0;
+  font-size: clamp(1.16rem, 1.42vw, 1.52rem);
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--ink-primary);
+}
+
+/* 4 Curved 3D Windshield Glass Panes (A · B · C · D) aligned inside 3D pillars */
+.windshield-arch-stage {
+  pointer-events: none;
+  width: 92%;
+  margin: 0 auto;
+  perspective: 1150px;
+  perspective-origin: 50% 42%;
+  padding: 12px 0 10px;
+}
+
+.slot-options-grid {
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr 1.04fr 0.96fr;
+  column-gap: clamp(18px, 2.2vw, 34px);
+  align-items: stretch;
+  transform-style: preserve-3d;
+}
+
+.slot-option {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: clamp(134px, 20vh, 198px);
+  text-align: left;
+  padding: clamp(12px, 1.3vw, 18px);
+  border-radius: 14px;
+  background: linear-gradient(155deg, rgba(16, 40, 72, 0.44) 0%, rgba(7, 19, 36, 0.62) 100%);
+  border: 1.5px solid rgba(214, 236, 255, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 12px 28px rgba(2, 8, 20, 0.34);
+  font-size: clamp(1.06rem, 1.24vw, 1.34rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: #F8FAFC;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transform: var(--pane-transform, none);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease, box-shadow 0.22s ease;
+}
+
+@supports (backdrop-filter: blur(6px)) {
+  .slot-option {
+    backdrop-filter: blur(6px) saturate(120%);
+    -webkit-backdrop-filter: blur(6px) saturate(120%);
+  }
+}
+
+/* 3D Wraparound Arch Curvature + Beveled Outer Windshield Corners */
+.slot-option:nth-child(1) {
+  clip-path: polygon(10% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 15%);
+  --pane-transform: rotateY(18deg) rotateZ(-3deg) skewY(-2deg) translateY(18px);
+  --pane-hover-transform: rotateY(16deg) rotateZ(-2.2deg) skewY(-1.5deg) translateY(14px) translateZ(18px) scale(1.03);
+}
+
+.slot-option:nth-child(2) {
+  --pane-transform: rotateY(5deg) rotateZ(-0.6deg) translateY(0px);
+  --pane-hover-transform: rotateY(4deg) rotateZ(-0.3deg) translateY(-4px) translateZ(18px) scale(1.03);
+}
+
+.slot-option:nth-child(3) {
+  --pane-transform: rotateY(-5deg) rotateZ(0.6deg) translateY(0px);
+  --pane-hover-transform: rotateY(-4deg) rotateZ(0.3deg) translateY(-4px) translateZ(18px) scale(1.03);
+}
+
+.slot-option:nth-child(4) {
+  clip-path: polygon(0% 0%, 90% 0%, 100% 15%, 100% 100%, 0% 100%);
+  --pane-transform: rotateY(-18deg) rotateZ(3deg) skewY(2deg) translateY(18px);
+  --pane-hover-transform: rotateY(-16deg) rotateZ(2.2deg) skewY(1.5deg) translateY(14px) translateZ(18px) scale(1.03);
+}
+
+.slot-option:hover:not(.is-correct):not(.is-wrong),
+.slot-option:focus-visible:not(.is-correct):not(.is-wrong) {
+  border-color: rgba(186, 230, 253, 0.98);
+  background: linear-gradient(155deg, rgba(28, 78, 134, 0.72) 0%, rgba(12, 38, 72, 0.84) 100%);
+  box-shadow: 0 0 32px rgba(56, 189, 248, 0.56), inset 0 0 22px rgba(224, 242, 254, 0.28);
+  transform: var(--pane-hover-transform);
+  color: #FFFFFF;
+  outline: none;
+  z-index: 5;
+}
+
+.slot-option-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.slot-option-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(56, 189, 248, 0.22);
+  border: 1.5px solid rgba(186, 230, 253, 0.58);
+  color: #E0F2FE;
+  font-weight: 800;
+  font-size: 0.96em;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.slot-option:hover:not(.is-correct):not(.is-wrong) .slot-option-key,
+.slot-option:focus-visible:not(.is-correct):not(.is-wrong) .slot-option-key {
+  background: #38BDF8;
+  border-color: #E0F2FE;
+  color: #07111F;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.8);
+}
+
+.slot-option-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.slot-option-mark {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slot-option.is-correct {
+  background: linear-gradient(135deg, rgba(5, 150, 105, 0.96) 0%, rgba(16, 185, 129, 0.96) 100%) !important;
+  border-color: #6EE7B7 !important;
+  color: #FFFFFF !important;
+  font-weight: 700;
+  box-shadow: 0 0 30px rgba(16, 185, 129, 0.62), inset 0 0 16px rgba(255, 255, 255, 0.22);
+}
+
+.slot-option.is-correct .slot-option-key {
+  background: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+  color: #047857 !important;
+}
+
+.slot-option.is-correct .slot-option-mark { color: #FFFFFF !important; }
+
+.slot-option.is-wrong {
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.96) 0%, rgba(239, 68, 68, 0.96) 100%) !important;
+  border-color: #FCA5A5 !important;
+  color: #FFFFFF !important;
+  font-weight: 700;
+  box-shadow: 0 0 28px rgba(239, 68, 68, 0.58), inset 0 0 14px rgba(255, 255, 255, 0.18);
+}
+
+.slot-option.is-wrong .slot-option-key {
+  background: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+  color: #B91C1C !important;
+}
+
+.slot-option.is-wrong .slot-option-mark { color: #FFFFFF !important; }
+
+/* Open Middle Window exposing 3D FCU & 6 Glass Cockpit Screens */
+.cockpit-instrument-gap {
+  flex: 1;
+  min-height: clamp(20px, 4.5vh, 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.slot-answer-basis {
+  pointer-events: auto;
+  max-width: min(1040px, 86vw);
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(6, 46, 36, 0.88);
+  border: 1px solid rgba(52, 211, 153, 0.65);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  font-size: var(--fs-caption);
+  color: #A7F3D0;
+  line-height: 1.32;
+  text-align: center;
+}
+
+/* Lower Pedestal Console: Slot Machine 3 Reels + Red-Amber Lever */
+.cockpit-console {
+  pointer-events: auto;
+  width: min(940px, 78vw);
+  margin: 0 auto;
+  padding: clamp(10px, 1.15vw, 15px) clamp(14px, 1.6vw, 22px);
+  border-radius: 16px;
+  background: var(--surface-console);
+  border: 1px solid rgba(148, 197, 255, 0.30);
+  border-top: 3px solid rgba(245, 158, 11, 0.70);
+  box-shadow: 0 -8px 34px rgba(2, 8, 20, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@supports (backdrop-filter: blur(12px)) {
+  .cockpit-console {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+.slot-cabinet-row {
+  display: grid;
+  grid-template-columns: 1fr 86px;
+  gap: 14px;
+  align-items: center;
+}
+
+.slot-cabinet {
+  position: relative;
+  padding: 12px 18px 14px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #10223B 0%, #071222 100%);
+  border: 2px solid rgba(245, 158, 11, 0.52);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: border-color 0.25s ease;
+}
+
+.slot-cabinet.is-winner {
+  border-color: var(--accent-cleared-green);
+}
+
+.slot-reels-wrap {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.35fr;
+  gap: 10px;
+}
+
+/* Center Payline Indicator */
+.slot-payline {
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: rgba(245, 158, 11, 0.35);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.slot-payline::before,
+.slot-payline::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+.slot-payline::before {
+  left: 0;
+  border-width: 7px 0 7px 10px;
+  border-color: transparent transparent transparent var(--accent-runway-amber);
+}
+
+.slot-payline::after {
+  right: 0;
+  border-width: 7px 10px 7px 0;
+  border-color: transparent var(--accent-runway-amber) transparent transparent;
+}
+
+.reel-window {
+  position: relative;
+  height: 76px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #050E1B;
+  border: 1px solid rgba(148, 197, 255, 0.25);
+}
+
+.reel-window::before,
+.reel-window::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 18px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.reel-window::before {
+  top: 0;
+  background: linear-gradient(180deg, rgba(5, 14, 27, 0.92) 0%, rgba(5, 14, 27, 0) 100%);
+}
+
+.reel-window::after {
+  bottom: 0;
+  background: linear-gradient(0deg, rgba(5, 14, 27, 0.92) 0%, rgba(5, 14, 27, 0) 100%);
+}
+
+.reel-strip {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.reel-item {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  font-size: var(--fs-reel);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.reel-item--idle { color: var(--ink-muted); }
+
+.reel-window.is-spinning .reel-strip { filter: blur(0.6px); }
+
+/* Mechanical Lever Control */
+.lever-mount {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.lever-btn {
+  position: relative;
+  width: 72px;
+  height: 110px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  perspective: 320px;
+  transition: opacity 0.2s ease;
+}
+
+.lever-btn:disabled { cursor: not-allowed; opacity: 0.45; }
+
+.lever-base {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 42px;
+  height: 40px;
+  border-radius: 10px;
+  background: #1E3A5F;
+  border: 2px solid rgba(148, 197, 255, 0.35);
+}
+
+.lever-arm {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  width: 10px;
+  height: 68px;
+  margin-left: -5px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #94A3B8, #F8FAFC, #64748B);
+  transform-origin: bottom center;
+  transform: rotateX(0deg);
+}
+
+.lever-knob {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #FCA5A5, #EF4444 55%, #B45309 100%);
+  box-shadow: 0 6px 18px rgba(239, 68, 68, 0.55);
+}
+
+.lever-btn:disabled .lever-knob {
+  background: radial-gradient(circle at 32% 30%, #94A3B8, #475569 70%, #1E293B 100%);
+  box-shadow: none;
+}
+
+.lever-btn.is-pulled .lever-arm {
+  animation: leverPull 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes leverPull {
+  0% { transform: rotateX(0deg) scaleY(1); }
+  32% { transform: rotateX(58deg) scaleY(0.82); }
+  100% { transform: rotateX(0deg) scaleY(1); }
+}
+
+.lever-caption {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-runway-amber);
+  text-align: center;
+}
+
+.lever-btn:disabled + .lever-caption { color: var(--ink-muted); }
+
+/* Slot Machine Footer Action Row */
+.slot-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.slot-status-banner {
+  flex: 1;
+  min-width: 240px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--surface-elevated);
+  font-size: clamp(0.98rem, 1.12vw, 1.14rem);
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.slot-status-banner.is-winner {
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(16, 185, 129, 0.5);
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
+.slot-status-banner.is-locked {
+  border: 1px solid rgba(148, 197, 255, 0.2);
+}
+
+.slot-action-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Shared Action Buttons */
+.btn-primary,
+.btn-amber,
+.btn-ghost,
+.btn-danger {
+  padding: 9px 15px;
+  border-radius: 10px;
+  font-size: clamp(0.95rem, 1.05vw, 1.06rem);
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-primary { background: var(--accent-icao-cyan); color: #07111F; }
+.btn-amber { background: var(--accent-runway-amber); color: #07111F; }
+.btn-ghost { background: rgba(18, 37, 63, 0.85); border-color: var(--border-subtle); color: var(--ink-primary); }
+.btn-danger { background: rgba(239, 68, 68, 0.18); border-color: rgba(239, 68, 68, 0.5); color: #FCA5A5; }
+
+.btn-primary:hover:not(:disabled),
+.btn-amber:hover:not(:disabled),
+.btn-ghost:hover:not(:disabled),
+.btn-danger:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-primary:disabled,
+.btn-amber:disabled,
+.btn-ghost:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Settings Modal (Phím R)
+   ========================================================================== */
+
+.settings-modal {
+  padding: 0;
+  border: 1px solid var(--border-active);
+  border-radius: 16px;
+  background: #091424;
+  color: var(--ink-primary);
+  width: min(980px, 92vw);
+  max-height: 88vh;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.72);
+}
+
+.settings-modal::backdrop {
+  background: rgba(3, 8, 18, 0.76);
+  backdrop-filter: blur(6px);
+}
+
+.modal-shell { padding: 22px 24px; display: flex; flex-direction: column; gap: 16px; }
+.modal-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.modal-header h2 { margin: 0; font-size: 1.4rem; font-weight: 700; }
+
+.modal-tabs { display: flex; gap: 8px; border-bottom: 1px solid rgba(148, 197, 255, 0.18); padding-bottom: 10px; }
+.modal-tab {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.modal-tab.is-active { background: rgba(56, 189, 248, 0.16); border-color: var(--border-active); color: var(--ink-primary); }
+
+.modal-panel { display: none; }
+.modal-panel.is-active { display: block; }
+
+.roster-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 20px; }
+.field-label { display: block; margin-bottom: 8px; font-size: 0.98rem; font-weight: 700; color: var(--ink-secondary); }
+
+.modal-textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: #06101E;
+  color: var(--ink-primary);
+  font-size: 0.98rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.modal-textarea--code { font-size: 0.9rem; line-height: 1.45; }
+.checkbox-row { display: flex; align-items: center; gap: 10px; margin: 12px 0; font-size: 0.98rem; color: var(--ink-primary); cursor: pointer; }
+.modal-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+
+.preview-table-wrap { max-height: 320px; overflow-y: auto; border-radius: 10px; border: 1px solid var(--border-subtle); background: #06101E; }
+.preview-table { width: 100%; border-collapse: collapse; font-size: 0.94rem; font-variant-numeric: tabular-nums; }
+.preview-table th, .preview-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid rgba(148, 197, 255, 0.12); }
+.preview-table th { position: sticky; top: 0; background: #10213A; color: var(--accent-icao-cyan); font-weight: 700; }
+.preview-table tr.is-four-word td:last-child { color: var(--accent-runway-amber); font-weight: 700; }
+.form-error { margin-top: 8px; padding: 10px 12px; border-radius: 8px; background: rgba(239, 68, 68, 0.16); color: #FCA5A5; font-size: 0.95rem; }
+
+/* ==========================================================================
+   Escalating 3-Step Screen Shake (Slot Machine Reel Stops)
+   ========================================================================== */
+
+@keyframes screenShakeLight {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-3px, 2px, 0); }
+  45% { transform: translate3d(3px, -2px, 0); }
+  70% { transform: translate3d(-2px, 1px, 0); }
+  85% { transform: translate3d(2px, -1px, 0); }
+}
+
+@keyframes screenShakeMedium {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  15% { transform: translate3d(-6px, 3px, 0); }
+  35% { transform: translate3d(6px, -4px, 0); }
+  55% { transform: translate3d(-5px, -2px, 0); }
+  75% { transform: translate3d(4px, 3px, 0); }
+  90% { transform: translate3d(-2px, 1px, 0); }
+}
+
+@keyframes screenShakeHeavy {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  10% { transform: translate3d(-11px, 6px, 0); }
+  22% { transform: translate3d(11px, -7px, 0); }
+  36% { transform: translate3d(-9px, -5px, 0); }
+  50% { transform: translate3d(8px, 6px, 0); }
+  64% { transform: translate3d(-6px, 3px, 0); }
+  78% { transform: translate3d(4px, -3px, 0); }
+  90% { transform: translate3d(-2px, 1px, 0); }
+}
+
+.slide-stage.shake-light { animation: screenShakeLight 180ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+.slide-stage.shake-medium { animation: screenShakeMedium 220ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+.slide-stage.shake-heavy { animation: screenShakeHeavy 340ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+
+@keyframes winnerBorderPulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.72), 0 12px 30px rgba(0, 0, 0, 0.45); }
+  50% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0.25), 0 12px 30px rgba(0, 0, 0, 0.45); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0), 0 12px 30px rgba(0, 0, 0, 0.45); }
+}
+
+.slot-cabinet.is-winner-flash {
+  border-color: var(--accent-cleared-green);
+  animation: winnerBorderPulse 650ms ease-out 2;
+}
+
+/* ==========================================================================
+   Light Theme (Phím T — Phòng học bật đèn sáng / Máy chiếu chói)
+   ========================================================================== */
+
+[data-theme="light"] {
+  --bg-stratosphere: #DCE9F5;
+  --bg-horizon: #EEF5FC;
+  --surface-card: rgba(255, 255, 255, 0.86);
+  --surface-card-fallback: rgba(255, 255, 255, 0.96);
+  --surface-elevated: rgba(241, 246, 252, 0.92);
+  --surface-windshield: rgba(255, 255, 255, 0.76);
+  --surface-console: rgba(241, 246, 252, 0.94);
+  --hud-bg: rgba(255, 255, 255, 0.94);
+  --hud-bg-hover: #E2E8F0;
+  --hud-bg-active: #E0F2FE;
+  --hud-border: rgba(15, 23, 42, 0.24);
+  --border-subtle: rgba(15, 35, 61, 0.18);
+  --border-active: rgba(2, 132, 199, 0.65);
+
+  --ink-primary: #0B192C;
+  --ink-secondary: #1E3A5F;
+  --ink-muted: #475569;
+
+  --accent-icao-cyan: #0284C7;
+  --accent-runway-amber: #D97706;
+  --accent-tcas-red: #DC2626;
+  --accent-cleared-green: #059669;
+  --shadow-card: 0 16px 44px rgba(15, 35, 61, 0.16);
+}
+
+[data-theme="light"] body[data-zone="left"] .stage-scrim {
+  background: linear-gradient(90deg, rgba(240, 247, 255, 0.56) 0%, rgba(240, 247, 255, 0.18) 44%, rgba(240, 247, 255, 0) 64%);
+}
+
+[data-theme="light"] body[data-zone="right"] .stage-scrim {
+  background: linear-gradient(270deg, rgba(240, 247, 255, 0.56) 0%, rgba(240, 247, 255, 0.18) 44%, rgba(240, 247, 255, 0) 64%);
+}
+
+[data-theme="light"] body[data-zone="bottom-left"] .stage-scrim {
+  background: radial-gradient(ellipse 68% 64% at 14% 88%, rgba(240, 247, 255, 0.58) 0%, rgba(240, 247, 255, 0) 70%);
+}
+
+[data-theme="light"] body[data-zone="split-wings"] .stage-scrim {
+  background: linear-gradient(90deg, rgba(240, 247, 255, 0.42) 0%, rgba(240, 247, 255, 0) 32%, rgba(240, 247, 255, 0) 68%, rgba(240, 247, 255, 0.42) 100%);
+}
+
+[data-theme="light"] body[data-zone="top-bottom"] .stage-scrim {
+  background: linear-gradient(180deg, rgba(240, 247, 255, 0.45) 0%, rgba(240, 247, 255, 0) 26%, rgba(240, 247, 255, 0) 66%, rgba(240, 247, 255, 0.50) 100%);
+}
+
+html[data-theme="light"] .hud-brand,
+html[data-theme="light"] .presenter-badge,
+html[data-theme="light"] .hud-btn,
+html[data-theme="light"] .nav-btn,
+html[data-theme="light"] .orbit-hint,
+html[data-theme="light"] .slot-pool-pill {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(15, 23, 42, 0.24) !important;
+  color: #0F172A !important;
+}
+
+html[data-theme="light"] .hud-btn.is-active {
+  background: #E0F2FE !important;
+  border-color: #0284C7 !important;
+  color: #0369A1 !important;
+}
+
+html[data-theme="light"] .hud-btn:hover,
+html[data-theme="light"] .nav-btn:hover {
+  background: #E2E8F0 !important;
+  border-color: rgba(15, 23, 42, 0.35) !important;
+  color: #0F172A !important;
+}
+[data-theme="light"] .progress-dot { background: rgba(15, 35, 61, 0.20); }
+[data-theme="light"] .settings-modal { background: #FFFFFF; color: var(--ink-primary); }
+[data-theme="light"] .data-table th { background: rgba(2, 132, 199, 0.12); }
+
+[data-theme="light"] .cockpit-question-arch {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(2, 132, 199, 0.45);
+}
+
+[data-theme="light"] .slot-option {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.72) 0%, rgba(235, 244, 253, 0.84) 100%);
+  border-color: rgba(15, 35, 61, 0.28);
+  color: var(--ink-primary);
+}
+[data-theme="light"] .slot-option-key {
+  background: rgba(2, 132, 199, 0.14);
+  border-color: rgba(2, 132, 199, 0.45);
+  color: #0284C7;
+}
+[data-theme="light"] .slot-option:hover:not(.is-correct):not(.is-wrong),
+[data-theme="light"] .slot-option:focus-visible:not(.is-correct):not(.is-wrong) {
+  background: linear-gradient(155deg, #E0F2FE 0%, #BAE6FD 100%);
+  border-color: #0284C7;
+  box-shadow: 0 0 26px rgba(2, 132, 199, 0.36), inset 0 0 16px rgba(255, 255, 255, 0.65);
+  color: #0B192C;
+}
+[data-theme="light"] .slot-option:hover:not(.is-correct):not(.is-wrong) .slot-option-key {
+  background: #0284C7;
+  color: #FFFFFF;
+}
+
+[data-theme="light"] .slot-answer-basis { background: rgba(236, 253, 245, 0.94); color: #065F46; }
+[data-theme="light"] .slot-cabinet {
+  background: linear-gradient(180deg, #E2ECF7 0%, #CBD9EB 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 10px 26px rgba(15, 35, 61, 0.14);
+}
+[data-theme="light"] .reel-window { background: #FFFFFF; border-color: rgba(15, 35, 61, 0.24); }
+[data-theme="light"] .reel-window::before { background: linear-gradient(180deg, rgba(226, 236, 247, 0.85) 0%, rgba(255, 255, 255, 0) 100%); }
+[data-theme="light"] .reel-window::after { background: linear-gradient(0deg, rgba(226, 236, 247, 0.85) 0%, rgba(255, 255, 255, 0) 100%); }
+[data-theme="light"] .modal-textarea, [data-theme="light"] .preview-table-wrap { background: #F8FAFC; color: var(--ink-primary); }
+[data-theme="light"] .preview-table th { background: #E2ECF7; }
+[data-theme="light"] .btn-ghost { background: #E2ECF7; color: var(--ink-primary); }
+[data-theme="light"] .btn-primary, [data-theme="light"] .btn-amber { color: #FFFFFF; }
+[data-theme="light"] .penalty-num { color: #B45309; }
+[data-theme="light"] .content-block--red .penalty-num { color: #DC2626; }
+[data-theme="light"] .content-block--cyan .penalty-num { color: #0369A1; }
+[data-theme="light"] .case-media-cap { background: rgba(241, 246, 252, 0.95); color: #1E3A5F; }
+
+/* Zero-scroll polish for Slide 11 Heathrow illustrated card */
+.slide-card--s11 { padding: clamp(16px, 1.8vw, 24px) clamp(20px, 2.2vw, 28px); }
+.slide-card--s11 .case-media { margin: 8px 0 10px; }
+.slide-card--s11 .case-media-img { height: clamp(118px, 13.5vh, 160px); }
+.slide-card--s11 .content-block { padding: 12px 16px; }
+.slide-card--s11 .bullet-list { gap: 7px; }
+
+@media (max-width: 1080px) {
+  .grid-4, .grid-3, .roster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .slot-options-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
