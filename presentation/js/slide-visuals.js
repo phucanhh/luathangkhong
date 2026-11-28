@@ -190,19 +190,19 @@
       title: 'Phân biệt Ngoại lệ Đ14 (Cá nhân) vs Đ15 (Tổ chức)',
       svg:
         '<svg viewBox="0 0 440 240" class="sv-svg" role="img" aria-label="Mức phạt Tổ chức thực tế theo Khoản 1 Điều 3 NĐ 162/2018">' +
-        '<line x1="158" y1="20" x2="158" y2="196" class="sv-axis"/>' +
-        '<text x="18" y="48" class="sv-t-main">Vượt GCN ồn (Đ14.1b)</text>' +
-        '<rect x="164" y="28" width="102" height="28" rx="6" class="sv-bar-amber"/>' +
-        '<text x="276" y="47" class="sv-t-val">20–40 tr (×2)</text>' +
-        '<text x="18" y="96" class="sv-t-main">Thiếu GCN ồn (Đ14.2a)</text>' +
-        '<rect x="164" y="76" width="148" height="28" rx="6" class="sv-bar-red"/>' +
-        '<text x="322" y="95" class="sv-t-val">40–80 tr (×2)</text>' +
-        '<text x="18" y="144" class="sv-t-main">Thiếu Bản đồ (Đ15.6)</text>' +
-        '<rect x="164" y="124" width="136" height="28" rx="6" class="sv-bar-cyan"/>' +
-        '<text x="310" y="143" class="sv-t-val">40–60 tr (TC)</text>' +
-        '<text x="18" y="190" class="sv-t-main">Thiếu HT BVMT (Đ15.7)</text>' +
-        '<rect x="164" y="170" width="176" height="28" rx="6" class="sv-bar-red"/>' +
-        '<text x="348" y="189" class="sv-t-val">80–100 tr (TC)</text>' +
+        '<line x1="176" y1="20" x2="176" y2="196" class="sv-axis"/>' +
+        '<text x="12" y="48" class="sv-t-main">Vượt GCN ồn (Đ14.1b)</text>' +
+        '<rect x="182" y="28" width="76" height="28" rx="6" class="sv-bar-amber"/>' +
+        '<text x="266" y="47" class="sv-t-val">20–40 tr (×2)</text>' +
+        '<text x="12" y="96" class="sv-t-main">Thiếu GCN ồn (Đ14.2a)</text>' +
+        '<rect x="182" y="76" width="112" height="28" rx="6" class="sv-bar-red"/>' +
+        '<text x="302" y="95" class="sv-t-val">40–80 tr (×2)</text>' +
+        '<text x="12" y="144" class="sv-t-main">Thiếu Bản đồ (Đ15.6)</text>' +
+        '<rect x="182" y="124" width="98" height="28" rx="6" class="sv-bar-cyan"/>' +
+        '<text x="288" y="143" class="sv-t-val">40–60 tr (TC)</text>' +
+        '<text x="12" y="190" class="sv-t-main">Thiếu HT BVMT (Đ15.7)</text>' +
+        '<rect x="182" y="170" width="132" height="28" rx="6" class="sv-bar-red"/>' +
+        '<text x="322" y="189" class="sv-t-val">80–100 tr (TC)</text>' +
         '<text x="220" y="226" text-anchor="middle" class="sv-t-sub">K1 Đ3 NĐ 162/2018: Điểm b K1 &amp; điểm a K2 Đ14 là ngoại lệ mức Cá nhân (TC ×2)</text>' +
         '</svg>',
       caption: 'NĐ 17/2026/NĐ-CP (hiệu lực 01/03/2026) bổ sung thẩm quyền xử phạt, giữ nguyên khung phạt tiền.'

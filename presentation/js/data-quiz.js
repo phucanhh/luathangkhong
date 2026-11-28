@@ -1,6 +1,6 @@
 /* ==========================================================================
-   data-quiz.js — 30 Preloaded Student Roster + 5 Scenario Questions (Ô nhiễm Tiếng ồn HK)
-   Mỗi câu hỏi gắn với tình huống thực tiễn & giải thích căn cứ đúng + lý do loại đáp án sai
+   data-quiz.js — 30 Preloaded Student Roster + 5 Concise Review Questions
+   Câu hỏi ôn tập súc tích, bám sát các điểm trọng tâm đã trình bày trên slide
    ========================================================================== */
 
 (function (global) {
@@ -41,82 +41,82 @@
     { id: '202421121', fullName: 'Lê Anh Tùng', slot1: 'Lê', slot2: 'Anh', slot3: 'Tùng' }
   ];
 
-  // Bộ 5 câu hỏi tình huống pháp lý Ô nhiễm Tiếng ồn Hàng không (nhấn R để tùy chỉnh)
+  // Bộ 5 câu hỏi ôn tập ngắn gọn, rõ ràng (bấm R để tùy chỉnh)
   AeroDeck.QUESTIONS = [
     {
       id: 1,
-      topic: 'Tình huống 1 · Chứng nhận Tiếng ồn & Khai thác Tàu bay',
+      topic: 'Mục 1 · Luật HKDDVN 130/2025 & TT 52/2022',
       question:
-        'Tình huống: Một hãng hàng không đưa tàu bay phản lực thương mại vào khai thác tại Việt Nam nhưng chưa có Giấy chứng nhận tiếng ồn được Cục HKVN cấp hoặc công nhận. Hành vi này vi phạm quy định nào và bị xử phạt tiền bao nhiêu đối với tổ chức?',
+        'Theo Luật HKDDVN 130/2025/QH15 (hiệu lực 01/07/2026), điều luật nào quy định trực tiếp việc hạn chế tiếng ồn tàu bay?',
       options: [
-        { key: 'A', text: 'Vi phạm Điều 7 Luật 130/2025/QH15; tổ chức bị phạt 20–40 triệu đồng theo Điều 14 NĐ 162/2018' },
-        { key: 'B', text: 'Vi phạm Điều 9 Luật 130/2025, Điều 3 TT 52/2022 & Đ4.033 TT 01/2011; tổ chức phạt 40–80 triệu đồng (điểm a K2 Đ14 & K1 Đ3 NĐ 162/2018)' },
-        { key: 'C', text: 'Bị xử phạt theo Bảng 5 QCVN 26:2025/BNNMT ở mức 140–160 triệu đồng theo Điều 22 NĐ 45/2022' },
-        { key: 'D', text: 'Không bị xử phạt nếu tàu bay đã có Giấy chứng nhận đủ điều kiện bay từ quốc gia sản xuất' }
+        { key: 'A', text: 'Điều 7 — Phát triển công nghiệp hàng không' },
+        { key: 'B', text: 'Điều 9 — Bảo vệ môi trường trong hoạt động HKDD' },
+        { key: 'C', text: 'Điều 14 — Xử phạt vi phạm tàu bay' },
+        { key: 'D', text: 'Điều 22 — Xử phạt tiếng ồn khu dân cư' }
       ],
       answerKey: 'B',
       legalBasis:
-        'Đúng (B): Điều 9 Luật 130/2025/QH15, Điều 3 TT 52/2022/TT-BGTVT & Điều 4.033 TT 01/2011 bắt buộc có GCN tiếng ồn. Theo điểm a K2 Đ14 NĐ 162/2018, mức 20–40 triệu thuộc ngoại lệ cá nhân tại K1 Đ3 nên tổ chức phạt ×2 = 40–80 triệu đồng. Loại A (Điều 7 nói về phát triển công nghiệp HK & chưa ×2), loại C (Bảng 5 QCVN 26:2025 không áp dụng cho tàu bay), loại D (GCN đủ ĐK bay không thay thế GCN tiếng ồn).'
+        'Đáp án B: Điều 9 Luật 130/2025 quy định trực tiếp nghĩa vụ hạn chế tiếng ồn tàu bay (Điều 7 chỉ nói về công nghiệp HK; Đ14 & Đ22 thuộc Nghị định xử phạt).'
     },
     {
       id: 2,
-      topic: 'Tình huống 2 · Bản đồ Tiếng ồn & QCVN 26:2025/BNNMT',
+      topic: 'Mục 2 · Bản đồ Tiếng ồn & QCVN 26:2025',
       question:
-        'Tình huống: Một cảng hàng không nằm liền kề khu dân cư nhưng không lập Bản đồ tiếng ồn. Nhận định nào sau đây ĐÚNG về trách nhiệm lập bản đồ và vai trò của mức 55/50/45 dBA (Khu vực B, QCVN 26:2025/BNNMT)?',
+        'Theo Điều 8 Thông tư 52/2022/TT-BGTVT, chủ thể nào có trách nhiệm lập Bản đồ tiếng ồn cảng hàng không liền kề khu dân cư?',
       options: [
-        { key: 'A', text: 'Hãng hàng không phải lập bản đồ; mức 55/50/45 dBA tại Bảng 5 dùng phạt trực tiếp từng máy bay hạ cánh' },
-        { key: 'B', text: 'Người khai thác cảng HK phải lập theo ICAO Doc 9911 (K14 Đ6 NĐ 05/2021, Đ8 TT 52/2022) & bị phạt 40–60tr (K6 Đ15 NĐ 162/2018); 55/50/45 dBA chỉ làm ngưỡng tham chiếu đẳng âm' },
-        { key: 'C', text: 'VATM phải lập bản đồ; QCVN 26:2025 áp dụng thay thế cả QCVN 24:2016/BYT cho nhân viên trên sân đỗ' },
-        { key: 'D', text: 'Chỉ cần dùng ngưỡng WHO (45 dB Lden / 40 dB Lnight) làm căn cứ ra quyết định xử phạt hành chính ở Việt Nam' }
+        { key: 'A', text: 'Hãng hàng không khai thác chuyến bay' },
+        { key: 'B', text: 'Người khai thác cảng hàng không, sân bay' },
+        { key: 'C', text: 'Đơn vị kiểm soát không lưu (VATM)' },
+        { key: 'D', text: 'Ủy ban nhân dân cấp huyện' }
       ],
       answerKey: 'B',
       legalBasis:
-        'Đúng (B): Nghĩa vụ lập bản đồ thuộc Người khai thác cảng HK (K14 Đ6 NĐ 05/2021 & Đ8 TT 52/2022 theo Doc 9911), gửi Cục HKVN, Cảng vụ & UBND tỉnh; vi phạm phạt tổ chức 40–60 triệu (K6 Đ15 NĐ 162/2018 — không thuộc ngoại lệ cá nhân ở K1 Đ3). Bảng 5 QCVN 26:2025 chỉ giới hạn đường bộ/sắt, nên 55/50/45 dBA dùng tham chiếu đẳng âm quy hoạch. Loại A (sai chủ thể & Bảng 5), loại C (VATM điều hành bay; sân đỗ dùng QCVN 24:2016/BYT), loại D (WHO là khuyến nghị y tế).'
+        'Đáp án B: Khoản 14 Điều 6 NĐ 05/2021 & Điều 8 TT 52/2022 giao Người khai thác cảng lập bản đồ theo ICAO Doc 9911, gửi Cục HKVN, Cảng vụ HK & UBND cấp tỉnh.'
     },
     {
       id: 3,
-      topic: 'Tình huống 3 · Thử Động cơ Sân đỗ & Không Phạt Trùng',
+      topic: 'Mục 3 · Tiêu chuẩn Tiếng ồn Tàu bay (Annex 16)',
       question:
-        'Tình huống: Một cơ sở bảo dưỡng trong sân bay thử động cơ kéo dài ban đêm không có vách giảm âm (vi phạm Đ9 TT 52/2022), đo tại khu dân cư Khu B vượt 12 dBA so với QCVN 26:2025. Nhận định nào sau đây đúng nhất?',
+        'Đơn vị chuẩn dùng để đo chứng nhận tiếng ồn tại 3 điểm (bên, bay qua, tiếp cận) cho tàu bay phản lực theo ICAO Annex 16 Quyển I là gì?',
       options: [
-        { key: 'A', text: 'Tự động phạt cả hai nghị định NĐ 162/2018 và NĐ 45/2022 cho cùng một hành vi vượt dBA' },
-        { key: 'B', text: 'Chỉ nhắc nhở vì QCVN 26:2025 có thời hạn chuyển tiếp không cần kiểm soát nguồn phát mới' },
-        { key: 'C', text: 'Theo Điều 22 NĐ 45/2022 (K5 vượt 10–<15 dBA): cá nhân phạt 20–40 triệu, tổ chức ×2 = 40–80 triệu, đình chỉ 3–6 tháng; giữ nguyên nguyên tắc một hành vi không bị xử phạt hai lần' },
-        { key: 'D', text: 'Thuộc thẩm quyền xử phạt theo Điều 67 NĐ 45/2022 với mức trần 200 triệu đồng' }
+        { key: 'A', text: 'EPNdB (Effective Perceived Noise decibel)' },
+        { key: 'B', text: 'dB(A) đo chung cho mọi dòng máy bay' },
+        { key: 'C', text: 'Lden theo khuyến nghị của WHO' },
+        { key: 'D', text: 'km/h (tốc độ tiếp cận đường băng)' }
       ],
-      answerKey: 'C',
+      answerKey: 'A',
       legalBasis:
-        'Đúng (C): Cơ sở mặt đất thử động cơ gây ồn vượt 10–<15 dBA ra khu dân cư bị xử phạt theo K5 Đ22 NĐ 45/2022 (cá nhân 20–40tr; tổ chức ×2 = 40–80tr theo K2 Đ6), kèm đình chỉ 3–6 tháng (K11) & buộc chi trả phí đo đạc (K12), đồng thời tuân thủ điểm d K1 Đ3 Luật XLVPHC (không phạt 2 lần cùng hành vi). Loại A (trùng phạt), loại B (sai quy định chuyển tiếp), loại D (sai điều luật Điều 67).'
+        'Đáp án A: Chứng nhận tiếng ồn phản lực dùng EPNdB tại 3 điểm (Chapter 14 giảm ≥ 17 EPNdB so với Chapter 3); dBA/Lden dùng đo ồn môi trường xung quanh.'
     },
     {
       id: 4,
-      topic: 'Tình huống 4 · Khiếu kiện Tiếng ồn Ban đêm & Bồi thường Dân sự',
+      topic: 'Mục 4 · Xử phạt NĐ 162/2018 & NĐ 45/2022',
       question:
-        'Tình huống: Cư dân sống gần sân bay bị mất ngủ do tiếng ồn máy bay bay đêm đúng hành lang không lưu đòi hãng bay bồi thường. Nhận định pháp lý nào CHÍNH XÁC nhất?',
+        'Hành vi khai thác cảng hàng không không có Bản đồ tiếng ồn bị xử phạt theo điều khoản nào của Nghị định 162/2018/NĐ-CP?',
       options: [
-        { key: 'A', text: 'Đương nhiên được bồi thường theo Công ước Rome 1952 dù máy bay bay qua đúng quy tắc không lưu' },
-        { key: 'B', text: 'Công ước Rome 1952 loại trừ thiệt hại do "bay qua thông thường" đúng quy tắc (Đ1.1) và VN chưa tham gia; tại VN đòi bồi thường theo Đ584, Đ601 BLDS 2015 cần chứng minh thiệt hại thực tế & quan hệ nhân quả' },
-        { key: 'C', text: 'Theo án lệ Hatton v. UK (Grand Chamber 2003), Chính phủ Anh vi phạm cả Điều 8 và Điều 13 ECHR vì mọi bay đêm đều trái nhân quyền' },
-        { key: 'D', text: 'Cảng hàng không không có trách nhiệm gì vì mọi tiếng ồn đều do hãng bay gây ra' }
+        { key: 'A', text: 'Điều 22 — Phạt cảnh cáo dưới 2 dBA' },
+        { key: 'B', text: 'Khoản 6 Điều 15 — Phạt tổ chức 40–60 triệu đồng' },
+        { key: 'C', text: 'Điều 67 — Phạt tổ chức 100–200 triệu đồng' },
+        { key: 'D', text: 'Không bị phạt tiền, chỉ nhắc nhở nội bộ' }
       ],
       answerKey: 'B',
       legalBasis:
-        'Đúng (B): Điều 1(1) Rome 1952 miễn trừ thiệt hại từ việc bay qua không phận thông thường hợp pháp và VN không phải thành viên. Tại VN, người dân phải căn cứ Luật HKDDVN 130/2025 & BLDS 2015 (Đ584, Đ601) chứng minh thiệt hại thực tế + nhân quả. Loại A (sai Đ1.1 Rome 1952), loại C (Grand Chamber 08/07/2003 đảo ngược Điều 8 với 12–5, chỉ giữ vi phạm Điều 13), loại D (cảng có nghĩa vụ Đ6, Đ8, Đ9 TT 52/2022).'
+        'Đáp án B: Khoản 6 Điều 15 NĐ 162/2018 quy định phạt tổ chức 40–60 triệu đồng khi thiếu bản đồ tiếng ồn hoặc giải pháp hạn chế ồn (Đ22 thuộc NĐ 45/2022).'
     },
     {
       id: 5,
-      topic: 'Tình huống 5 · Cắt giảm Chuyến bay & Án lệ Schiphol (2024)',
+      topic: 'Mục 5 & 6 · Balanced Approach & Án lệ Thực tế',
       question:
-        'Tình huống: Cơ quan quản lý muốn cắt giảm ngay số lượng chuyến bay hàng năm tại sân bay lớn để giảm tiếng ồn cho cư dân. Theo ICAO Doc 9829 và bài học từ phán quyết Tòa Tối cao Hà Lan (Hoge Raad 12/07/2024), cơ quan này phải làm gì?',
+        'Trong 4 trụ cột Balanced Approach (ICAO Doc 9829), biện pháp "hạn chế khai thác" (cắt giảm chuyến bay đêm) được áp dụng khi nào?',
       options: [
-        { key: 'A', text: 'Có thể cắt ngay trần chuyến bay làm bước đầu tiên vì trụ cột hạn chế khai thác được ưu tiên số 1' },
-        { key: 'B', text: 'Giao cho hãng hàng không tự tối ưu toàn bộ đường bay cất – hạ cánh thay cho đơn vị điều hành bay (VATM)' },
-        { key: 'C', text: 'Thực hiện đủ quy trình Balanced Approach (3 trụ cột: nguồn, quy hoạch đất, khai thác CDO/NADP) trước khi áp dụng hạn chế khai thác như biện pháp cuối cùng' },
-        { key: 'D', text: 'Từ chối áp dụng mọi biện pháp bảo vệ cư dân vì Tòa án Hà Lan bác bỏ hoàn toàn quyền yên tĩnh tại Điều 8 ECHR' }
+        { key: 'A', text: 'Áp dụng đầu tiên thay cho các giải pháp khác' },
+        { key: 'B', text: 'Chỉ áp dụng sau cùng khi 3 trụ cột đầu không đủ hiệu quả' },
+        { key: 'C', text: 'Áp dụng tự do không cần đánh giá tác động' },
+        { key: 'D', text: 'Chỉ áp dụng cho tàu bay trực thăng quân sự' }
       ],
-      answerKey: 'C',
+      answerKey: 'B',
       legalBasis:
-        'Đúng (C): Hoge Raad (12/07/2024) hủy án phúc thẩm và khẳng định cắt giảm chuyến bay tại Schiphol không được bỏ qua trình tự Balanced Approach (Doc 9829 / EU Reg 598/2014): hạn chế khai thác chỉ là bước cuối cùng. Loại A (đảo ngược thứ tự 4 trụ cột), loại B (tối ưu đường bay là trách nhiệm VATM theo Đ6 TT 52/2022), loại D (trong vụ kiện dân sự RBV ngày 20/03/2024, Tòa The Hague vẫn khẳng định Nhà nước vi phạm Điều 8 ECHR).'
+        'Đáp án B: Doc 9829 & phán quyết Tòa Tối cao Hà Lan (vụ Schiphol 12/07/2024) khẳng định hạn chế khai thác là biện pháp cuối cùng sau nguồn phát, đất đai và bay CDO.'
     }
   ];
 })(window);

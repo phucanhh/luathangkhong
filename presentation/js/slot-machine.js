@@ -12,7 +12,7 @@
   'use strict';
 
   var STORAGE_ROSTER_KEY = 'aerodeck_slot_roster_v1';
-  var STORAGE_QUESTIONS_KEY = 'aerodeck_slot_questions_v1';
+  var STORAGE_QUESTIONS_KEY = 'aerodeck_slot_questions_v2';
   var STORAGE_NO_REPEAT_KEY = 'aerodeck_slot_norepeat_v1';
 
   var SVG_CHECK =
