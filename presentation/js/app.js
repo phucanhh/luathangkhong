@@ -81,17 +81,59 @@
   function formatRichText(str) {
     return escapeHtml(str)
       .replace(/\*\*(.+?)\*\*/g, '<strong class="penalty-num">$1</strong>')
+      .replace(/\*([^*]+)\*/g, '<em>$1</em>')
       .replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
   }
 
   function renderCaseImage(slide) {
     if (!slide || !slide.image) return '';
+    if (AeroDeck.getSlideVisual && AeroDeck.getSlideVisual(slide.id)) return '';
     return (
       '<figure class="case-media">' +
       '<img class="case-media-img" src="' + escapeHtml(slide.image) + '" alt="' + escapeHtml(slide.imageCaption || slide.title) + '">' +
       (slide.imageCaption ? '<figcaption class="case-media-cap">' + escapeHtml(slide.imageCaption) + '</figcaption>' : '') +
       '</figure>'
     );
+  }
+
+  function getSectionTitle(slideId) {
+    var id = Number(slideId);
+    if (id === 1) return 'Giới thiệu đề tài';
+    if (id === 2) return 'Nội dung chính';
+    if (id >= 3 && id <= 6) return '1. Nghị định & Điều luật Trách nhiệm';
+    if (id >= 7 && id <= 9) return '2. Phương pháp Đo & Bản đồ Tiếng ồn';
+    if (id >= 10 && id <= 12) return '3. Tiêu chuẩn Tiếng ồn Từng Loại Máy bay';
+    if (id >= 13 && id <= 15) return '4. Mức Xử phạt Vi phạm Tiếng ồn HK';
+    if (id >= 16 && id <= 18) return '5. Biện pháp Giảm thiểu Tiếng ồn';
+    if (id >= 19 && id <= 22) return '6. Các Vụ kiện Thực tế & Liên hệ Việt Nam';
+    if (id === 23) return 'Tổng kết & Hàng không Xanh';
+    if (id === 24) return 'Minigame Ôn tập Pháp lý';
+    return '';
+  }
+
+  function createSideVisualPanel(slide, zone) {
+    if (zone !== 'left' && zone !== 'right') return null;
+    if (!AeroDeck.getSlideVisual) return null;
+    var vis = AeroDeck.getSlideVisual(slide.id);
+    if (!vis) return null;
+
+    var aside = document.createElement('aside');
+    aside.className = 'slide-visual-panel zone-panel' + (vis.compact ? ' is-compact' : '');
+    aside.setAttribute('aria-label', vis.title || 'Minh họa nội dung');
+
+    var mediaHtml = vis.image
+      ? '<div class="sv-img-wrap"><img class="sv-img" src="' + escapeHtml(vis.image) + '" alt="' + escapeHtml(vis.title) + '"></div>'
+      : '<div class="sv-svg-wrap">' + (vis.svg || '') + '</div>';
+
+    aside.innerHTML =
+      '<div class="sv-header">' +
+      (vis.kicker ? '<span class="sv-kicker">' + escapeHtml(vis.kicker) + '</span>' : '') +
+      '<h3 class="sv-title">' + escapeHtml(vis.title) + '</h3>' +
+      '</div>' +
+      mediaHtml +
+      (vis.caption ? '<p class="sv-caption">' + escapeHtml(vis.caption) + '</p>' : '');
+
+    return aside;
   }
 
   function getIcon(name) {
@@ -451,7 +493,7 @@
 
     var camEl = document.getElementById('hud-camera-label');
     if (camEl) {
-      camEl.textContent = slide.id === 24 ? 'Khoang lái · Pilot POV Quiz' : (slide.cameraLabel || '');
+      camEl.textContent = getSectionTitle(slide.id);
     }
 
     var badgeEl = document.getElementById('hud-presenter-badge');
@@ -780,7 +822,13 @@
       appState.mountTimer = null;
 
       document.body.setAttribute('data-zone', zone);
-      stage.className = 'slide-stage zone-' + zone;
+      var visualEl = createSideVisualPanel(slide, zone);
+      var hasAcoustic = slide.id === 7 || slide.id === 10;
+      stage.className =
+        'slide-stage zone-' +
+        zone +
+        (visualEl ? ' has-side-visual' : '') +
+        (hasAcoustic ? ' has-acoustic' : '');
 
       var card = document.createElement('section');
       var isTransparent =
@@ -803,7 +851,13 @@
       } else {
         card.innerHTML = renderSlideInner(slide, zone);
         stage.innerHTML = '';
+        if (visualEl && zone === 'right') {
+          stage.appendChild(visualEl);
+        }
         stage.appendChild(card);
+        if (visualEl && zone === 'left') {
+          stage.appendChild(visualEl);
+        }
         card.querySelectorAll('.toc-card[data-target-slide]').forEach(function (tocBtn) {
           tocBtn.addEventListener('click', function () {
             var targetSlide = Number(tocBtn.getAttribute('data-target-slide'));
@@ -947,7 +1001,7 @@
           '<span class="drawer-slide-num">' + String(s.id).padStart(2, '0') + '</span>' +
           '<span class="drawer-slide-meta">' +
           '<strong>' + escapeHtml(s.title) + '</strong>' +
-          '<small>' + escapeHtml(p ? (p.role ? p.role + ' · ' + p.name : p.name) : 'Tổ bay') + ' · ' + escapeHtml(s.cameraLabel || '') + '</small>' +
+          '<small>' + escapeHtml(p ? (p.role ? p.role + ' · ' + p.name : p.name) : 'Tổ bay') + ' · ' + escapeHtml(getSectionTitle(s.id)) + '</small>' +
           '</span>' +
           '</button>'
         );

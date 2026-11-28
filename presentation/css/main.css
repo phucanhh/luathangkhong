@@ -145,6 +145,146 @@ body[data-zone="cockpit-quiz"] .stage-scrim {
   align-items: center;
 }
 
+.slide-stage.has-side-visual {
+  justify-content: space-between;
+  gap: clamp(14px, 1.8vw, 28px);
+}
+
+.slide-stage.has-side-visual .slide-card--wide {
+  width: min(780px, 55vw);
+}
+
+.slide-stage.has-side-visual .slide-card[data-slide-id="9"],
+.slide-stage.has-side-visual .slide-card[data-slide-id="11"],
+.slide-stage.has-side-visual .slide-card[data-slide-id="19"],
+.slide-stage.has-side-visual .slide-card[data-slide-id="21"] {
+  width: min(800px, 56vw);
+}
+
+/* Floating Visual / Schematic Panel in Adjacent Empty Space (left / right slides) */
+.slide-visual-panel {
+  pointer-events: auto;
+  width: min(560px, 38vw);
+  max-height: calc(100vh - 140px);
+  padding: clamp(14px, 1.5vw, 22px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.slide-stage.has-acoustic .slide-visual-panel.is-compact {
+  align-self: flex-start;
+  margin-top: 4px;
+  width: min(500px, 35vw);
+  padding: 12px 15px;
+  gap: 7px;
+}
+
+.sv-header {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sv-kicker {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent-icao-cyan);
+  text-transform: uppercase;
+}
+
+.sv-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.08rem, 1.24vw, 1.32rem);
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--ink-primary);
+  text-wrap: balance;
+}
+
+.sv-svg-wrap,
+.sv-img-wrap {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: rgba(7, 17, 31, 0.52);
+}
+
+.sv-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.sv-img {
+  width: 100%;
+  height: clamp(200px, 28vh, 300px);
+  object-fit: cover;
+  display: block;
+}
+
+.sv-caption {
+  margin: 0;
+  font-size: clamp(0.88rem, 0.96vw, 1rem);
+  line-height: 1.35;
+  color: var(--ink-secondary);
+  text-wrap: pretty;
+}
+
+/* Vector Schematic Token Palette (Dark & Light Adaptive) */
+.sv-box { fill: rgba(15, 35, 64, 0.85); stroke-width: 1.8; }
+.sv-cyan { stroke: #38BDF8; }
+.sv-amber { stroke: #F59E0B; }
+.sv-red { stroke: #EF4444; }
+.sv-green { stroke: #10B981; }
+.sv-t-main { fill: #F8FAFC; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; }
+.sv-t-sub { fill: #CBD5E1; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 500; }
+.sv-t-val { fill: #38BDF8; font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 800; }
+.sv-arrow { stroke: #94A3B8; stroke-width: 2; fill: none; }
+.sv-axis { stroke: rgba(148, 197, 255, 0.4); stroke-width: 1.5; }
+.sv-runway { stroke: #94A3B8; stroke-width: 3; stroke-dasharray: 8 5; }
+.sv-runway-bar { fill: #475569; stroke: #CBD5E1; stroke-width: 1; }
+.sv-flight { stroke: #10B981; stroke-width: 3; fill: none; }
+.sv-flight-alt { stroke: #F59E0B; stroke-width: 2.5; stroke-dasharray: 5 4; fill: none; }
+.sv-dot-cyan { fill: #38BDF8; }
+.sv-dot-amber { fill: #F59E0B; }
+.sv-dot-red { fill: #EF4444; }
+.sv-bar-cyan { fill: rgba(56, 189, 248, 0.78); }
+.sv-bar-amber { fill: rgba(245, 158, 11, 0.82); }
+.sv-bar-red { fill: rgba(239, 68, 68, 0.82); }
+.sv-bar-green { fill: rgba(16, 185, 129, 0.82); }
+.sv-contour-outer { fill: rgba(56, 189, 248, 0.12); stroke: #38BDF8; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.sv-contour-mid { fill: rgba(245, 158, 11, 0.16); stroke: #F59E0B; stroke-width: 1.5; }
+.sv-contour-inner { fill: rgba(239, 68, 68, 0.24); stroke: #EF4444; stroke-width: 1.8; }
+
+html[data-theme="light"] .sv-svg-wrap,
+html[data-theme="light"] .sv-img-wrap {
+  background: rgba(241, 246, 252, 0.92);
+}
+html[data-theme="light"] .sv-box { fill: rgba(255, 255, 255, 0.96); }
+html[data-theme="light"] .sv-t-main { fill: #0B192C; }
+html[data-theme="light"] .sv-t-sub { fill: #334155; }
+html[data-theme="light"] .sv-t-val { fill: #0369A1; }
+html[data-theme="light"] .sv-axis { stroke: rgba(15, 35, 61, 0.28); }
+html[data-theme="light"] .sv-runway-bar { fill: #334155; stroke: #0F172A; }
+
+@media (max-height: 820px) {
+  .slide-visual-panel { width: min(440px, 35vw); padding: 11px 14px; gap: 6px; }
+  .slide-stage.has-side-visual .slide-card--wide { width: min(740px, 56vw); }
+  .slide-stage.has-acoustic .slide-visual-panel.is-compact { width: min(410px, 33vw); padding: 9px 12px; gap: 4px; }
+  .slide-stage.has-acoustic .sv-svg { max-height: 155px; }
+  .sv-img { height: clamp(160px, 24vh, 220px); }
+}
+
+@media (max-width: 1080px) {
+  .slide-visual-panel { display: none; }
+  .slide-stage.has-side-visual.zone-left { justify-content: flex-start; }
+  .slide-stage.has-side-visual.zone-right { justify-content: flex-end; }
+}
+
 .slide-stage.zone-bottom-left {
   justify-content: flex-start;
   align-items: flex-end;
