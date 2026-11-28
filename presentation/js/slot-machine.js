@@ -13,7 +13,32 @@
 
   var STORAGE_ROSTER_KEY = 'aerodeck_slot_roster_v2';
   var STORAGE_QUESTIONS_KEY = 'aerodeck_slot_questions_v2';
-  var STORAGE_NO_REPEAT_KEY = 'aerodeck_slot_norepeat_v1';
+  var STORAGE_NO_REPEAT_KEY = 'aerodeck_slot_norepeat_v2';
+
+  function cryptoRandomInt(max) {
+    if (max <= 1) return 0;
+    var cryptoObj = global.crypto || global.msCrypto;
+    if (cryptoObj && typeof cryptoObj.getRandomValues === 'function') {
+      var buf = new Uint32Array(1);
+      var limit = Math.floor(0x100000000 / max) * max;
+      do {
+        cryptoObj.getRandomValues(buf);
+      } while (buf[0] >= limit);
+      return buf[0] % max;
+    }
+    return Math.floor(Math.random() * max);
+  }
+
+  function shuffleArray(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = cryptoRandomInt(i + 1);
+      var tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
 
   var SVG_CHECK =
     '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
@@ -270,10 +295,23 @@
     }
   }
 
+  function getWinnerKey(student) {
+    return student && student.full ? String(student.full).trim().toLowerCase() : '';
+  }
+
   function getAvailablePool() {
-    if (!state.excludeWinners) return state.roster.slice();
+    var askedMap = {};
+    for (var i = 0; i < state.questionStates.length; i++) {
+      var w = state.questionStates[i] && state.questionStates[i].winner;
+      var wk = getWinnerKey(w);
+      if (wk) askedMap[wk] = true;
+    }
     return state.roster.filter(function (s) {
-      return !state.usedWinners[s.full];
+      var k = getWinnerKey(s);
+      if (!k) return false;
+      if (askedMap[k]) return false;
+      if (state.excludeWinners && state.usedWinners[k]) return false;
+      return true;
     });
   }
 
@@ -523,7 +561,7 @@
   function pickRandomValues(field, count, finalValue) {
     var values = [];
     for (var i = 0; i < count - 1; i++) {
-      var randStudent = state.roster[Math.floor(Math.random() * state.roster.length)];
+      var randStudent = state.roster[cryptoRandomInt(state.roster.length)];
       values.push(randStudent ? randStudent[field] : '—');
     }
     values.push(finalValue);
@@ -535,14 +573,15 @@
     var qState = state.questionStates[state.currentQ];
     if (!qState || state.isSpinning) return;
 
-    var pool = getAvailablePool();
+    var pool = shuffleArray(getAvailablePool());
     if (pool.length === 0) return;
 
     state.isSpinning = true;
     qState.hasSpun = true;
 
-    var chosen = pool[Math.floor(Math.random() * pool.length)];
-    state.usedWinners[chosen.full] = true;
+    var chosen = pool[cryptoRandomInt(pool.length)];
+    var chosenKey = getWinnerKey(chosen);
+    if (chosenKey) state.usedWinners[chosenKey] = true;
 
     var aero = global.AeroDeck || {};
     if (aero.Scene3D && typeof aero.Scene3D.setSlotSpinning === 'function') {
