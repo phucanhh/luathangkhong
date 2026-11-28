@@ -1,7 +1,7 @@
 /* ==========================================================================
-   Main Deck Controller — 15 Slides, Spatial Open-Center Zones,
+   Main Deck Controller — 24 Slides (6 Chuyên đề), Spatial Open-Center Zones,
    3 Presenters, 3D Camera Sync, Theme Toggle (T), 3D Inspect (H),
-   Fullscreen (F), Settings Modal (R), Cockpit Quiz & Slot Machine (Slide 15).
+   Fullscreen (F), Settings Modal (R), Cockpit Quiz & Slot Machine (Slide 24).
    ========================================================================== */
 
 (function (global) {
@@ -10,23 +10,32 @@
   var AeroDeck = (global.AeroDeck = global.AeroDeck || {});
   var STORAGE_THEME_KEY = 'aerodeck_theme_v1';
 
-  /* ---- 15-Slide Spatial Zone Map (Synced 1:1 with builder-3d camera-rig) ---- */
+  /* ---- 24-Slide Spatial Zone Map (Synced 1:1 with camera-rig.js) ---- */
   var SLIDE_ZONES = {
     1: 'bottom-left',
-    2: 'left',
+    2: 'top-bottom',
     3: 'split-wings',
     4: 'left',
-    5: 'top-bottom',
-    6: 'right',
-    7: 'split-wings',
-    8: 'left',
-    9: 'split-wings',
-    10: 'split-wings',
+    5: 'right',
+    6: 'top-bottom',
+    7: 'left',
+    8: 'right',
+    9: 'left',
+    10: 'left',
     11: 'right',
     12: 'left',
     13: 'right',
-    14: 'top-bottom',
-    15: 'cockpit-quiz'
+    14: 'split-wings',
+    15: 'right',
+    16: 'top-bottom',
+    17: 'right',
+    18: 'left',
+    19: 'right',
+    20: 'left',
+    21: 'right',
+    22: 'left',
+    23: 'top-bottom',
+    24: 'cockpit-quiz'
   };
 
   /* ---- Crisp Inline SVG Icon Library (No Emoji) ---- */
@@ -70,7 +79,9 @@
   }
 
   function formatRichText(str) {
-    return escapeHtml(str).replace(/\*\*(.+?)\*\*/g, '<strong class="penalty-num">$1</strong>');
+    return escapeHtml(str)
+      .replace(/\*\*(.+?)\*\*/g, '<strong class="penalty-num">$1</strong>')
+      .replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
   }
 
   function renderCaseImage(slide) {
@@ -150,23 +161,23 @@
         var tagLbl = c.type === 'VN' ? 'VN' : 'QT';
         return (
           '<a class="citation-link" href="' + escapeHtml(c.url) + '" target="_blank" rel="noopener noreferrer" title="Mở cổng văn bản chính thức">' +
-            '<span class="citation-tag ' + tagCls + '">' + tagLbl + '</span>' +
-            '<span>' + escapeHtml(c.text) + '</span>' +
+          '<span class="citation-tag ' + tagCls + '">' + tagLbl + '</span>' +
+          '<span>' + escapeHtml(c.text) + '</span>' +
           '</a>'
         );
       }).join('');
       return (
         '<div class="' + cls + ' has-links">' +
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' +
-          '<div class="citation-links-wrap">' + linksHtml + '</div>' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' +
+        '<div class="citation-links-wrap">' + linksHtml + '</div>' +
         '</div>'
       );
     }
 
     return (
       '<div class="' + cls + '">' +
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' +
-        '<span>' + escapeHtml(citationText) + '</span>' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' +
+      '<span>' + escapeHtml(citationText) + '</span>' +
       '</div>'
     );
   }
@@ -191,11 +202,11 @@
 
       return (
         '<div class="layout-hero">' +
-          '<div class="hero-kicker">Môn Luật Hàng không · Đại học Bách khoa Hà Nội (HUST)</div>' +
-          '<h1 class="hero-title">' + escapeHtml(slide.title) + '</h1>' +
-          '<p class="hero-subtitle">' + formatRichText(slide.subtitle) + '</p>' +
-          '<div class="hero-presenters">' + chipsHtml + '</div>' +
-          renderCitation(slide, false) +
+        '<div class="hero-kicker">Môn Luật Hàng không · Đại học Bách khoa Hà Nội (HUST)</div>' +
+        '<h1 class="hero-title">' + escapeHtml(slide.title) + '</h1>' +
+        '<p class="hero-subtitle">' + formatRichText(slide.subtitle) + '</p>' +
+        '<div class="hero-presenters">' + chipsHtml + '</div>' +
+        renderCitation(slide, false) +
         '</div>'
       );
     }
@@ -221,39 +232,69 @@
 
       return (
         '<div class="split-wings-shell">' +
-          '<div class="zone-panel zone-header-bar">' +
-            '<h1 class="slide-title">' + escapeHtml(slide.title) + '</h1>' +
-            (slide.subtitle ? '<p class="slide-subtitle">' + formatRichText(slide.subtitle) + '</p>' : '') +
-          '</div>' +
-          '<div class="split-wings-middle">' +
-            '<div class="wing-col">' + leftBlocks.map(renderBlock).join('') + '</div>' +
-            '<div class="wing-col">' + rightBlocks.map(renderBlock).join('') + '</div>' +
-          '</div>' +
-          (bottomBlock ? '<div class="wing-bottom-strip">' + renderBlock(bottomBlock) + '</div>' : '') +
-          renderCitation(slide, true) +
+        '<div class="zone-panel zone-header-bar">' +
+        '<h1 class="slide-title">' + escapeHtml(slide.title) + '</h1>' +
+        (slide.subtitle ? '<p class="slide-subtitle">' + formatRichText(slide.subtitle) + '</p>' : '') +
+        '</div>' +
+        '<div class="split-wings-middle">' +
+        '<div class="wing-col">' + leftBlocks.map(renderBlock).join('') + '</div>' +
+        '<div class="wing-col">' + rightBlocks.map(renderBlock).join('') + '</div>' +
+        '</div>' +
+        (bottomBlock ? '<div class="wing-bottom-strip">' + renderBlock(bottomBlock) + '</div>' : '') +
+        renderCitation(slide, true) +
         '</div>'
       );
     }
 
-    /* ---- Zone: top-bottom (S05, S14 — Middle Aircraft Band 100% Open) ---- */
+    /* ---- Zone: top-bottom (S02 TOC, S06, S16, S23 — Middle Aircraft Band Open) ---- */
     if (zone === 'top-bottom') {
+      if (slide.layout === 'toc') {
+        var tocHtml = (slide.tocItems || [])
+          .map(function (item) {
+            var accentCls = item.accent ? ' content-block--' + item.accent : ' content-block--cyan';
+            return (
+              '<button class="toc-card content-block' + accentCls + '" type="button" data-target-slide="' + Number(item.targetSlide) + '">' +
+              '<div class="toc-card-top">' +
+              '<span class="toc-num">' + escapeHtml(item.num) + '</span>' +
+              '<span class="toc-presenter">' + escapeHtml(item.presenter) + '</span>' +
+              '</div>' +
+              '<h3 class="block-title toc-card-title">' + escapeHtml(item.title) + '</h3>' +
+              '<p class="block-body toc-card-desc">' + escapeHtml(item.desc) + '</p>' +
+              '</button>'
+            );
+          })
+          .join('');
+        return (
+          '<div class="top-bottom-shell toc-shell">' +
+          '<div class="zone-panel zone-header-bar">' +
+          '<h1 class="slide-title">' + escapeHtml(slide.title) + '</h1>' +
+          (slide.subtitle ? '<p class="slide-subtitle">' + formatRichText(slide.subtitle) + '</p>' : '') +
+          '</div>' +
+          '<div class="top-bottom-deck">' +
+          '<div class="toc-grid" role="navigation" aria-label="Bố cục 6 chuyên đề">' + tocHtml + '</div>' +
+          renderCitation(slide, true) +
+          '</div>' +
+          '</div>'
+        );
+      }
+
       var tbBlocks = slide.blocks || [];
       var gridCls = tbBlocks.length >= 4 ? 'grid-4' : 'grid-3';
       return (
         '<div class="top-bottom-shell">' +
-          '<div class="zone-panel zone-header-bar">' +
-            '<h1 class="slide-title">' + escapeHtml(slide.title) + '</h1>' +
-            (slide.subtitle ? '<p class="slide-subtitle">' + formatRichText(slide.subtitle) + '</p>' : '') +
-          '</div>' +
-          '<div class="top-bottom-deck">' +
-            '<div class="' + gridCls + '">' + tbBlocks.map(renderBlock).join('') + '</div>' +
-            renderCitation(slide, true) +
-          '</div>' +
+        '<div class="zone-panel zone-header-bar">' +
+        '<h1 class="slide-title">' + escapeHtml(slide.title) + '</h1>' +
+        (slide.subtitle ? '<p class="slide-subtitle">' + formatRichText(slide.subtitle) + '</p>' : '') +
+        '</div>' +
+        '<div class="top-bottom-deck">' +
+        '<div class="' + gridCls + '">' + tbBlocks.map(renderBlock).join('') + '</div>' +
+        renderCitation(slide, true) +
+        '</div>' +
         '</div>'
       );
     }
 
-    /* ---- Zones: left / right (S02, S04, S06, S08, S11, S12, S13) ---- */
+    /* ---- Zones: left / right ---- */
     var header =
       '<h1 class="slide-title">' + escapeHtml(slide.title) + '</h1>' +
       (slide.subtitle ? '<p class="slide-subtitle">' + formatRichText(slide.subtitle) + '</p>' : '');
@@ -279,7 +320,7 @@
           return (
             '<li class="bullet-item">' +
             '<span class="bullet-marker" aria-hidden="true"></span>' +
-            '<span><strong>' + escapeHtml(b.heading) + ':</strong> ' + escapeHtml(b.text) + '</span>' +
+            '<span><strong>' + escapeHtml(b.heading) + ':</strong> ' + formatRichText(b.text) + '</span>' +
             '</li>'
           );
         })
@@ -289,12 +330,30 @@
         header +
         '<div class="stat-row-compact">' + statHtml + '</div>' +
         '<ul class="bullet-list">' + listHtml + '</ul>' +
-        renderCitation(slide.citation, false)
+        renderCitation(slide, false)
       );
     }
 
     if (slide.layout === 'stat-table') {
       var t = slide.table || { headers: [], rows: [] };
+      var statsInline = Array.isArray(slide.heroStat) ? slide.heroStat : [];
+      var inlineStatHtml = statsInline.length
+        ? '<div class="stat-row-compact stat-row-inline">' +
+          statsInline
+            .map(function (st) {
+              return (
+                '<div class="stat-panel">' +
+                '<div class="stat-value' + getStatAccentClass(st.accent) + '">' +
+                escapeHtml(st.value) +
+                (st.unit ? '<span class="stat-unit">' + escapeHtml(st.unit) + '</span>' : '') +
+                '</div>' +
+                '<div class="stat-label">' + escapeHtml(st.label) + '</div>' +
+                '</div>'
+              );
+            })
+            .join('') +
+          '</div>'
+        : '';
       var headHtml =
         '<tr>' +
         t.headers.map(function (h) { return '<th>' + escapeHtml(h) + '</th>'; }).join('') +
@@ -312,15 +371,16 @@
 
       return (
         header +
+        inlineStatHtml +
         '<table class="data-table"><thead>' + headHtml + '</thead><tbody>' + rowsHtml + '</tbody></table>' +
         '<div class="grid-2">' + (slide.blocks || []).map(renderBlock).join('') + '</div>' +
-        renderCitation(slide.citation, false)
+        renderCitation(slide, false)
       );
     }
 
-    // Side panel: use horizontal grids for S06, S11 (grid-2) and S12 (grid-2 timeline 4 steps) for zero vertical scroll!
+    // Side panel: use horizontal grids for multi-column/timeline/case layouts for zero vertical scroll
     var containerCls =
-      slide.id === 6 || slide.id === 11 || slide.id === 12
+      slide.layout === 'two-col' || slide.layout === 'case-split' || slide.layout === 'timeline'
         ? 'grid-2'
         : 'stack-col';
     return (
@@ -347,8 +407,8 @@
     });
     groups.push({
       label: 'Tổ bay · Mini-game',
-      start: 15,
-      end: 15,
+      start: 24,
+      end: 24,
       color: '#F59E0B'
     });
 
@@ -396,7 +456,7 @@
 
     var camEl = document.getElementById('hud-camera-label');
     if (camEl) {
-      camEl.textContent = slide.id === 15 ? 'Khoang lái · Pilot POV Quiz' : (slide.cameraLabel || '');
+      camEl.textContent = slide.id === 24 ? 'Khoang lái · Pilot POV Quiz' : (slide.cameraLabel || '');
     }
 
     var badgeEl = document.getElementById('hud-presenter-badge');
@@ -660,7 +720,7 @@
         rumble.start(now);
         rumble.stop(now + dur);
         audioSim.activeNodes.push(noiseSrc, rumble, bp, lp, rumbleGain, masterGain);
-      } catch (_) {}
+      } catch (_) { }
     }
 
     startAcousticVisualizer(presetKey);
@@ -670,11 +730,11 @@
   function triggerSlideAudioSimulation(slideId) {
     stopAudioSimulation();
     var panel = document.getElementById('acoustic-panel');
-    var showPanel = slideId === 2 || slideId === 4;
+    var showPanel = slideId === 7 || slideId === 10;
     if (panel) panel.hidden = !showPanel;
     if (!showPanel) return;
 
-    var defaultPreset = slideId === 2 ? 'takeoff' : 'chapter14';
+    var defaultPreset = slideId === 7 ? 'takeoff' : 'chapter14';
     audioSim.activePreset = defaultPreset;
     var p = ACOUSTIC_PRESETS[defaultPreset];
     updateAcousticMeterUI(p.targetDb, p.color, 'Chọn ngưỡng để nghe thử (3.5s)');
@@ -730,9 +790,13 @@
       var card = document.createElement('section');
       var isTransparent =
         zone === 'split-wings' || zone === 'top-bottom' || zone === 'cockpit-quiz';
+      var isWideSide =
+        (zone === 'left' || zone === 'right') &&
+        (slide.layout === 'two-col' || slide.layout === 'case-split' || slide.layout === 'timeline' || slide.layout === 'stat-table');
       card.className =
         'slide-card slide-card--' +
         zone +
+        (isWideSide ? ' slide-card--wide' : '') +
         (isTransparent ? ' slide-card--transparent' : '');
       card.setAttribute('data-slide-id', String(slide.id));
       card.setAttribute('data-zone', zone);
@@ -745,6 +809,12 @@
         card.innerHTML = renderSlideInner(slide, zone);
         stage.innerHTML = '';
         stage.appendChild(card);
+        card.querySelectorAll('.toc-card[data-target-slide]').forEach(function (tocBtn) {
+          tocBtn.addEventListener('click', function () {
+            var targetSlide = Number(tocBtn.getAttribute('data-target-slide'));
+            if (targetSlide >= 1) goToSlide(targetSlide - 1);
+          });
+        });
       }
 
       if (!instant && global.gsap) {
@@ -846,27 +916,21 @@
     }
     if (appState.hideCard) {
       if (!inspectRafId) inspectRafId = requestAnimationFrame(updateInspectCalloutLoop);
-    } else {
-      if (inspectRafId) {
-        cancelAnimationFrame(inspectRafId);
-        inspectRafId = null;
-      }
-      document.querySelectorAll('.inspect-cam-btn').forEach(function (b) {
-        b.classList.remove('is-active');
-      });
-      if (AeroDeck.Scene3D && typeof AeroDeck.Scene3D.goToSlide === 'function') {
-        AeroDeck.Scene3D.goToSlide(appState.currentIndex + 1, false);
-      }
+    } else if (inspectRafId) {
+      cancelAnimationFrame(inspectRafId);
+      inspectRafId = null;
     }
   }
 
-  /* ---- Quick Slide Navigator Drawer (Phím G / Click 01/15) ---- */
+  /* ---- Quick Slide Navigator Drawer (Phím G / Click 01/24) ---- */
   var SLIDE_CHAPTERS = [
-    { title: '1. Tổng quan & Cơ sở vật lý âm học', ids: [1, 2] },
-    { title: '2. Khung pháp lý Quốc tế ICAO', ids: [3, 4, 5] },
-    { title: '3. Pháp luật Việt Nam & Chế tài', ids: [6, 7, 8, 9] },
-    { title: '4. Giải pháp, Án lệ & Hàng không Xanh', ids: [10, 11, 12, 13, 14] },
-    { title: '5. Minigame Ôn tập (Buồng lái)', ids: [15] }
+    { title: '0. Bìa & Mục lục tổng quan', ids: [1, 2] },
+    { title: '1. Nghị định & Điều luật Trách nhiệm', ids: [3, 4, 5, 6] },
+    { title: '2. Phương pháp Đo & Bản đồ Tiếng ồn', ids: [7, 8, 9] },
+    { title: '3. Tiêu chuẩn Tiếng ồn Từng Loại Máy bay', ids: [10, 11, 12] },
+    { title: '4. Mức Xử phạt Vi phạm Tiếng ồn HK', ids: [13, 14, 15] },
+    { title: '5. Biện pháp Giảm thiểu Tiếng ồn', ids: [16, 17, 18] },
+    { title: '6. Vụ kiện Thực tế, Tổng kết & Minigame', ids: [19, 20, 21, 22, 23, 24] }
   ];
 
   function openSlideDrawer() {
@@ -885,18 +949,18 @@
         var activeCls = idx === appState.currentIndex ? ' is-current' : '';
         return (
           '<button class="drawer-slide-item' + activeCls + '" data-slide-idx="' + idx + '" type="button">' +
-            '<span class="drawer-slide-num">' + String(s.id).padStart(2, '0') + '</span>' +
-            '<span class="drawer-slide-meta">' +
-              '<strong>' + escapeHtml(s.title) + '</strong>' +
-              '<small>' + escapeHtml(p ? (p.role ? p.role + ' · ' + (p.fullName || p.name) : (p.fullName || p.name)) : 'Tổ bay') + ' · ' + escapeHtml(s.cameraLabel || '') + '</small>' +
-            '</span>' +
+          '<span class="drawer-slide-num">' + String(s.id).padStart(2, '0') + '</span>' +
+          '<span class="drawer-slide-meta">' +
+          '<strong>' + escapeHtml(s.title) + '</strong>' +
+          '<small>' + escapeHtml(p ? (p.role ? p.role + ' · ' + p.name : p.name) : 'Tổ bay') + ' · ' + escapeHtml(s.cameraLabel || '') + '</small>' +
+          '</span>' +
           '</button>'
         );
       }).join('');
       return (
         '<section class="drawer-chapter">' +
-          '<h3 class="drawer-chapter-title">' + escapeHtml(chap.title) + '</h3>' +
-          '<div class="drawer-slide-grid">' + cards + '</div>' +
+        '<h3 class="drawer-chapter-title">' + escapeHtml(chap.title) + '</h3>' +
+        '<div class="drawer-slide-grid">' + cards + '</div>' +
         '</section>'
       );
     }).join('');
@@ -938,17 +1002,17 @@
       var list = (group.items || []).map(function (item) {
         return (
           '<li>' +
-            '<a class="ref-item-link" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">' +
-              '<span class="citation-tag ' + tagCls + '">' + escapeHtml(group.badge) + '</span>' +
-              '<span>' + escapeHtml(item.title) + '</span>' +
-            '</a>' +
+          '<a class="ref-item-link" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">' +
+          '<span class="citation-tag ' + tagCls + '">' + escapeHtml(group.badge) + '</span>' +
+          '<span>' + escapeHtml(item.title) + '</span>' +
+          '</a>' +
           '</li>'
         );
       }).join('');
       return (
         '<section class="drawer-chapter">' +
-          '<h3 class="drawer-chapter-title">' + escapeHtml(group.category) + '</h3>' +
-          '<ul class="refs-list">' + list + '</ul>' +
+        '<h3 class="drawer-chapter-title">' + escapeHtml(group.category) + '</h3>' +
+        '<ul class="refs-list">' + list + '</ul>' +
         '</section>'
       );
     }).join('');

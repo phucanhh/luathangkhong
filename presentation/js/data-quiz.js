@@ -37,82 +37,82 @@
     { id: '202421121', fullName: 'Lê Anh Tùng', slot1: 'Lê', slot2: 'Anh', slot3: 'Tùng' }
   ];
 
-  // Bộ 5 câu hỏi ôn tập chất lượng nhất chuẩn pháp lý 2026 (trải đều 3 phần; có thể chỉnh sửa/thay thế trực tiếp trong Modal phím R)
+  // Bộ 5 câu hỏi ôn tập bao phủ đủ 6 chuyên đề mới (có thể chỉnh sửa/thay thế trực tiếp trong Modal phím R)
   AeroDeck.QUESTIONS = [
     {
       id: 1,
-      topic: 'Phần 1 · ICAO Balanced Approach',
+      topic: 'Mục 1 · Luật HKDDVN 130/2025 & TT 52/2022',
       question:
-        'Trong 4 trụ cột của Cách tiếp cận Cân bằng (Balanced Approach — ICAO Doc 9829), biện pháp nào chỉ được phép áp dụng sau cùng?',
+        'Theo Luật HKDDVN số 130/2025/QH15 (hiệu lực 01/07/2026) và Thông tư 52/2022/TT-BGTVT, điều khoản nào quy định trực tiếp việc giảm phát thải và hạn chế tiếng ồn tàu bay?',
       options: [
-        { key: 'A', text: 'Giảm tiếng ồn tại nguồn (Chapter 4 / Chapter 14)' },
-        { key: 'B', text: 'Quy hoạch và quản lý sử dụng đất quanh sân bay' },
-        { key: 'C', text: 'Quy trình khai thác giảm tiếng ồn (CDO)' },
-        { key: 'D', text: 'Hạn chế khai thác (Operating restrictions)' }
-      ],
-      answerKey: 'D',
-      legalBasis:
-        'ICAO Doc 9829 — Guidance on the Balanced Approach to Aircraft Noise Management (chỉ áp dụng hạn chế khai thác sau khi đánh giá 3 trụ cột trên).'
-    },
-    {
-      id: 2,
-      topic: 'Phần 2 · Luật HKDDVN 2026',
-      question:
-        'Luật Hàng không dân dụng Việt Nam số 130/2025/QH15 có hiệu lực từ ngày nào và quy định nguyên tắc giảm phát thải khí thải, hạn chế tiếng ồn tàu bay tại điều nào?',
-      options: [
-        { key: 'A', text: '01/01/2026 — Điều 7' },
-        { key: 'B', text: '01/07/2026 — Điều 9' },
-        { key: 'C', text: '01/01/2027 — Điều 54' },
-        { key: 'D', text: '01/03/2026 — Điều 26' }
+        { key: 'A', text: 'Điều 7 Luật 130/2025 & TT 12/2022/TT-BGTVT' },
+        { key: 'B', text: 'Điều 9 Luật 130/2025 & Điều 3, 6, 9 TT 52/2022/TT-BGTVT' },
+        { key: 'C', text: 'Điều 54 Luật 130/2025 & VBHN 20/2020' },
+        { key: 'D', text: 'Điều 26 Luật 130/2025 & NĐ 05/2022/NĐ-CP' }
       ],
       answerKey: 'B',
       legalBasis:
-        'Luật Hàng không dân dụng Việt Nam số 130/2025/QH15 (Quốc hội khóa XV thông qua 10/12/2025, hiệu lực 01/07/2026), Điều 9 (Bảo vệ môi trường trong hoạt động HKDD).'
+        'Điều 9 Luật HKDDVN số 130/2025/QH15 (thông qua 10/12/2025, hiệu lực 01/07/2026) và các Điều 3, 6, 8, 9 Thông tư 52/2022/TT-BGTVT.'
     },
     {
-      id: 3,
-      topic: 'Phần 2 · QCVN 26:2025/BNNMT',
+      id: 2,
+      topic: 'Mục 2 · Đo ồn & Bản đồ QCVN 26:2025/BNNMT',
       question:
-        'Theo quy chuẩn mới QCVN 26:2025/BNNMT, giới hạn tiếng ồn tối đa tại Khu vực B (khu dân cư, nhà ở) cho 3 khung giờ Ngày / Tối / Đêm lần lượt là bao nhiêu?',
+        'Theo QCVN 26:2025/BNNMT và Điều 8 TT 52/2022, giới hạn tiếng ồn Khu vực B (khu dân cư) cho 3 khung giờ Ngày / Tối / Đêm lần lượt là bao nhiêu?',
       options: [
         { key: 'A', text: '70 / 60 / 55 dBA' },
-        { key: 'B', text: '55 / 50 / 45 dBA' },
+        { key: 'B', text: '55 / 50 / 45 dBA (bắt buộc chuyển tiếp xong từ 01/01/2027)' },
         { key: 'C', text: '65 / 55 / 50 dBA' },
         { key: 'D', text: '50 / 45 / 40 dBA' }
       ],
       answerKey: 'B',
       legalBasis:
-        'Thông tư 01/2025/TT-BNNMT ban hành QCVN 26:2025/BNNMT (hiệu lực 14/11/2025, bắt buộc toàn quốc 01/01/2027; thay thế QCVN 26:2010/BTNMT).'
+        'Thông tư 01/2025/TT-BNNMT ban hành QCVN 26:2025/BNNMT (chuyển tiếp hết 31/12/2026, bắt buộc toàn quốc 01/01/2027); Bản đồ lập theo ICAO Doc 9911 & QĐ 554/QĐ-CHK.'
+    },
+    {
+      id: 3,
+      topic: 'Mục 3 · Tiêu chuẩn Từng loại Tàu bay (Annex 16)',
+      question:
+        'Trong ICAO Annex 16 Quyển I, tiêu chuẩn tiếng ồn đối với tàu bay cánh quạt nhẹ (MTOM ≤ 8.618 kg) và trực thăng được quy định tại các Chương nào?',
+      options: [
+        { key: 'A', text: 'Cánh quạt nhẹ: Chapter 6 & 10 (dBA LAmax) · Trực thăng: Chapter 8 & 11' },
+        { key: 'B', text: 'Cùng áp dụng chung một mức 65–107 dBA theo khoảng cách sân bay' },
+        { key: 'C', text: 'Chỉ áp dụng Chapter 14 cho mọi loại tàu bay và trực thăng' },
+        { key: 'D', text: 'Trực thăng áp dụng Chapter 2, cánh quạt nhẹ áp dụng Chapter 12' }
+      ],
+      answerKey: 'A',
+      legalBasis:
+        'ICAO Annex 16 Volume I phân tách rõ: Phản lực & cánh quạt > 8.618 kg (Ch. 3/4/14, EPNdB); cánh quạt nhẹ ≤ 8.618 kg (Ch. 6/10, dBA LAmax); trực thăng (Ch. 8/11).'
     },
     {
       id: 4,
-      topic: 'Phần 2 · Chế tài NĐ 45/2022',
+      topic: 'Mục 4 · Xử phạt NĐ 162/2018 & NĐ 45/2022',
       question:
-        'Theo Điều 22 Nghị định 45/2022/NĐ-CP, mức phạt tiền tối đa đối với tổ chức gây tiếng ồn vượt quy chuẩn kỹ thuật từ 40 dBA trở lên là bao nhiêu?',
+        'Điểm khác biệt về chủ thể áp dụng mức phạt tiền ghi trong Điều 14–15 NĐ 162/2018/NĐ-CP so với Điều 22 NĐ 45/2022/NĐ-CP là gì?',
       options: [
-        { key: 'A', text: '160 triệu đồng' },
-        { key: 'B', text: '200 triệu đồng' },
-        { key: 'C', text: '320 triệu đồng (kèm đình chỉ hoạt động 6–12 tháng)' },
-        { key: 'D', text: '500 triệu đồng' }
+        { key: 'A', text: 'Cả hai Nghị định đều ghi mức phạt cá nhân, tổ chức nhân đôi' },
+        { key: 'B', text: 'NĐ 162/2018 ghi sẵn mức Tổ chức (cá nhân 1/2); NĐ 45/2022 ghi mức Cá nhân (tổ chức ×2, tối đa 320tr)' },
+        { key: 'C', text: 'NĐ 45/2022 chỉ phạt cảnh cáo không có khung tiền' },
+        { key: 'D', text: 'Cả hai Nghị định đều xử phạt tại Điều 67 với mức tối đa 200 triệu' }
       ],
-      answerKey: 'C',
+      answerKey: 'B',
       legalBasis:
-        'Khoản 10 Điều 22 & Khoản 2 Điều 6 Nghị định 45/2022/NĐ-CP (cá nhân 140–160 triệu; tổ chức phạt gấp 2 lần).'
+        'Khoản 3 Điều 3 NĐ 162/2018/NĐ-CP (mức Chương II là mức tổ chức: 20–40tr thiếu GCN ồn, 40–60tr thiếu bản đồ ồn); Khoản 2 Điều 6 & Điều 22 NĐ 45/2022/NĐ-CP (cá nhân 140–160tr, tổ chức ×2 = 280–320tr).'
     },
     {
       id: 5,
-      topic: 'Phần 3 · Án lệ Schiphol & CORSIA 2026',
+      topic: 'Mục 5 & 6 · Balanced Approach & Án lệ Thực tế',
       question:
-        'Vì sao Tòa án Tối cao Hà Lan (07/2024) phán quyết Chính phủ Hà Lan không được đơn phương cắt trần 460.000 chuyến/năm tại sân bay Schiphol?',
+        'Điểm chung cốt lõi rút ra từ phán quyết Grand Chamber vụ Hatton v. UK (2003) và Tòa Tối cao Hà Lan vụ Schiphol (07/2024) là gì?',
       options: [
-        { key: 'A', text: 'Vì sân bay Schiphol không vượt ngưỡng tiếng ồn của WHO' },
-        { key: 'B', text: 'Vì Hà Lan chưa tham gia cơ chế CORSIA của ICAO' },
-        { key: 'C', text: 'Vì đã bỏ qua quy trình Cách tiếp cận Cân bằng (Balanced Approach) bắt buộc' },
-        { key: 'D', text: 'Vì các hãng hàng không được miễn trừ hoàn toàn trách nhiệm tiếng ồn' }
+        { key: 'A', text: 'Cấm toàn bộ chuyến bay đêm ngay lập tức mà không cần đánh giá tác động' },
+        { key: 'B', text: 'Hãng hàng không được miễn mọi nghĩa vụ giảm ồn nếu có Giấy chứng nhận loại' },
+        { key: 'C', text: 'Bảo vệ cư dân là bắt buộc, nhưng hạn chế khai thác phải tuân thủ quy trình cân bằng (Balanced Approach) & bảo đảm quyền khiếu kiện' },
+        { key: 'D', text: 'Sân bay Heathrow phải bồi thường 50 triệu bảng Anh theo Đạo luật 1974' }
       ],
       answerKey: 'C',
       legalBasis:
-        'Phán quyết Tòa án Tối cao Hà Lan (07/2024) áp dụng Quy định EU 598/2014 & ICAO Doc 9829; song song đó Việt Nam chính thức tham gia CORSIA (Annex 16 Vol IV) từ 01/01/2026.'
+        'Hatton v. UK (Grand Chamber 08/07/2003: margin of appreciation ở Đ8, vi phạm Đ13); Hoge Raad (12/07/2024: cắt giảm chuyến Schiphol bắt buộc qua Balanced Approach EU 598/2014 & ICAO Doc 9829).'
     }
   ];
 })(window);

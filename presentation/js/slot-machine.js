@@ -421,18 +421,18 @@
       '</div>' +
       '</div>' +
 
-          '<div class="slot-footer-row">' +
-            '<div class="' + statusClass + '" id="slot-status-banner">' + escapeHtml(statusText) + '</div>' +
-            '<div class="slot-action-btns">' +
-              (pool.length === 0
-                ? '<button class="btn-amber" id="slot-btn-refill" type="button">Mở lại vòng quay</button>'
-                : '<button class="btn-amber" id="slot-btn-spin" type="button"' + (canSpin ? '' : ' disabled') + '>' + (qState.winner ? 'Quay tiếp (Enter)' : 'Gạt cần quay (Enter)') + '</button>') +
-              '<button class="btn-primary" id="slot-btn-reveal" type="button">' + (qState.answerRevealed ? 'Ẩn đáp án' : 'Hiện đáp án &amp; Giải thích pháp lý') + '</button>' +
-              '<button class="btn-ghost" id="slot-btn-prev-q" type="button"' + (state.currentQ === 0 ? ' disabled' : '') + '>Câu trước</button>' +
-              '<button class="btn-ghost" id="slot-btn-next-q" type="button"' + (state.currentQ >= state.questions.length - 1 ? ' disabled' : '') + '>Câu tiếp</button>' +
-            '</div>' +
-          '</div>' +
-        '</div>' +
+      '<div class="slot-footer-row">' +
+      '<div class="' + statusClass + '" id="slot-status-banner">' + escapeHtml(statusText) + '</div>' +
+      '<div class="slot-action-btns">' +
+      (pool.length === 0
+        ? '<button class="btn-amber" id="slot-btn-refill" type="button">Mở lại vòng quay</button>'
+        : '<button class="btn-amber" id="slot-btn-spin" type="button"' + (canSpin ? '' : ' disabled') + '>' + (qState.winner ? 'Quay tiếp (Enter)' : 'Gạt cần quay (Enter)') + '</button>') +
+      '<button class="btn-primary" id="slot-btn-reveal" type="button">' + (qState.answerRevealed ? 'Ẩn đáp án' : 'Hiện đáp án &amp; Giải thích pháp lý') + '</button>' +
+      '<button class="btn-ghost" id="slot-btn-prev-q" type="button"' + (state.currentQ === 0 ? ' disabled' : '') + '>Câu trước</button>' +
+      '<button class="btn-ghost" id="slot-btn-next-q" type="button"' + (state.currentQ >= state.questions.length - 1 ? ' disabled' : '') + '>Câu tiếp</button>' +
+      '</div>' +
+      '</div>' +
+      '</div>' +
       '</div>';
 
     bindStageEvents();

@@ -11,7 +11,7 @@
 
   window.AeroDeck = window.AeroDeck || {};
 
-  // Calibrated 15-slide camera keyframes aligned with negative-space UI zones (#29)
+  // Calibrated 24-slide camera keyframes aligned with negative-space UI zones
   var SLIDE_KEYFRAMES = [
     null, // index 0 unused (1-based indexing)
     // 01: Hero Cover (zone: bottom-left -> aircraft framed UPPER-RIGHT)
@@ -21,98 +21,161 @@
       runway: [true, -6.5], city: false, clouds: [true, 9.0, 0xcbd5e1, 0.34], hangar: 0,
       pitch: 0, roll: 0, sway: 1.0, orbitAuto: false, interiorCam: false
     },
-    // 02: High Runway Angle (zone: left -> aircraft + noise rings framed RIGHT)
+    // 02: Table of Contents (zone: top-bottom -> panoramic aircraft band CENTER)
     {
-      pos: [-14.5, 13.0, 17.5], lookAt: [-3.5, -3.5, -5.5], fov: 48,
-      sky: 0, cutaway: 0, noise: 0.85, door: 0, hud: 0, gear: 0, interior: 0,
-      runway: [true, -6.5], city: true, clouds: [true, 8.0, 0xcbd5e1, 0.25], hangar: 0,
-      pitch: 0, roll: 0, sway: 0.9, orbitAuto: false, interiorCam: false
+      pos: [0.0, 9.8, 25.5], lookAt: [0.0, -0.3, 0.0], fov: 46,
+      sky: 0, cutaway: 0, noise: 0.4, door: 0, hud: 0, gear: 0, interior: 0,
+      runway: [true, -6.5], city: true, clouds: [true, 8.5, 0xcbd5e1, 0.28], hangar: 0,
+      pitch: 0, roll: 0, sway: 0.65, orbitAuto: false, interiorCam: false
     },
-    // 03: ICAO Annex 16 (zone: split-wings -> aircraft framed CENTER)
+    // 03: Mục 1 - Khung Quốc tế Chicago 1944 (zone: split-wings -> aircraft CENTER)
     {
       pos: [21.5, 3.0, 4.5], lookAt: [0.0, 0.3, 0.0], fov: 42,
       sky: 0, cutaway: 0, noise: 0, door: 0, hud: 0, gear: 0, interior: 0,
       runway: [false, -14.0], city: false, clouds: [true, 10.5, 0xcbd5e1, 0.34], hangar: 0,
       pitch: 0, roll: 0, sway: 1.0, orbitAuto: false, interiorCam: false
     },
-    // 04: Right Turbofan Engine Close-up (zone: left -> engine framed RIGHT)
+    // 04: Mục 1 - Luật HKDDVN 130/2025/QH15 (zone: left -> aircraft + runway rings RIGHT)
     {
-      pos: [9.4, -0.85, 8.2], lookAt: [4.1, -1.25, 3.0], fov: 40,
-      sky: 0, cutaway: 0, noise: 1.0, door: 0, hud: 0, gear: 0, interior: 0,
-      runway: [false, -14.0], city: false, clouds: [true, 12.0, 0xcbd5e1, 0.30], hangar: 0,
-      pitch: 0, roll: 0, sway: 0.65, orbitAuto: false, interiorCam: false
+      pos: [-14.5, 13.0, 17.5], lookAt: [-3.5, -3.5, -5.5], fov: 48,
+      sky: 0, cutaway: 0, noise: 0.75, door: 0, hud: 0, gear: 0, interior: 0,
+      runway: [true, -6.5], city: true, clouds: [true, 8.0, 0xcbd5e1, 0.25], hangar: 0,
+      pitch: 0, roll: 0, sway: 0.85, orbitAuto: false, interiorCam: false
     },
-    // 05: Gliding Along Wing & Fuselage Side (zone: top-bottom -> aircraft CENTER BAND)
-    {
-      pos: [10.5, 1.3, -1.5], lookAt: [0.5, 0.3, 1.0], fov: 45,
-      sky: 0, cutaway: 0, noise: 0, door: 0, hud: 0, gear: 0, interior: 0.2,
-      runway: [false, -14.0], city: false, clouds: [true, 9.5, 0xcbd5e1, 0.30], hangar: 0,
-      pitch: 0, roll: 0, sway: 0.75, orbitAuto: false, interiorCam: false
-    },
-    // 06: Fuselage Cutaway (zone: right -> cutaway fuselage framed LEFT)
+    // 05: Mục 1 - Luật BVMT & NĐ 08/2022–05/2025 (zone: right -> cutaway fuselage LEFT)
     {
       pos: [4.8, 0.95, 0.6], lookAt: [0.0, 0.65, -0.8], fov: 50,
       sky: 1, cutaway: 1.0, noise: 0, door: 0, hud: 0, gear: 0, interior: 0.9, led: 0x38bdf8,
       runway: [false, -14.0], city: false, clouds: [true, 7.0, 0xcbd5e1, 0.22], hangar: 0,
       pitch: 0, roll: 0, sway: 0.25, orbitAuto: false, interiorCam: true
     },
-    // 07: Passenger Cabin Aisle (zone: split-wings -> center aisle OPEN)
+    // 06: Mục 1 - Trách nhiệm Chủ thể TT 52/2022 (zone: top-bottom -> gliding wing & fuselage CENTER)
     {
-      pos: [0.0, 0.98, -4.8], lookAt: [0.0, 0.85, 8.5], fov: 58,
-      sky: 1, cutaway: 0, noise: 0, door: 0, hud: 0, gear: 0, interior: 1.0, led: 0x38bdf8,
-      runway: [false, -14.0], city: false, clouds: [true, 6.0, 0xcbd5e1, 0.20], hangar: 0,
-      pitch: 0, roll: 0, sway: 0.15, orbitAuto: false, interiorCam: true
+      pos: [10.5, 1.3, -1.5], lookAt: [0.5, 0.3, 1.0], fov: 45,
+      sky: 0, cutaway: 0, noise: 0, door: 0, hud: 0, gear: 0, interior: 0.25,
+      runway: [false, -14.0], city: false, clouds: [true, 9.5, 0xcbd5e1, 0.30], hangar: 0,
+      pitch: 0, roll: 0, sway: 0.75, orbitAuto: false, interiorCam: false
     },
-    // 08: Looking Out Hero Cabin Window (zone: left -> window + wing + city framed RIGHT)
+    // 07: Mục 2 - EPNdB, Lden & WHO 2018 (zone: left -> turbofan close-up + Acoustic Sim RIGHT)
+    {
+      pos: [9.4, -0.85, 8.2], lookAt: [4.1, -1.25, 3.0], fov: 40,
+      sky: 0, cutaway: 0, noise: 1.0, door: 0, hud: 0, gear: 0, interior: 0,
+      runway: [false, -14.0], city: false, clouds: [true, 12.0, 0xcbd5e1, 0.30], hangar: 0,
+      pitch: 0, roll: 0, sway: 0.65, orbitAuto: false, interiorCam: false
+    },
+    // 08: Mục 2 - Quan trắc & Bản đồ QĐ 554 / Doc 9911 (zone: right -> high radar airport contours LEFT)
+    {
+      pos: [15.0, 11.5, -16.0], lookAt: [0.0, -2.5, -2.0], fov: 46,
+      sky: 1, cutaway: 0, noise: 0.95, door: 0, hud: 0, gear: 0, interior: 0,
+      runway: [true, -6.5], city: true, clouds: [true, 8.0, 0xcbd5e1, 0.22], hangar: 0,
+      pitch: 0, roll: 0, sway: 0.7, orbitAuto: false, interiorCam: false
+    },
+    // 09: Mục 2 - QCVN 26:2025/BNNMT & QCVN 24 (zone: left -> cabin window + city RIGHT)
     {
       pos: [0.45, 0.68, 2.05], lookAt: [8.5, -1.6, -1.2], fov: 50,
       sky: 1, cutaway: 0, noise: 0, door: 0, hud: 0, gear: 0, interior: 0.85, led: 0x38bdf8,
       runway: [false, -14.0], city: true, clouds: [true, 8.0, 0xcbd5e1, 0.28], hangar: 0,
       pitch: 0, roll: 0, sway: 0.18, orbitAuto: false, interiorCam: true
     },
-    // 09: Advancing Down Cabin to Cockpit Door (zone: split-wings -> Security Guard waving baton CENTERED)
+    // 10: Mục 3 - Lộ trình Chapter 2->14 (zone: left -> engine inlet/chevron + Acoustic Sim RIGHT)
+    {
+      pos: [9.8, -0.65, 6.2], lookAt: [3.9, -1.15, 2.2], fov: 41,
+      sky: 0, cutaway: 0, noise: 1.0, door: 0, hud: 0, gear: 0, interior: 0,
+      runway: [false, -14.0], city: false, clouds: [true, 11.5, 0xcbd5e1, 0.30], hangar: 0,
+      pitch: 0, roll: 0, sway: 0.6, orbitAuto: false, interiorCam: false
+    },
+    // 11: Mục 3 - Phân loại 4 nhóm tàu bay Annex 16 (zone: right -> upper tail & wing geometry LEFT)
+    {
+      pos: [-16.5, 4.8, -14.5], lookAt: [0.0, 0.2, 0.0], fov: 44,
+      sky: 1, cutaway: 0, noise: 0, door: 0, hud: 0, gear: 0, interior: 0,
+      runway: [false, -14.0], city: false, clouds: [true, 10.0, 0xcbd5e1, 0.30], hangar: 0,
+      pitch: 0, roll: 0, sway: 0.7, orbitAuto: false, interiorCam: false
+    },
+    // 12: Mục 3 - Tàu bay siêu thanh & GCN Tiếng ồn (zone: left -> passenger cabin aisle RIGHT)
+    {
+      pos: [0.0, 0.98, -4.8], lookAt: [0.0, 0.85, 8.5], fov: 58,
+      sky: 1, cutaway: 0, noise: 0, door: 0, hud: 0, gear: 0, interior: 1.0, led: 0xf59e0b,
+      runway: [false, -14.0], city: false, clouds: [true, 6.0, 0xcbd5e1, 0.20], hangar: 0,
+      pitch: 0, roll: 0, sway: 0.15, orbitAuto: false, interiorCam: true
+    },
+    // 13: Mục 4 - NĐ 162/2018 (Mức Tổ chức Đ14-15) (zone: right -> cabin mid-aisle LEFT)
+    {
+      pos: [0.45, 0.82, 2.5], lookAt: [-0.3, 0.72, 9.5], fov: 54,
+      sky: 1, cutaway: 0, noise: 0, door: 0, hud: 0, gear: 0, interior: 1.0, led: 0xf59e0b,
+      runway: [false, -14.0], city: false, clouds: [true, 6.0, 0xcbd5e1, 0.20], hangar: 0,
+      pitch: 0, roll: 0, sway: 0.12, orbitAuto: false, interiorCam: true
+    },
+    // 14: Mục 4 - Điều 22 NĐ 45/2022 (zone: split-wings -> Security Guard waving baton CENTERED)
     {
       pos: [0.0, 0.78, 7.15], lookAt: [0.0, 0.56, 11.2], fov: 50,
       sky: 1, cutaway: 0, noise: 0, door: 0.14, hud: 0, gear: 0, interior: 1.0, led: 0xf59e0b, guard: true,
       runway: [false, -14.0], city: false, clouds: [true, 6.0, 0xcbd5e1, 0.20], hangar: 0,
       pitch: 0, roll: 0, sway: 0.10, orbitAuto: false, interiorCam: true
     },
-    // 10: Entering Airbus A320 Cockpit (zone: split-wings -> Overhead + Windshield + FCU + 6 Displays centered)
+    // 15: Mục 4 - Hình phạt bổ sung & Rome 1952 (zone: right -> entering cockpit Overhead + FCU LEFT)
     {
       pos: [0.0, 1.02, 12.65], lookAt: [0.0, 0.74, 16.5], fov: 60,
-      sky: 1, cutaway: 0, noise: 0, door: 1.0, hud: 0.14, gear: 0, interior: 1.0, led: 0x38bdf8,
+      sky: 1, cutaway: 0, noise: 0, door: 1.0, hud: 0.14, gear: 0, interior: 1.0, led: 0xf59e0b,
       runway: [false, -14.0], city: false, clouds: [true, 8.5, 0xcbd5e1, 0.30], hangar: 0,
       pitch: 0, roll: 0, sway: 0.15, orbitAuto: false, interiorCam: true, pfdActive: true
     },
-    // 11: Captain PFD + ND + Amber FCU Close-up (zone: right -> instruments framed LEFT)
+    // 16: Mục 5 - Balanced Approach 4 Trụ cột (zone: top-bottom -> cockpit glareshield CENTER)
+    {
+      pos: [0.0, 1.04, 12.85], lookAt: [0.0, 0.70, 17.5], fov: 58,
+      sky: 1, cutaway: 0, noise: 0, door: 1.0, hud: 0.20, gear: 0, interior: 1.0, led: 0x10b981,
+      runway: [false, -14.0], city: false, clouds: [true, 9.0, 0xcbd5e1, 0.30], hangar: 0,
+      pitch: 0, roll: 0, sway: 0.12, orbitAuto: false, interiorCam: true, pfdActive: true
+    },
+    // 17: Mục 5 - High-Bypass, Chevron & Vách thử ĐC (zone: right -> Captain PFD+ND+FCU Close-up LEFT)
     {
       pos: [-0.82, 0.48, 13.75], lookAt: [-1.18, 0.33, 15.32], fov: 44,
-      sky: 1, cutaway: 0, noise: 0, door: 1.0, hud: 0.06, gear: 0, interior: 0.85, led: 0x38bdf8,
+      sky: 1, cutaway: 0, noise: 0, door: 1.0, hud: 0.06, gear: 0, interior: 0.85, led: 0x10b981,
       runway: [false, -14.0], city: false, clouds: [true, 7.0, 0xcbd5e1, 0.24], hangar: 0,
       pitch: 0, roll: 0, sway: 0.08, orbitAuto: false, interiorCam: true, pfdActive: true, pfdBalanceDemo: true
     },
-    // 12: Looking Through Cockpit HUD (zone: left -> HUD glass framed RIGHT)
+    // 18: Mục 5 - Bay CDO, NADP & Vùng đệm (zone: left -> Cockpit HUD glass RIGHT)
     {
       pos: [-0.35, 0.96, 13.55], lookAt: [1.1, 0.72, 22.0], fov: 54,
       sky: 1, cutaway: 0, noise: 0, door: 1.0, hud: 0.95, gear: 0, interior: 0.75, led: 0x10b981,
       runway: [false, -14.0], city: false, clouds: [true, 10.0, 0xdbeafe, 0.36], hangar: 0,
       pitch: 0, roll: 0, sway: 0.2, orbitAuto: false, interiorCam: true, pfdActive: true, bankDemo: true
     },
-    // 13: Emerging Out Windshield (zone: right -> climbing nose framed LEFT)
+    // 19: Mục 6 - Hatton v. UK (Heathrow Case) (zone: right -> FO Side Window + PFD LEFT)
+    {
+      pos: [0.82, 0.60, 13.65], lookAt: [1.08, 0.42, 16.2], fov: 48,
+      sky: 2, cutaway: 0, noise: 0, door: 1.0, hud: 0.12, gear: 0, interior: 0.85, led: 0xf59e0b,
+      runway: [false, -14.0], city: false, clouds: [true, 10.0, 0xdbeafe, 0.34], hangar: 0,
+      pitch: 0, roll: 0, sway: 0.10, orbitAuto: false, interiorCam: true, pfdActive: true
+    },
+    // 20: Mục 6 - Phán quyết Grand Chamber 2003 (zone: left -> emerging nose climb RIGHT)
     {
       pos: [4.8, 2.2, 24.0], lookAt: [3.8, 0.6, 8.0], fov: 46,
       sky: 2, cutaway: 0, noise: 0, door: 0, hud: 0, gear: 0, interior: 0,
       runway: [false, -14.0], city: false, clouds: [true, 11.5, 0x99f6e4, 0.42], hangar: 0,
       pitch: -0.087, roll: 0, sway: 0.85, orbitAuto: false, interiorCam: false
     },
-    // 14: Pulling Back Above Clouds (zone: top-bottom -> panoramic aircraft CENTER)
+    // 21: Mục 6 - Chuỗi Án lệ Schiphol 2023-2025 (zone: right -> climbing banking LEFT)
+    {
+      pos: [-7.5, 3.6, 23.5], lookAt: [1.5, 0.4, 2.0], fov: 45,
+      sky: 2, cutaway: 0, noise: 0, door: 0, hud: 0, gear: 0, interior: 0,
+      runway: [false, -14.0], city: false, clouds: [true, 10.5, 0x99f6e4, 0.42], hangar: 0,
+      pitch: -0.06, roll: 0.04, sway: 0.85, orbitAuto: false, interiorCam: false
+    },
+    // 22: Mục 6 - Thực tiễn VN Nội Bài, TSN, Long Thành (zone: left -> airport city corridor RIGHT)
+    {
+      pos: [-14.5, 9.5, 19.0], lookAt: [-2.0, -2.5, -3.5], fov: 47,
+      sky: 2, cutaway: 0, noise: 0.65, door: 0, hud: 0, gear: 0, interior: 0,
+      runway: [true, -6.5], city: true, clouds: [true, 9.0, 0x99f6e4, 0.34], hangar: 0,
+      pitch: 0, roll: 0, sway: 0.75, orbitAuto: false, interiorCam: false
+    },
+    // 23: Tổng kết 6 Chuyên đề & CORSIA/SAF (zone: top-bottom -> panoramic aircraft CENTER)
     {
       pos: [-18.5, 6.8, 22.0], lookAt: [0.0, 0.4, 0.0], fov: 45,
       sky: 2, cutaway: 0, noise: 0, door: 0, hud: 0, gear: 0, interior: 0,
       runway: [false, -14.0], city: false, clouds: [true, 9.5, 0x99f6e4, 0.44], hangar: 0,
       pitch: -0.03, roll: 0, sway: 0.85, orbitAuto: true, interiorCam: false
     },
-    // 15: Airtight 4-Pane Arched Airbus A320 Cockpit-Quiz (4 bright sky panes at 17%-50% behind A|B|C|D + FCU/6 screens at 50%-78% + Slot Machine bottom)
+    // 24: Minigame Slot Machine Buồng lái (zone: cockpit-quiz -> airtight A320 Cockpit-Quiz)
     {
       pos: [0.0, 0.94, 13.05], lookAt: [0.0, 0.42, 19.5], fov: 56,
       sky: 3, cutaway: 0, noise: 0, door: 1.0, hud: 0.0, gear: 1.0, interior: 0.94, led: 0xf59e0b,
@@ -123,14 +186,22 @@
 
   // Midpoint waypoints for boundary-crossing CatmullRomCurve3 transitions
   var CURVE_WAYPOINTS = {
+    '4->5': [6.2, 1.05, 1.0],
+    '5->4': [6.2, 1.05, 1.0],
     '5->6': [6.2, 1.05, 1.0],
     '6->5': [6.2, 1.05, 1.0],
-    '9->10': [0.0, 1.02, 11.2],
-    '10->9': [0.0, 1.02, 11.2],
-    '12->13': [0.4, 1.25, 17.8],
-    '13->12': [0.4, 1.25, 17.8],
-    '14->15': [0.0, 1.28, 17.8],
-    '15->14': [0.0, 1.28, 17.8]
+    '8->9': [5.5, 0.90, 1.8],
+    '9->8': [5.5, 0.90, 1.8],
+    '9->10': [5.5, 0.85, 2.0],
+    '10->9': [5.5, 0.85, 2.0],
+    '11->12': [4.8, 1.05, -2.5],
+    '12->11': [4.8, 1.05, -2.5],
+    '14->15': [0.0, 1.02, 11.2],
+    '15->14': [0.0, 1.02, 11.2],
+    '19->20': [0.4, 1.25, 17.8],
+    '20->19': [0.4, 1.25, 17.8],
+    '23->24': [0.0, 1.28, 17.8],
+    '24->23': [0.0, 1.28, 17.8]
   };
 
   var renderer = null;
