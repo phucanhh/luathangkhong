@@ -42,7 +42,7 @@
       presenterIndex: 0,
       badge: 'PHẦN 1 · CƠ TRƯỞNG NGUYỄN PHÚC ANH',
       layout: 'hero-cover',
-      title: 'Vấn đề Ô nhiễm Hàng không',
+      title: 'Vấn đề Ô nhiễm Tiếng ồn Hàng không',
       subtitle: 'Khung pháp lý Quốc tế, Pháp luật Việt Nam 2026 & Thực tiễn Án lệ',
       heroStat: null,
       blocks: [
@@ -80,7 +80,7 @@
       presenterIndex: 0,
       badge: 'PHẦN 1 · CƠ TRƯỞNG NGUYỄN PHÚC ANH',
       layout: 'big-stat',
-      title: 'Ô nhiễm Hàng không & Cảnh báo từ WHO',
+      title: 'Ô nhiễm Tiếng ồn & Cảnh báo từ WHO',
       subtitle: 'Tần suất bay tăng nhanh khiến mức ồn quanh sân bay lớn vượt xa ngưỡng an toàn sức khỏe.',
       heroStat: [
         { value: '45 dB', label: 'Ngưỡng Lden (ngày–tối–đêm)', accent: 'amber' },
