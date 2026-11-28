@@ -1460,63 +1460,65 @@
     var headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.135, 16, 14), matGuardSkin);
     guardHeadGroup.add(headMesh);
 
-    var glasses = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.045, 0.06), matGuardBoot);
-    glasses.position.set(0, 0.02, 0.115);
+    var glasses = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.042, 0.045), matGuardBoot);
+    glasses.position.set(0, 0.02, 0.122);
     guardHeadGroup.add(glasses);
 
-    var capCrown = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.135, 0.10, 16), matGuardNavy);
-    capCrown.position.set(0, 0.12, -0.01);
+    var capCrown = new THREE.Mesh(new THREE.CylinderGeometry(0.155, 0.135, 0.10, 16), matGuardNavy);
+    capCrown.position.set(0, 0.12, -0.005);
     guardHeadGroup.add(capCrown);
 
-    var capBand = new THREE.Mesh(new THREE.CylinderGeometry(0.142, 0.142, 0.026, 16), matGuardGold);
-    capBand.position.set(0, 0.08, -0.005);
+    var capBand = new THREE.Mesh(new THREE.CylinderGeometry(0.140, 0.140, 0.026, 16), matGuardGold);
+    capBand.position.set(0, 0.08, -0.003);
     guardHeadGroup.add(capBand);
 
-    var capBrim = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.018, 0.13), matGuardBoot);
-    capBrim.position.set(0, 0.07, 0.12);
+    var capBrim = new THREE.Mesh(new THREE.BoxGeometry(0.21, 0.018, 0.12), matGuardBoot);
+    capBrim.position.set(0, 0.07, 0.115);
     capBrim.rotation.x = 0.18;
     guardHeadGroup.add(capBrim);
 
-    var capStar = new THREE.Mesh(new THREE.OctahedronGeometry(0.028, 0), matGuardGold);
-    capStar.position.set(0, 0.135, 0.145);
+    var capStar = new THREE.Mesh(new THREE.OctahedronGeometry(0.026, 0), matGuardGold);
+    capStar.position.set(0, 0.135, 0.138);
     guardHeadGroup.add(capStar);
     securityGuardGroup.add(guardHeadGroup);
 
-    // Left Arm (resting naturally at side)
-    var leftArm = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.048, 0.50, 10), matGuardNavy);
-    leftArm.position.set(0.26, 1.04, 0.02);
-    leftArm.rotation.z = 0.14;
-    securityGuardGroup.add(leftArm);
-
+    // Left Arm Pivot (hierarchical so shoulder, arm & hand stay connected)
+    var leftArmPivot = new THREE.Group();
+    leftArmPivot.position.set(0.24, 1.27, 0.01);
+    leftArmPivot.rotation.z = 0.14;
+    var leftArm = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.048, 0.44, 10), matGuardNavy);
+    leftArm.position.set(0, -0.21, 0);
+    leftArmPivot.add(leftArm);
     var leftHand = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 10), matGuardSkin);
-    leftHand.position.set(0.30, 0.78, 0.03);
-    securityGuardGroup.add(leftHand);
+    leftHand.position.set(0, -0.43, 0);
+    leftArmPivot.add(leftHand);
+    securityGuardGroup.add(leftArmPivot);
 
-    // Right Arm Pivot + Animated Baton (waves rhythmically on Slide 09)
+    // Right Arm Pivot + Animated Baton (single connected rig anchored inside fist)
     var guardRightArmPivot = new THREE.Group();
-    guardRightArmPivot.position.set(-0.24, 1.27, 0.02);
+    guardRightArmPivot.position.set(-0.24, 1.27, 0.01);
 
     var rightUpperArm = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.048, 0.44, 10), matGuardNavy);
-    rightUpperArm.position.set(0, -0.20, 0);
+    rightUpperArm.position.set(0, -0.21, 0);
     guardRightArmPivot.add(rightUpperArm);
 
     var rightHand = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 10), matGuardSkin);
     rightHand.position.set(0, -0.43, 0);
     guardRightArmPivot.add(rightHand);
 
-    // Security Baton (black shaft + glowing orange-amber tip)
+    // Security Baton: single rigid assembly pivoted right at the hand center (0, -0.43, 0)
     var guardBatonPivot = new THREE.Group();
-    guardBatonPivot.position.set(0, -0.44, 0.02);
+    guardBatonPivot.position.set(0, -0.43, 0);
 
-    var batonShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.022, 0.34, 10), matGuardBoot);
-    batonShaft.position.set(0, -0.15, 0.06);
-    batonShaft.rotation.x = 0.42;
-    guardBatonPivot.add(batonShaft);
-
-    var batonTip = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.024, 0.14, 10), matBatonTip);
-    batonTip.position.set(0, -0.35, 0.15);
-    batonTip.rotation.x = 0.42;
-    guardBatonPivot.add(batonTip);
+    var batonGroup = new THREE.Group();
+    batonGroup.rotation.x = 0.45;
+    var batonShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.023, 0.021, 0.32, 10), matGuardBoot);
+    batonShaft.position.set(0, 0.14, 0);
+    batonGroup.add(batonShaft);
+    var batonTip = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.023, 0.14, 10), matBatonTip);
+    batonTip.position.set(0, 0.37, 0);
+    batonGroup.add(batonTip);
+    guardBatonPivot.add(batonGroup);
 
     guardRightArmPivot.add(guardBatonPivot);
     securityGuardGroup.add(guardRightArmPivot);
@@ -1566,76 +1568,90 @@
       side: THREE.DoubleSide
     });
 
-    // --- 100% Airtight Cockpit Interior Enclosure (0% sky/ground leaks in any corner at S15 fov 56) ---
-    // 1. Rear Left & Right Cheek Walls (z = 11.20 -> 14.88, x = ±1.62, full height floor-to-ceiling behind outer pillars)
-    var rearWallGeo = new THREE.BoxGeometry(0.22, 2.55, 3.72);
-    var rearWallL = new THREE.Mesh(rearWallGeo, matCockpitShell);
-    rearWallL.position.set(-1.66, 0.62, 13.02);
-    cockpitGroup.add(rearWallL);
+    // --- Curved Cockpit Inner Liner (hugs fuselage R(z) - 0.05 so NOTHING ever pokes outside!) ---
+    var matCockpitLiner = new THREE.MeshStandardMaterial({
+      color: 0x131d2d,
+      metalness: 0.18,
+      roughness: 0.80,
+      side: THREE.BackSide
+    });
 
-    var rearWallR = new THREE.Mesh(rearWallGeo, matCockpitShell);
-    rearWallR.position.set(1.66, 0.62, 13.02);
-    cockpitGroup.add(rearWallR);
+    // 1. Curved barrel liner (z = 11.20 -> 14.20, R = 1.95)
+    var innerBarrelGeo = new THREE.CylinderGeometry(1.95, 1.95, 3.00, 32, 1, true);
+    innerBarrelGeo.rotateX(Math.PI / 2);
+    var innerBarrel = new THREE.Mesh(innerBarrelGeo, matCockpitLiner);
+    innerBarrel.position.z = 12.70;
+    cockpitGroup.add(innerBarrel);
 
-    // 2. Left & Right Lower Side Consoles + Window Sills (seals 100% of bottom-left & bottom-right under side windows)
-    var sideConsoleGeo = new THREE.BoxGeometry(0.55, 1.40, 4.45);
+    // 2. Curved bay lower & roof liners (z = 14.20 -> 15.02, leaves exact 4-pane side windows open)
+    var innerBayLowerGeo = new THREE.CylinderGeometry(1.95, 1.95, 0.84, 24, 1, true, -Math.PI * 0.58, Math.PI * 1.16);
+    innerBayLowerGeo.rotateX(Math.PI / 2);
+    var innerBayLower = new THREE.Mesh(innerBayLowerGeo, matCockpitLiner);
+    innerBayLower.position.z = 14.61;
+    cockpitGroup.add(innerBayLower);
+
+    var innerBayRoofGeo = new THREE.CylinderGeometry(1.95, 1.95, 0.84, 18, 1, true, Math.PI * 0.68, Math.PI * 0.64);
+    innerBayRoofGeo.rotateX(Math.PI / 2);
+    var innerBayRoof = new THREE.Mesh(innerBayRoofGeo, matCockpitLiner);
+    innerBayRoof.position.z = 14.61;
+    cockpitGroup.add(innerBayRoof);
+
+    // 3. Curved forward nose cheek & roof liners (z = 15.00 -> 16.42, R(z) - 0.05)
+    var innerNoseLowerGeo = new THREE.LatheGeometry([
+      new THREE.Vector2(1.95, 15.00),
+      new THREE.Vector2(1.89, 15.35),
+      new THREE.Vector2(1.71, 15.90),
+      new THREE.Vector2(1.47, 16.42)
+    ], 28, -Math.PI * 0.64, Math.PI * 1.28);
+    innerNoseLowerGeo.rotateX(Math.PI / 2);
+    cockpitGroup.add(new THREE.Mesh(innerNoseLowerGeo, matCockpitLiner));
+
+    var innerNoseRoofGeo = new THREE.LatheGeometry([
+      new THREE.Vector2(1.95, 15.00),
+      new THREE.Vector2(1.89, 15.35),
+      new THREE.Vector2(1.77, 15.72)
+    ], 20, Math.PI * 0.60, Math.PI * 0.80);
+    innerNoseRoofGeo.rotateX(Math.PI / 2);
+    cockpitGroup.add(new THREE.Mesh(innerNoseRoofGeo, matCockpitLiner));
+
+    // 4. Compact Side Consoles & Angled Window Sills (strictly inside R < 1.90)
+    var sideConsoleGeo = new THREE.BoxGeometry(0.32, 0.80, 3.40);
     var sideConsoleL = new THREE.Mesh(sideConsoleGeo, matCockpitShell);
-    sideConsoleL.position.set(-1.58, 0.02, 13.65);
+    sideConsoleL.position.set(-1.34, -0.18, 13.10);
     cockpitGroup.add(sideConsoleL);
 
     var sideConsoleR = new THREE.Mesh(sideConsoleGeo, matCockpitShell);
-    sideConsoleR.position.set(1.58, 0.02, 13.65);
+    sideConsoleR.position.set(1.34, -0.18, 13.10);
     cockpitGroup.add(sideConsoleR);
 
-    // Angled side window sills connecting front glare wings to outer pillars (z = 14.85 -> 15.42)
-    var sillGeo = new THREE.BoxGeometry(0.36, 0.16, 0.95);
+    var sillGeo = new THREE.BoxGeometry(0.28, 0.14, 0.82);
     var sillL = new THREE.Mesh(sillGeo, matMatteBlack);
-    sillL.position.set(-1.38, 0.68, 15.12);
+    sillL.position.set(-1.26, 0.64, 15.00);
     sillL.rotation.y = 0.68;
     cockpitGroup.add(sillL);
 
     var sillR = new THREE.Mesh(sillGeo, matMatteBlack);
-    sillR.position.set(1.38, 0.68, 15.12);
+    sillR.position.set(1.26, 0.64, 15.00);
     sillR.rotation.y = -0.68;
     cockpitGroup.add(sillR);
 
-    // 3. Full-width Lower Front Knee-Well Bulkhead behind the 6 displays (seals all gaps below glare shield y <= 0.72)
-    var lowerFrontSeal = new THREE.Mesh(new THREE.BoxGeometry(3.60, 1.48, 0.28), matCockpitShell);
-    lowerFrontSeal.position.set(0, -0.02, 15.58);
-    cockpitGroup.add(lowerFrontSeal);
-
-    // 4. Full-width Upper Ceiling Deck + Curved Liner (seals 100% of top-left, top-center, top-right above y = 1.56)
-    var upperCeilingPlate = new THREE.Mesh(new THREE.BoxGeometry(3.65, 0.36, 4.45), matCockpitShell);
-    upperCeilingPlate.position.set(0, 1.76, 13.40);
-    cockpitGroup.add(upperCeilingPlate);
-
-    var upperCornerL = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.45, 1.25), matCockpitShell);
-    upperCornerL.position.set(-1.46, 1.68, 15.05);
-    upperCornerL.rotation.y = 0.55;
-    cockpitGroup.add(upperCornerL);
-
-    var upperCornerR = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.45, 1.25), matCockpitShell);
-    upperCornerR.position.set(1.46, 1.68, 15.05);
-    upperCornerR.rotation.y = -0.55;
-    cockpitGroup.add(upperCornerR);
-
-    // Main Lower Instrument Bulkhead (sits cleanly below windshield glare shield)
-    var mainPanel = new THREE.Mesh(new THREE.BoxGeometry(3.20, 0.78, 0.96), matDash);
-    mainPanel.position.set(0, 0.16, 15.82);
+    // Main Lower Instrument Bulkhead (strictly inside R(15.50) = 1.88)
+    var mainPanel = new THREE.Mesh(new THREE.BoxGeometry(2.38, 0.78, 0.82), matDash);
+    mainPanel.position.set(0, 0.16, 15.50);
     cockpitGroup.add(mainPanel);
 
-    // Curved Glare Shield Brow (y = 0.72, sits right at bottom edge of 4 windshield panes)
-    var glareCenter = new THREE.Mesh(new THREE.BoxGeometry(2.34, 0.08, 0.88), matMatteBlack);
-    glareCenter.position.set(0, 0.72, 15.54);
+    // Curved Glare Shield Brow
+    var glareCenter = new THREE.Mesh(new THREE.BoxGeometry(2.04, 0.08, 0.78), matMatteBlack);
+    glareCenter.position.set(0, 0.72, 15.42);
     cockpitGroup.add(glareCenter);
 
-    var glareWingL = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.08, 0.78), matMatteBlack);
-    glareWingL.position.set(-1.36, 0.70, 15.22);
+    var glareWingL = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.08, 0.68), matMatteBlack);
+    glareWingL.position.set(-1.14, 0.70, 15.12);
     glareWingL.rotation.y = 0.56;
     cockpitGroup.add(glareWingL);
 
-    var glareWingR = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.08, 0.78), matMatteBlack);
-    glareWingR.position.set(1.36, 0.70, 15.22);
+    var glareWingR = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.08, 0.68), matMatteBlack);
+    glareWingR.position.set(1.14, 0.70, 15.12);
     glareWingR.rotation.y = -0.56;
     cockpitGroup.add(glareWingR);
 
@@ -1722,31 +1738,31 @@
       cockpitGroup.add(grip);
     }
 
-    // --- Overhead Panel (Compact Angled Top Brow — Glowing Amber #FF9E2C) ---
+    // --- Overhead Panel (Compact Angled Top Brow strictly inside R < 1.95) ---
     var overheadGroup = new THREE.Group();
     overheadGroup.name = 'overheadPanel';
-    overheadGroup.position.set(0, 1.74, 14.86);
-    overheadGroup.rotation.x = 0.52;
+    overheadGroup.position.set(0, 1.54, 14.55);
+    overheadGroup.rotation.x = 0.48;
 
-    var ovhHousing = new THREE.Mesh(new THREE.BoxGeometry(2.42, 0.82, 0.11), matAirbusPanel);
+    var ovhHousing = new THREE.Mesh(new THREE.BoxGeometry(1.76, 0.60, 0.09), matAirbusPanel);
     overheadGroup.add(ovhHousing);
 
     var ovhFace = new THREE.Mesh(
-      new THREE.PlaneGeometry(2.30, 0.74),
+      new THREE.PlaneGeometry(1.68, 0.54),
       new THREE.MeshBasicMaterial({ map: createOverheadPanelCanvas() })
     );
-    ovhFace.position.z = -0.058;
+    ovhFace.position.z = -0.048;
     ovhFace.rotation.y = Math.PI;
     overheadGroup.add(ovhFace);
 
     // 16 Raised 3D Overhead Switches / Knobs (1 InstancedMesh)
-    var ovhKnobGeo = new THREE.CylinderGeometry(0.020, 0.024, 0.038, 8);
+    var ovhKnobGeo = new THREE.CylinderGeometry(0.018, 0.022, 0.034, 8);
     ovhKnobGeo.rotateX(Math.PI / 2);
     var ovhKnobsInst = new THREE.InstancedMesh(ovhKnobGeo, matMetalBright, 16);
     var oIdx = 0;
     for (var rowO = 0; rowO < 2; rowO++) {
       for (var colO = 0; colO < 8; colO++) {
-        kDummy.position.set(-0.96 + colO * 0.274, 0.13 - rowO * 0.33, -0.078);
+        kDummy.position.set(-0.70 + colO * 0.20, 0.10 - rowO * 0.24, -0.065);
         kDummy.rotation.set(0, 0, 0);
         kDummy.scale.set(1, 1, 1);
         kDummy.updateMatrix();
@@ -1757,54 +1773,50 @@
     overheadGroup.add(ovhKnobsInst);
     cockpitGroup.add(overheadGroup);
 
-    // --- 4-Pane Arched Panoramic Windshield Frame (5 Pillars aligned to 4% | 26% | 50% | 74% | 96% at S15 fov 56) ---
-    // 1. Center pillar (50% screen center: divides Pane B & Pane C)
-    var centerPillar = new THREE.Mesh(new THREE.BoxGeometry(0.055, 1.02, 0.10), matMatteBlack);
-    centerPillar.position.set(0, 1.15, 15.72);
+    // --- 4-Pane Arched Panoramic Windshield Frame (strictly inside fuselage R(z)) ---
+    var centerPillar = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.96, 0.09), matMatteBlack);
+    centerPillar.position.set(0, 1.12, 15.64);
     centerPillar.rotation.x = -0.32;
     cockpitGroup.add(centerPillar);
 
-    // 2. Arched upper brow (center spans between Inner A-pillars x = ±1.08 + 2 angled diagonal side brows)
-    var upperBrow = new THREE.Mesh(new THREE.BoxGeometry(2.28, 0.09, 0.16), matMatteBlack);
-    upperBrow.position.set(0, 1.58, 15.44);
+    var upperBrow = new THREE.Mesh(new THREE.BoxGeometry(1.88, 0.08, 0.14), matMatteBlack);
+    upperBrow.position.set(0, 1.48, 15.32);
     cockpitGroup.add(upperBrow);
 
-    var sideBrowGeo = new THREE.BoxGeometry(0.92, 0.09, 0.14);
+    var sideBrowGeo = new THREE.BoxGeometry(0.66, 0.08, 0.12);
     var leftBrow = new THREE.Mesh(sideBrowGeo, matMatteBlack);
-    leftBrow.position.set(-1.35, 1.54, 15.12);
+    leftBrow.position.set(-1.12, 1.42, 14.98);
     leftBrow.rotation.y = 0.72;
     leftBrow.rotation.z = 0.08;
     cockpitGroup.add(leftBrow);
 
     var rightBrow = new THREE.Mesh(sideBrowGeo, matMatteBlack);
-    rightBrow.position.set(1.35, 1.54, 15.12);
+    rightBrow.position.set(1.12, 1.42, 14.98);
     rightBrow.rotation.y = -0.72;
     rightBrow.rotation.z = -0.08;
     cockpitGroup.add(rightBrow);
 
-    // 3. Inner A-pillars (projected to ~26% & ~74% on S15: divide A<->B and C<->D)
-    var sidePostGeo = new THREE.BoxGeometry(0.07, 1.02, 0.12);
+    var sidePostGeo = new THREE.BoxGeometry(0.065, 0.94, 0.10);
     var leftPillar = new THREE.Mesh(sidePostGeo, matMatteBlack);
-    leftPillar.position.set(-1.08, 1.15, 15.42);
+    leftPillar.position.set(-0.92, 1.10, 15.30);
     leftPillar.rotation.x = -0.24;
     leftPillar.rotation.z = -0.08;
     cockpitGroup.add(leftPillar);
 
     var rightPillar = new THREE.Mesh(sidePostGeo, matMatteBlack);
-    rightPillar.position.set(1.08, 1.15, 15.42);
+    rightPillar.position.set(0.92, 1.10, 15.30);
     rightPillar.rotation.x = -0.24;
     rightPillar.rotation.z = 0.08;
     cockpitGroup.add(rightPillar);
 
-    // 4. Outer rear side-window pillars (projected to ~4% & ~96% on S15: seal outer edges of Pane A & Pane D)
-    var outerPostGeo = new THREE.BoxGeometry(0.14, 1.08, 0.18);
+    var outerPostGeo = new THREE.BoxGeometry(0.11, 0.84, 0.14);
     var outerLeftPillar = new THREE.Mesh(outerPostGeo, matMatteBlack);
-    outerLeftPillar.position.set(-1.58, 1.12, 14.85);
+    outerLeftPillar.position.set(-1.28, 1.02, 14.72);
     outerLeftPillar.rotation.z = -0.06;
     cockpitGroup.add(outerLeftPillar);
 
     var outerRightPillar = new THREE.Mesh(outerPostGeo, matMatteBlack);
-    outerRightPillar.position.set(1.58, 1.12, 14.85);
+    outerRightPillar.position.set(1.28, 1.02, 14.72);
     outerRightPillar.rotation.z = 0.06;
     cockpitGroup.add(outerRightPillar);
 
