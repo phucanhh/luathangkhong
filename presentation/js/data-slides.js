@@ -274,9 +274,9 @@
           label: 'LUẬT 130/2025/QH15',
           heading: 'Luật HKDDVN mới (Hiệu lực 01/07/2026)',
           items: [
-            'Thay thế hoàn toàn Luật HKDDVN 2006 (sửa đổi 2014).',
-            'Điều 9 luật hóa giảm tiếng ồn, khí thải, thực hiện CORSIA và nhiên liệu SAF.',
-            'Điều 7 chuẩn hóa yêu cầu môi trường đối với tàu bay và trang thiết bị khu bay.'
+            'Thông qua 10/12/2025 — thay thế Luật HKDDVN 2006 (sửa đổi 2014).',
+            'Điều 9 (BVMT): Giảm tác động tiêu cực, giảm khí thải & hạn chế tiếng ồn tàu bay; tàu bay/động cơ phải đạt QCVN hoặc chuẩn ICAO.',
+            'Điều 7: Chính sách phát triển công nghiệp & nghiên cứu, ứng dụng nhiên liệu hàng không.'
           ],
           icon: 'book',
           accent: 'amber'
@@ -294,7 +294,11 @@
         }
       ],
       table: null,
-      citation: 'Luật HKDDVN 130/2025/QH15 (10/12/2025) · Luật BVMT 72/2020/QH14 · NĐ 05/2025/NĐ-CP',
+      citation: 'Luật HKDDVN 130/2025/QH15 (Điều 7, Điều 9) · Luật BVMT 72/2020/QH14 · NĐ 05/2025/NĐ-CP',
+      citations: [
+        { text: 'Luật HKDDVN 130/2025/QH15 (Điều 7, Điều 9)', type: 'VN', url: 'https://vanban.chinhphu.vn/' },
+        { text: 'Luật BVMT 2020 & NĐ 05/2025/NĐ-CP', type: 'VN', url: 'https://vanban.chinhphu.vn/' }
+      ],
       cameraLabel: 'Xuyên vỏ cắt lớp (Fuselage Cutaway)',
       speakerNotes: [
         '- **Mở đầu Phần 2:** Cảm ơn Cơ trưởng Phúc Anh — camera xuyên vỏ cách âm bước vào bức tranh **Pháp luật Việt Nam 2026**.',
@@ -360,8 +364,8 @@
       ],
       blocks: [
         {
-          heading: 'Lộ trình QCVN 26:2025/BNNMT',
-          text: 'Thay thế QCVN 26:2010/BTNMT; hiệu lực 14/11/2025, bắt buộc toàn quốc từ 01/01/2027 (5 nhóm khu vực A–E).',
+          heading: 'Lộ trình & chuyển tiếp QCVN 26:2025',
+          text: 'Dự án mới áp dụng ngay; cơ sở hiện hữu giữ QCVN 26:2010 hết 31/12/2026 và bắt buộc QCVN 26:2025 từ 01/01/2027 (5 nhóm A–E).',
           icon: 'clock',
           accent: 'cyan'
         },
@@ -380,6 +384,10 @@
         ]
       },
       citation: 'Thông tư 01/2025/TT-BNNMT (QCVN 26:2025/BNNMT) · Điều 8 TT 52/2022 · NĐ 05/2021 · QCVN 24:2016/BYT',
+      citations: [
+        { text: 'TT 01/2025/TT-BNNMT (QCVN 26:2025)', type: 'VN', url: 'https://vanban.chinhphu.vn/' },
+        { text: 'ICAO Doc 9911 (Noise Contours)', type: 'INTL', url: 'https://www.icao.int/' }
+      ],
       cameraLabel: 'Góc nhìn qua Cửa sổ Cabin ra khu dân cư',
       speakerNotes: [
         '- **Nghĩa vụ lập Bản đồ tiếng ồn:** Theo **Điều 8 TT 52/2022**, **NĐ 05/2021** và **QĐ 554/QĐ-CHK**, cảng HK liền kề khu dân cư phải lập theo **ICAO Doc 9911**.',
@@ -395,17 +403,17 @@
       presenterIndex: 1,
       badge: 'PHẦN 2 · CƠ PHÓ NGUYỄN THIỆN DŨNG',
       layout: 'two-col',
-      title: 'Chế tài Xử phạt Song song (Tổ chức ×2)',
-      subtitle: 'Áp dụng đồng thời xử phạt chuyên ngành hàng không và xử phạt môi trường — mức phạt tổ chức gấp **×2 lần** cá nhân.',
+      title: 'Chế tài Xử phạt Song song (Hàng không & BVMT)',
+      subtitle: 'NĐ 162/2018 quy định sẵn **mức Tổ chức** (cá nhân bằng 1/2); NĐ 45/2022 quy định mức Cá nhân (**tổ chức ×2 lần**).',
       heroStat: null,
       blocks: [
         {
-          label: 'NĐ 162/2018/NĐ-CP (SỬA ĐỔI NĐ 17/2026)',
-          heading: 'Chuyên ngành Hàng không (Mức tổ chức)',
+          label: 'NĐ 162/2018/NĐ-CP (SỬA ĐỔI NĐ 123/2021, NĐ 17/2026)',
+          heading: 'Chuyên ngành Hàng không (Mức Tổ chức)',
           items: [
-            'Điều 14 · Thiếu Giấy chứng nhận tiếng ồn: **40 – 80 triệu đồng**.',
-            'Điều 15 · Cảng HK thiếu bản đồ tiếng ồn: **80 – 120 triệu đồng**.',
-            'Điều 15 · Thiếu hạ tầng kỹ thuật BVMT sân bay: **160 – 200 triệu đồng**.'
+            'Điểm b Khoản 1 Điều 14 · Tiếng ồn vượt GCN tiếng ồn: **10 – 20 triệu đồng**.',
+            'Điểm a Khoản 2 Điều 14 · Khai thác tàu bay thiếu GCN tiếng ồn: **20 – 40 triệu đồng**.',
+            'Điều 15 · Cảng HK thiếu bản đồ tiếng ồn / giải pháp giảm ồn: **40 – 60 triệu đồng**.'
           ],
           icon: 'book',
           accent: 'amber'
@@ -415,15 +423,19 @@
           heading: 'Bảo vệ Môi trường chung (10 khung phạt)',
           items: [
             'Từ cảnh cáo (< 2 dBA) tăng dần qua **10 bậc** đến vượt **≥ 40 dBA**.',
-            'Mức trần tối đa: **320 triệu đồng** (tổ chức) / **160 triệu đồng** (cá nhân).',
-            'Bổ sung: Đình chỉ hoạt động **3 – 12 tháng** & buộc chi trả phí đo đạc.'
+            'Mức trần Khoản 10: **140 – 160 triệu** (cá nhân) / **280 – 320 triệu đồng** (tổ chức).',
+            'Bổ sung (Khoản 11+): Đình chỉ hoạt động **6 – 12 tháng** & buộc chi trả phí đo đạc.'
           ],
           icon: 'court',
           accent: 'red'
         }
       ],
       table: null,
-      citation: 'NĐ 162/2018/NĐ-CP (NĐ 123/2021, NĐ 17/2026) Điều 14–15 · NĐ 45/2022/NĐ-CP Điều 22 (đính chính lỗi Điều 67)',
+      citation: 'NĐ 162/2018/NĐ-CP (NĐ 123/2021, NĐ 17/2026) Điều 14–15 · NĐ 45/2022/NĐ-CP Điều 22',
+      citations: [
+        { text: 'NĐ 162/2018/NĐ-CP (Điều 3, 14, 15)', type: 'VN', url: 'https://vanban.chinhphu.vn/' },
+        { text: 'NĐ 45/2022/NĐ-CP (Điều 6, Điều 22)', type: 'VN', url: 'https://vanban.chinhphu.vn/' }
+      ],
       cameraLabel: 'Cửa Buồng lái & An ninh Hàng không giám sát chế tài',
       speakerNotes: [
         '- **Nguyên tắc xử phạt song song:** Vi phạm bị xử lý đồng thời theo luật chuyên ngành hàng không và luật môi trường; **tổ chức phạt gấp ×2 lần cá nhân**.',
@@ -484,36 +496,39 @@
       presenterIndex: 2,
       badge: 'PHẦN 3 · CƠ PHÓ HOÀNG KIM ĐỨC THẮNG',
       layout: 'case-split',
-      title: 'Án lệ Kinh điển: Hatton & Others v. UK (2003)',
-      subtitle: 'Cư dân quanh sân bay Heathrow (Anh) kiện cơ chế bay đêm lên Tòa án Nhân quyền Châu Âu (ECHR).',
+      title: 'Án lệ Kinh điển: Hatton & Others v. UK (2001 → 2003)',
+      subtitle: 'Cư dân quanh Heathrow (London) kiện cơ chế hạn ngạch bay đêm 1993 — vụ kiện số 36022/97 tại ECHR.',
       heroStat: null,
       image: 'assets/case-heathrow.png',
-      imageCaption: 'Sân bay Heathrow (London) — Xung đột bay đêm & quyền riêng tư (ECHR 2003)',
+      imageCaption: 'Sân bay Heathrow (London) · Minh họa biên tập nội bộ (AI-generated editorial asset)',
       blocks: [
         {
-          label: 'BỐI CẢNH & CĂN CỨ KIỆN',
-          heading: 'Xung đột bay đêm tại Heathrow',
+          label: 'CHAMBER (02/10/2001) · SƠ THẨM ECHR',
+          heading: 'Phán quyết ban đầu nghiêng về cư dân',
           items: [
-            'Cơ chế quản lý bay đêm từ năm 1993 làm tăng tiếng ồn gây mất ngủ nghiêm trọng.',
-            'Cư dân cho rằng Chính phủ Anh vi phạm Điều 8 ECHR (quyền riêng tư và nơi ở).'
+            'Tuyên vi phạm Điều 8 ECHR (5–2) và Điều 13 ECHR (6–1).',
+            'Nhận định Anh chưa cân bằng công bằng quyền riêng tư với lợi ích kinh tế.'
           ],
           icon: 'court',
           accent: 'amber'
         },
         {
-          label: 'PHÁN QUYẾT ĐẠI PHẨM TÒNG ECHR',
-          heading: 'Hai chiều phán quyết mang tính bước ngoặt',
+          label: 'GRAND CHAMBER (08/07/2003) · CHUNG THẨM',
+          heading: 'Đảo ngược Điều 8, giữ nguyên vi phạm Điều 13',
           items: [
-            'Không vi phạm Điều 8: Quốc gia có khoảng trống đánh giá cân bằng kinh tế – môi trường.',
-            'Vi phạm Điều 13: Thiếu cơ chế tư pháp nội địa hiệu quả để người dân khiếu kiện.',
-            'Bài học: Đặt ô nhiễm tiếng ồn sân bay trong khuôn khổ nhân quyền & minh bạch chính sách.'
+            'Không vi phạm Điều 8 (12–5): Quốc gia có quyền đánh giá rộng (margin of appreciation) về chính sách kinh tế.',
+            'Vi phạm Điều 13 (16–1): Thiếu cơ chế tư pháp nội địa hiệu quả để rà soát mức độ tương xứng.',
+            'Ý nghĩa: Đặt tiếng ồn sân bay trong khuôn khổ nhân quyền & minh bạch thủ tục.'
           ],
           icon: 'scale',
           accent: 'cyan'
         }
       ],
       table: null,
-      citation: 'European Court of Human Rights (Grand Chamber) — Hatton and Others v. United Kingdom (2003)',
+      citation: 'ECHR — Hatton and Others v. United Kingdom (App. no. 36022/97): Chamber 2001 & Grand Chamber 2003',
+      citations: [
+        { text: 'ECHR HUDOC — Hatton v. UK (36022/97, 2003)', type: 'INTL', url: 'https://hudoc.echr.coe.int/' }
+      ],
       cameraLabel: 'Trong Buồng lái Airbus A320 — Án lệ 1 (Heathrow 2003)',
       speakerNotes: [
         '- **Bối cảnh vụ kiện:** Cư dân sống quanh sân bay **Heathrow (London)** kiện Chính phủ Anh về chính sách bay đêm từ năm 1993 gây mất ngủ kéo dài.',
@@ -530,35 +545,47 @@
       badge: 'PHẦN 3 · CƠ PHÓ HOÀNG KIM ĐỨC THẮNG',
       layout: 'timeline',
       title: 'Án lệ Hiện đại: Sân bay Schiphol (2023–2025)',
-      subtitle: 'Chuỗi phán quyết tại Hà Lan phản ánh trọn vẹn hai cực căng thẳng nhất của Luật Hàng không hiện đại.',
+      subtitle: 'Các vụ việc độc lập tại Hà Lan & EU phản ánh ranh giới giữa bảo vệ cư dân và quy trình Balanced Approach.',
       heroStat: null,
       image: 'assets/case-schiphol.png',
-      imageCaption: 'Sân bay Schiphol (Hà Lan) — Cân bằng quyền cư dân & trình tự ICAO Doc 9829',
+      imageCaption: 'Sân bay Schiphol (Hà Lan) · Minh họa biên tập nội bộ (AI-generated editorial asset)',
       blocks: [
         {
-          label: '03/2024 · TÒA QUẬN THE HAGUE',
-          heading: 'Mặt trận 1: Quyền sống yên tĩnh của cư dân',
-          text: 'Tuyên Nhà nước Hà Lan vi phạm Điều 8 ECHR vì nhiều năm không bảo vệ dân khỏi tiếng ồn kéo dài.',
-          icon: 'shield',
-          accent: 'red'
-        },
-        {
-          label: '07/2024 · TÒA TỐI CAO HÀ LAN',
-          heading: 'Mặt trận 2: Trình tự pháp lý quốc tế ICAO',
-          text: 'Cấm Chính phủ đơn phương cắt trần 460.000 chuyến/năm khi bỏ qua quy trình Balanced Approach.',
+          label: '04/2023 · TÒA BẮC HÀ LAN',
+          heading: 'Vụ kiện cắt trần 500.000 → 460.000 chuyến',
+          text: 'Tòa án Bắc Hà Lan tạm chặn kế hoạch thí điểm vì bỏ qua quy trình Balanced Approach (07/2023 Phúc thẩm đảo ngược).',
           icon: 'scale',
           accent: 'amber'
         },
         {
-          label: '03/2025 · ỦY BAN CHÂU ÂU',
-          heading: 'Hoàn thiện kế hoạch giảm ồn toàn diện',
-          text: 'Yêu cầu bổ sung kiểm soát máy bay tư nhân — khẳng định phải tuân thủ đúng ICAO Doc 9829.',
+          label: '03/2024 · TÒA QUẬN THE HAGUE',
+          heading: 'Vụ án riêng RBV: Quyền cư dân (Điều 8 ECHR)',
+          text: 'Tuyên Nhà nước Hà Lan vi phạm Điều 8 ECHR do nhiều năm chưa bảo vệ đầy đủ cư dân khỏi tiếng ồn kéo dài.',
+          icon: 'shield',
+          accent: 'red'
+        },
+        {
+          label: '07/2024 · TÒA TỐI CAO (HOGE RAAD)',
+          heading: 'Phán quyết 12/07/2024 về trình tự EU 598/2014',
+          text: 'Hủy án phúc thẩm 2023: Khẳng định cắt giảm chuyến vì tiếng ồn bắt buộc qua thủ tục Balanced Approach.',
           icon: 'court',
           accent: 'cyan'
+        },
+        {
+          label: '03/2025 · ỦY BAN CHÂU ÂU (EC)',
+          heading: 'Quyết định 05/03/2025 đánh giá kế hoạch mới',
+          text: 'Rà soát mục tiêu 478.000 chuyến/năm, yêu cầu bổ sung kiểm soát hàng không tư nhân & tối ưu phương thức bay.',
+          icon: 'plane',
+          accent: 'green'
         }
       ],
       table: null,
-      citation: 'Tòa Quận The Hague (03/2024) · Tòa Tối cao Hà Lan (07/2024) · European Commission (03/2025)',
+      citation: 'Rechtbank Noord-Holland (04/2023) · Rechtbank Den Haag (03/2024) · Hoge Raad (07/2024) · EC (03/2025)',
+      citations: [
+        { text: 'Rechtspraak.nl (Tòa Bắc HL & The Hague)', type: 'INTL', url: 'https://www.rechtspraak.nl/' },
+        { text: 'Hoge Raad der Nederlanden (12/07/2024)', type: 'INTL', url: 'https://www.hogeraad.nl/' },
+        { text: 'European Commission (05/03/2025)', type: 'INTL', url: 'https://transport.ec.europa.eu/' }
+      ],
       cameraLabel: 'Trong Buồng lái Airbus A320 — Án lệ 2 (Schiphol 2023–2025)',
       speakerNotes: [
         '- **Ý nghĩa đặc biệt:** Chuỗi phán quyết **Sân bay Schiphol (2023–2025)** thể hiện trọn vẹn hai cực đối lập gay gắt nhất của Luật Hàng không hiện đại.',
@@ -674,6 +701,39 @@
         '- **Tùy biến nhanh (Phím R):** Mở bảng xem/dán danh sách 30 sinh viên hoặc chỉnh sửa câu hỏi bất kỳ lúc nào.'
       ].join('\n'),
       transitionCue: null
+    }
+  ];
+
+  AeroDeck.REFERENCES = [
+    {
+      category: 'Văn bản Pháp luật Việt Nam',
+      badge: 'VN',
+      items: [
+        { title: 'Luật Hàng không dân dụng Việt Nam số 130/2025/QH15 (Điều 7, Điều 9 — thông qua 10/12/2025, hiệu lực 01/07/2026)', url: 'https://vanban.chinhphu.vn/' },
+        { title: 'Luật Bảo vệ môi trường số 72/2020/QH14 (Khoản 4 Điều 6) & Nghị định 08/2022/NĐ-CP (sửa đổi NĐ 05/2025/NĐ-CP)', url: 'https://vanban.chinhphu.vn/' },
+        { title: 'Thông tư 52/2022/TT-BGTVT (Điều 3, 6, 8, 9) & Thông tư 01/2011/TT-BGTVT về cấp GCN tiếng ồn tàu bay', url: 'https://vanban.chinhphu.vn/' },
+        { title: 'Thông tư 01/2025/TT-BNNMT ban hành QCVN 26:2025/BNNMT về tiếng ồn (lộ trình chuyển tiếp đến 31/12/2026, bắt buộc 01/01/2027) & QCVN 24:2016/BYT', url: 'https://vanban.chinhphu.vn/' },
+        { title: 'Nghị định 162/2018/NĐ-CP (Điều 3, 14, 15; sửa đổi NĐ 123/2021, NĐ 17/2026) & Nghị định 45/2022/NĐ-CP (Điều 6, Điều 22)', url: 'https://vanban.chinhphu.vn/' }
+      ]
+    },
+    {
+      category: 'Tiêu chuẩn Quốc tế (ICAO & WHO)',
+      badge: 'INTL',
+      items: [
+        { title: 'Công ước Chicago 1944 & ICAO Annex 16 — Environmental Protection (Volumes I–IV: Chapter 3, 4, 14 & CORSIA)', url: 'https://www.icao.int/' },
+        { title: 'ICAO Doc 9829 — Guidance on the Balanced Approach to Aircraft Noise Management & ICAO Doc 9911 (Noise Contours)', url: 'https://www.icao.int/' },
+        { title: 'WHO Environmental Noise Guidelines for the European Region (2018 — Ngưỡng 45 dB Lden / 40 dB Lnight)', url: 'https://www.who.int/' }
+      ]
+    },
+    {
+      category: 'Án lệ Quốc tế (ECHR, Hà Lan & Ủy ban Châu Âu)',
+      badge: 'INTL',
+      items: [
+        { title: 'Hatton and Others v. United Kingdom (App. no. 36022/97) — Phán quyết Chamber (02/10/2001) & Grand Chamber (08/07/2003)', url: 'https://hudoc.echr.coe.int/' },
+        { title: 'Tranh chấp Sân bay Schiphol (04/2023 Tòa Bắc Hà Lan & 03/2024 Tòa Quận The Hague — vụ RBV về Điều 8 ECHR)', url: 'https://www.rechtspraak.nl/' },
+        { title: 'Phán quyết Tòa án Tối cao Hà Lan — Hoge Raad (12/07/2024) về thủ tục Balanced Approach (EU Reg 598/2014)', url: 'https://www.hogeraad.nl/' },
+        { title: 'Quyết định Ủy ban Châu Âu — European Commission (05/03/2025) về Kế hoạch hành động giảm ồn Schiphol', url: 'https://transport.ec.europa.eu/' }
+      ]
     }
   ];
 })(window);

@@ -93,7 +93,7 @@
     },
     // 12: Looking Through Cockpit HUD (zone: left -> HUD glass framed RIGHT)
     {
-      pos: [0.0, 0.94, 13.75], lookAt: [2.6, 0.88, 24.0], fov: 52,
+      pos: [-0.35, 0.96, 13.55], lookAt: [1.1, 0.72, 22.0], fov: 54,
       sky: 1, cutaway: 0, noise: 0, door: 1.0, hud: 0.95, gear: 0, interior: 0.75, led: 0x10b981,
       runway: [false, -14.0], city: false, clouds: [true, 10.0, 0xdbeafe, 0.36], hangar: 0,
       pitch: 0, roll: 0, sway: 0.2, orbitAuto: false, interiorCam: true, pfdActive: true, bankDemo: true
@@ -214,7 +214,7 @@
       lastPointerX = e.clientX;
       lastPointerY = e.clientY;
       if (canvasEl.setPointerCapture) {
-        try { canvasEl.setPointerCapture(e.pointerId); } catch (_) {}
+        try { canvasEl.setPointerCapture(e.pointerId); } catch (_) { }
       }
     });
 
@@ -237,7 +237,7 @@
       if (!isDragging) return;
       isDragging = false;
       if (canvasEl.releasePointerCapture && e && e.pointerId !== undefined) {
-        try { canvasEl.releasePointerCapture(e.pointerId); } catch (_) {}
+        try { canvasEl.releasePointerCapture(e.pointerId); } catch (_) { }
       }
     }
 
@@ -259,13 +259,20 @@
     canvasElement = canvasEl;
     reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-    renderer = new THREE.WebGLRenderer({
-      canvas: canvasEl,
-      antialias: true,
-      powerPreference: 'high-performance',
-      alpha: false
-    });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas: canvasEl,
+        antialias: true,
+        powerPreference: 'high-performance',
+        alpha: false
+      });
+    } catch (err) {
+      var fb = document.getElementById('webgl-fallback');
+      if (fb) fb.hidden = false;
+      return;
+    }
+    var isLowDpr = navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isLowDpr ? 1.5 : 2));
     // Three.js r147 sRGB output + ACESFilmic tone mapping
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -671,10 +678,76 @@
     renderer.render(scene, camera);
   }
 
+  var INSPECT_PRESETS = {
+    engine: { pos: [9.8, -0.8, 6.2], lookAt: [5.6, -1.25, 1.5], fov: 40, noise: 1.0 },
+    wing: { pos: [-14.5, 4.2, -7.5], lookAt: [-6.5, 0.0, -1.2], fov: 44, noise: 0.4 },
+    overview: { pos: [20.5, 6.2, 22.0], lookAt: [0.0, 0.5, 0.0], fov: 45, noise: 0.2 },
+    runway: { pos: [-14.0, 12.0, 18.0], lookAt: [1.5, -3.5, -1.0], fov: 48, noise: 1.0 }
+  };
+
+  function setInspectView(viewName) {
+    var preset = INSPECT_PRESETS[viewName];
+    if (!preset || !camera) return;
+
+    orbitYaw = targetOrbitYaw = 0;
+    orbitPitch = targetOrbitPitch = 0;
+    orbitZoom = targetOrbitZoom = 1;
+    isTransitioning = true;
+
+    if (window.gsap) {
+      window.gsap.to(baseCamPos, {
+        x: preset.pos[0], y: preset.pos[1], z: preset.pos[2],
+        duration: 1.0, ease: 'power3.inOut', overwrite: 'auto',
+        onComplete: function () { isTransitioning = false; }
+      });
+      window.gsap.to(currentLookAt, {
+        x: preset.lookAt[0], y: preset.lookAt[1], z: preset.lookAt[2],
+        duration: 1.0, ease: 'power3.inOut', overwrite: 'auto'
+      });
+      window.gsap.to(camera, {
+        fov: preset.fov, duration: 1.0, ease: 'power3.inOut', overwrite: 'auto',
+        onUpdate: function () { camera.updateProjectionMatrix(); }
+      });
+      window.gsap.to(animValues, {
+        noise: preset.noise, cutaway: 0, interior: 0,
+        duration: 0.75, ease: 'power2.out', overwrite: 'auto',
+        onUpdate: applyAircraftValues
+      });
+    }
+  }
+
+  var projVec = new THREE.Vector3();
+  var NOISE_ANCHORS = {
+    fan: new THREE.Vector3(5.8, -1.25, 3.3),
+    exhaust: new THREE.Vector3(5.8, -1.25, -0.6),
+    airframe: new THREE.Vector3(-9.5, 0.05, -2.0)
+  };
+
+  function getNoiseCalloutPositions() {
+    if (!camera || !aircraft || !aircraft.group) return null;
+    aircraft.group.updateMatrixWorld(true);
+    var out = {};
+    var w = window.innerWidth;
+    var h = window.innerHeight;
+    for (var key in NOISE_ANCHORS) {
+      if (!Object.prototype.hasOwnProperty.call(NOISE_ANCHORS, key)) continue;
+      projVec.copy(NOISE_ANCHORS[key]).applyMatrix4(aircraft.group.matrixWorld).project(camera);
+      var visible = projVec.z < 1 && projVec.x > -0.92 && projVec.x < 0.92 && projVec.y > -0.82 && projVec.y < 0.82;
+      out[key] = {
+        x: (projVec.x * 0.5 + 0.5) * w,
+        y: (-projVec.y * 0.5 + 0.5) * h,
+        visible: visible
+      };
+    }
+    return out;
+  }
+
   window.AeroDeck.Scene3D = {
     init: init,
     goToSlide: goToSlide,
     setOrbitEnabled: setOrbitEnabled,
+    setInspectView: setInspectView,
+    getNoiseCalloutPositions: getNoiseCalloutPositions,
     setSlotSpinning: setSlotSpinning,
     setTheme: setTheme,
     triggerShake: triggerShake,

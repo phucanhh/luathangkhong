@@ -58,7 +58,7 @@
       id: 2,
       topic: 'Phần 2 · Luật HKDDVN 2026',
       question:
-        'Luật Hàng không dân dụng Việt Nam số 130/2025/QH15 chính thức có hiệu lực từ ngày nào và quy định về giảm tiếng ồn, khí thải, CORSIA, SAF tại điều nào?',
+        'Luật Hàng không dân dụng Việt Nam số 130/2025/QH15 có hiệu lực từ ngày nào và quy định nguyên tắc giảm phát thải khí thải, hạn chế tiếng ồn tàu bay tại điều nào?',
       options: [
         { key: 'A', text: '01/01/2026 — Điều 7' },
         { key: 'B', text: '01/07/2026 — Điều 9' },
@@ -67,7 +67,7 @@
       ],
       answerKey: 'B',
       legalBasis:
-        'Luật Hàng không dân dụng Việt Nam số 130/2025/QH15 (Quốc hội khóa XV thông qua 10/12/2025, hiệu lực 01/07/2026), Điều 9.'
+        'Luật Hàng không dân dụng Việt Nam số 130/2025/QH15 (Quốc hội khóa XV thông qua 10/12/2025, hiệu lực 01/07/2026), Điều 9 (Bảo vệ môi trường trong hoạt động HKDD).'
     },
     {
       id: 3,

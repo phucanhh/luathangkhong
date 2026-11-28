@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    Main Deck Controller — 15 Slides, Spatial Open-Center Zones,
    3 Presenters, 3D Camera Sync, Theme Toggle (T), 3D Inspect (H),
    Fullscreen (F), Settings Modal (R), Cockpit Quiz & Slot Machine (Slide 15).
@@ -77,8 +77,8 @@
     if (!slide || !slide.image) return '';
     return (
       '<figure class="case-media">' +
-        '<img class="case-media-img" src="' + escapeHtml(slide.image) + '" alt="' + escapeHtml(slide.imageCaption || slide.title) + '">' +
-        (slide.imageCaption ? '<figcaption class="case-media-cap">' + escapeHtml(slide.imageCaption) + '</figcaption>' : '') +
+      '<img class="case-media-img" src="' + escapeHtml(slide.image) + '" alt="' + escapeHtml(slide.imageCaption || slide.title) + '">' +
+      (slide.imageCaption ? '<figcaption class="case-media-cap">' + escapeHtml(slide.imageCaption) + '</figcaption>' : '') +
       '</figure>'
     );
   }
@@ -105,8 +105,8 @@
     var accentCls = getAccentClass(block.accent);
     var headerHtml =
       '<div class="block-header">' +
-        (block.label ? '<span class="block-label">' + escapeHtml(block.label) + '</span>' : '<span></span>') +
-        getIcon(block.icon) +
+      (block.label ? '<span class="block-label">' + escapeHtml(block.label) + '</span>' : '<span></span>') +
+      getIcon(block.icon) +
       '</div>';
 
     var bodyHtml = '';
@@ -117,8 +117,8 @@
           .map(function (item) {
             return (
               '<li class="bullet-item">' +
-                '<span class="bullet-marker" aria-hidden="true"></span>' +
-                '<span>' + formatRichText(item) + '</span>' +
+              '<span class="bullet-marker" aria-hidden="true"></span>' +
+              '<span>' + formatRichText(item) + '</span>' +
               '</li>'
             );
           })
@@ -130,20 +130,43 @@
 
     return (
       '<article class="content-block' + accentCls + '">' +
-        headerHtml +
-        (block.heading ? '<h3 class="block-title">' + escapeHtml(block.heading) + '</h3>' : '') +
-        bodyHtml +
+      headerHtml +
+      (block.heading ? '<h3 class="block-title">' + escapeHtml(block.heading) + '</h3>' : '') +
+      bodyHtml +
       '</article>'
     );
   }
 
-  function renderCitation(citation, compact) {
-    if (!citation) return '';
+  function renderCitation(slideOrText, compact) {
+    var slideObj = slideOrText && typeof slideOrText === 'object' ? slideOrText : null;
+    var citationText = slideObj ? slideObj.citation : slideOrText;
+    var links = slideObj && Array.isArray(slideObj.citations) ? slideObj.citations : null;
+    if (!citationText && (!links || !links.length)) return '';
     var cls = compact ? 'zone-citation-bar' : 'slide-citation';
+
+    if (links && links.length) {
+      var linksHtml = links.map(function (c) {
+        var tagCls = c.type === 'VN' ? 'citation-tag--vn' : 'citation-tag--intl';
+        var tagLbl = c.type === 'VN' ? 'VN' : 'QT';
+        return (
+          '<a class="citation-link" href="' + escapeHtml(c.url) + '" target="_blank" rel="noopener noreferrer" title="Mở cổng văn bản chính thức">' +
+            '<span class="citation-tag ' + tagCls + '">' + tagLbl + '</span>' +
+            '<span>' + escapeHtml(c.text) + '</span>' +
+          '</a>'
+        );
+      }).join('');
+      return (
+        '<div class="' + cls + ' has-links">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' +
+          '<div class="citation-links-wrap">' + linksHtml + '</div>' +
+        '</div>'
+      );
+    }
+
     return (
       '<div class="' + cls + '">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>' +
-        '<span>' + escapeHtml(citation) + '</span>' +
+        '<span>' + escapeHtml(citationText) + '</span>' +
       '</div>'
     );
   }
@@ -158,9 +181,9 @@
           var roleLabel = p.role ? '<strong>' + escapeHtml(p.role) + '</strong> · ' : '';
           return (
             '<div class="presenter-chip">' +
-              '<span class="presenter-chip-dot" style="background:' + escapeHtml(p.color) + '"></span>' +
-              '<span>' + roleLabel + escapeHtml(p.fullName) + '</span>' +
-              '<span class="presenter-chip-id">' + escapeHtml(p.id) + '</span>' +
+            '<span class="presenter-chip-dot" style="background:' + escapeHtml(p.color) + '"></span>' +
+            '<span>' + roleLabel + escapeHtml(p.fullName) + '</span>' +
+            '<span class="presenter-chip-id">' + escapeHtml(p.id) + '</span>' +
             '</div>'
           );
         })
@@ -172,7 +195,7 @@
           '<h1 class="hero-title">' + escapeHtml(slide.title) + '</h1>' +
           '<p class="hero-subtitle">' + formatRichText(slide.subtitle) + '</p>' +
           '<div class="hero-presenters">' + chipsHtml + '</div>' +
-          renderCitation(slide.citation, false) +
+          renderCitation(slide, false) +
         '</div>'
       );
     }
@@ -207,7 +230,7 @@
             '<div class="wing-col">' + rightBlocks.map(renderBlock).join('') + '</div>' +
           '</div>' +
           (bottomBlock ? '<div class="wing-bottom-strip">' + renderBlock(bottomBlock) + '</div>' : '') +
-          renderCitation(slide.citation, true) +
+          renderCitation(slide, true) +
         '</div>'
       );
     }
@@ -224,7 +247,7 @@
           '</div>' +
           '<div class="top-bottom-deck">' +
             '<div class="' + gridCls + '">' + tbBlocks.map(renderBlock).join('') + '</div>' +
-            renderCitation(slide.citation, true) +
+            renderCitation(slide, true) +
           '</div>' +
         '</div>'
       );
@@ -241,11 +264,11 @@
         .map(function (st) {
           return (
             '<div class="stat-panel">' +
-              '<div class="stat-value' + getStatAccentClass(st.accent) + '">' +
-                escapeHtml(st.value) +
-                (st.unit ? '<span class="stat-unit">' + escapeHtml(st.unit) + '</span>' : '') +
-              '</div>' +
-              '<div class="stat-label">' + escapeHtml(st.label) + '</div>' +
+            '<div class="stat-value' + getStatAccentClass(st.accent) + '">' +
+            escapeHtml(st.value) +
+            (st.unit ? '<span class="stat-unit">' + escapeHtml(st.unit) + '</span>' : '') +
+            '</div>' +
+            '<div class="stat-label">' + escapeHtml(st.label) + '</div>' +
             '</div>'
           );
         })
@@ -255,8 +278,8 @@
         .map(function (b) {
           return (
             '<li class="bullet-item">' +
-              '<span class="bullet-marker" aria-hidden="true"></span>' +
-              '<span><strong>' + escapeHtml(b.heading) + ':</strong> ' + escapeHtml(b.text) + '</span>' +
+            '<span class="bullet-marker" aria-hidden="true"></span>' +
+            '<span><strong>' + escapeHtml(b.heading) + ':</strong> ' + escapeHtml(b.text) + '</span>' +
             '</li>'
           );
         })
@@ -295,18 +318,16 @@
       );
     }
 
-    // Side panel: use horizontal grids for S06, S11 (grid-2) and S12 (grid-3) for zero vertical scroll!
+    // Side panel: use horizontal grids for S06, S11 (grid-2) and S12 (grid-2 timeline 4 steps) for zero vertical scroll!
     var containerCls =
-      slide.id === 12
-        ? 'grid-3'
-        : slide.id === 6 || slide.id === 11
-          ? 'grid-2'
-          : 'stack-col';
+      slide.id === 6 || slide.id === 11 || slide.id === 12
+        ? 'grid-2'
+        : 'stack-col';
     return (
       header +
       renderCaseImage(slide) +
       '<div class="' + containerCls + '">' + (slide.blocks || []).map(renderBlock).join('') + '</div>' +
-      renderCitation(slide.citation, false)
+      renderCitation(slide, false)
     );
   }
 
@@ -337,20 +358,20 @@
         for (var s = g.start; s <= g.end; s++) {
           dots.push(
             '<button class="progress-dot" type="button" data-slide="' +
-              s +
-              '" style="--seg-color:' +
-              g.color +
-              '" title="Chuyển tới Slide ' +
-              String(s).padStart(2, '0') +
-              '" aria-label="Slide ' +
-              s +
-              '"></button>'
+            s +
+            '" style="--seg-color:' +
+            g.color +
+            '" title="Chuyển tới Slide ' +
+            String(s).padStart(2, '0') +
+            '" aria-label="Slide ' +
+            s +
+            '"></button>'
           );
         }
         return (
           '<div class="progress-group" data-group="' + gIdx + '">' +
-            '<div class="progress-group-label">' + escapeHtml(g.label) + '</div>' +
-            '<div class="progress-dots">' + dots.join('') + '</div>' +
+          '<div class="progress-group-label">' + escapeHtml(g.label) + '</div>' +
+          '<div class="progress-dots">' + dots.join('') + '</div>' +
           '</div>'
         );
       })
@@ -408,55 +429,169 @@
     if (nextBtn) nextBtn.disabled = idx >= total - 1;
   }
 
-  /* ---- 3-Second One-Shot Aviation Audio Simulation (Slide 02 & Slide 04) ---- */
+  /* ---- Acoustic Simulator (Slide 02 & Slide 04: dB Meter + Spectrum + 3 Presets) ---- */
+  var ACOUSTIC_PRESETS = {
+    urban: {
+      label: 'Đô thị (~60 dB)',
+      targetDb: 60,
+      gain: 0.08,
+      bpStart: 120,
+      bpPeak: 220,
+      bpEnd: 140,
+      lpFreq: 420,
+      rumbleFreq: 52,
+      color: '#10B981'
+    },
+    chapter14: {
+      label: 'Chapter 14 (~85 dB)',
+      targetDb: 85,
+      gain: 0.16,
+      bpStart: 320,
+      bpPeak: 480,
+      bpEnd: 290,
+      lpFreq: 950,
+      rumbleFreq: 145,
+      color: '#F59E0B'
+    },
+    takeoff: {
+      label: 'Cất cánh (~135 dB)',
+      targetDb: 135,
+      gain: 0.28,
+      bpStart: 190,
+      bpPeak: 780,
+      bpEnd: 150,
+      lpFreq: 1400,
+      rumbleFreq: 74,
+      color: '#EF4444'
+    }
+  };
+
   var audioSim = {
     ctx: null,
+    analyser: null,
     activeNodes: [],
     timer: null,
+    rafId: null,
     playedSlides: {},
     isPlaying: false,
-    activeSlideId: null
+    activeSlideId: null,
+    activePreset: 'chapter14',
+    startTime: 0
   };
+
+  function updateAcousticMeterUI(dbVal, colorHex, statusText) {
+    var dbEl = document.getElementById('acoustic-db-value');
+    var fillEl = document.getElementById('acoustic-meter-fill');
+    var statusEl = document.getElementById('acoustic-status-text');
+    if (dbEl) dbEl.textContent = String(Math.round(dbVal));
+    if (fillEl) {
+      var pct = Math.max(8, Math.min(100, ((dbVal - 30) / 115) * 100));
+      fillEl.style.width = pct.toFixed(1) + '%';
+      fillEl.style.background = colorHex || '#38BDF8';
+    }
+    if (statusEl && statusText) statusEl.textContent = statusText;
+    document.querySelectorAll('.acoustic-preset-btn').forEach(function (btn) {
+      btn.classList.toggle('is-active', btn.getAttribute('data-preset') === audioSim.activePreset);
+    });
+  }
+
+  function drawAcousticIdle(presetKey) {
+    var canvas = document.getElementById('acoustic-canvas');
+    if (!canvas) return;
+    var ctx2d = canvas.getContext('2d');
+    if (!ctx2d) return;
+    var w = canvas.width;
+    var h = canvas.height;
+    ctx2d.clearRect(0, 0, w, h);
+    var p = ACOUSTIC_PRESETS[presetKey] || ACOUSTIC_PRESETS.chapter14;
+    var bars = 28;
+    var bw = (w - (bars - 1) * 3) / bars;
+    ctx2d.fillStyle = p.color;
+    ctx2d.globalAlpha = 0.35;
+    for (var i = 0; i < bars; i++) {
+      var bh = 4 + Math.sin(i * 0.65) * 3;
+      ctx2d.fillRect(i * (bw + 3), h - bh, bw, bh);
+    }
+    ctx2d.globalAlpha = 1;
+  }
+
+  function startAcousticVisualizer(presetKey) {
+    if (audioSim.rafId) cancelAnimationFrame(audioSim.rafId);
+    var preset = ACOUSTIC_PRESETS[presetKey] || ACOUSTIC_PRESETS.chapter14;
+    var freqData = audioSim.analyser ? new Uint8Array(audioSim.analyser.frequencyBinCount) : null;
+
+    function frame() {
+      if (!audioSim.isPlaying) return;
+      audioSim.rafId = requestAnimationFrame(frame);
+
+      var elapsed = (performance.now() - audioSim.startTime) / 1000;
+      var env = elapsed < 0.7 ? (elapsed / 0.7) : (elapsed > 2.4 ? Math.max(0, 1 - (elapsed - 2.4) / 1.1) : 1);
+      var jitter = Math.sin(elapsed * 19) * 2.5 + Math.cos(elapsed * 11) * 1.5;
+      var liveDb = 42 + (preset.targetDb - 42) * env + jitter * env;
+      updateAcousticMeterUI(liveDb, preset.color, 'Đang mô phỏng: ' + preset.label);
+
+      var canvas = document.getElementById('acoustic-canvas');
+      if (!canvas) return;
+      var ctx2d = canvas.getContext('2d');
+      if (!ctx2d) return;
+      var w = canvas.width;
+      var h = canvas.height;
+      ctx2d.clearRect(0, 0, w, h);
+
+      var bars = 28;
+      var bw = (w - (bars - 1) * 3) / bars;
+      if (audioSim.analyser && freqData) {
+        audioSim.analyser.getByteFrequencyData(freqData);
+      }
+
+      for (var i = 0; i < bars; i++) {
+        var norm = freqData && freqData.length > i ? freqData[i] / 255 : 0;
+        var fallback = (0.25 + 0.65 * Math.abs(Math.sin(elapsed * 8 + i * 0.45))) * env * (preset.targetDb / 135);
+        var val = Math.max(norm, fallback);
+        var bh = Math.max(4, val * (h - 4));
+        ctx2d.fillStyle = preset.color;
+        ctx2d.fillRect(i * (bw + 3), h - bh, bw, bh);
+      }
+    }
+    audioSim.rafId = requestAnimationFrame(frame);
+  }
 
   function stopAudioSimulation() {
     if (audioSim.timer) {
       clearTimeout(audioSim.timer);
       audioSim.timer = null;
     }
+    if (audioSim.rafId) {
+      cancelAnimationFrame(audioSim.rafId);
+      audioSim.rafId = null;
+    }
     while (audioSim.activeNodes.length) {
       var node = audioSim.activeNodes.pop();
       try {
         if (typeof node.stop === 'function') node.stop();
         if (typeof node.disconnect === 'function') node.disconnect();
-      } catch (_) {}
+      } catch (_) { }
     }
     audioSim.isPlaying = false;
-    audioSim.activeSlideId = null;
-    var badge = document.getElementById('audio-sim-badge');
-    if (badge) badge.hidden = true;
+    var p = ACOUSTIC_PRESETS[audioSim.activePreset] || ACOUSTIC_PRESETS.chapter14;
+    updateAcousticMeterUI(p.targetDb, p.color, 'Chọn ngưỡng để nghe thử (3.5s)');
+    drawAcousticIdle(audioSim.activePreset);
   }
 
-  function triggerSlideAudioSimulation(slideId) {
+  function playAcousticPreset(presetKey, slideId) {
     stopAudioSimulation();
-    if (slideId !== 2 && slideId !== 4) return;
-    if (audioSim.playedSlides[slideId]) return;
+    var preset = ACOUSTIC_PRESETS[presetKey] || ACOUSTIC_PRESETS.chapter14;
+    audioSim.activePreset = presetKey;
+    audioSim.activeSlideId = slideId || appState.currentIndex + 1;
+
     if (AeroDeck.SlotMachine && typeof AeroDeck.SlotMachine.isMuted === 'function' && AeroDeck.SlotMachine.isMuted()) {
+      updateAcousticMeterUI(preset.targetDb, preset.color, 'Đang tắt tiếng · ' + preset.label);
+      drawAcousticIdle(presetKey);
       return;
     }
 
-    audioSim.playedSlides[slideId] = true;
     audioSim.isPlaying = true;
-    audioSim.activeSlideId = slideId;
-
-    var badge = document.getElementById('audio-sim-badge');
-    var badgeText = document.getElementById('audio-sim-text');
-    if (badge && badgeText) {
-      badgeText.textContent =
-        slideId === 2
-          ? 'Đang mô phỏng âm thanh cất cánh / bay qua (3s)...'
-          : 'Đang mô phỏng tiếng ồn động cơ Turbofan (3s)...';
-      badge.hidden = false;
-    }
+    audioSim.startTime = performance.now();
 
     var Ctx = global.AudioContext || global.webkitAudioContext;
     if (Ctx) {
@@ -464,12 +599,15 @@
         if (!audioSim.ctx) audioSim.ctx = new Ctx();
         var ctx = audioSim.ctx;
         if (ctx.state === 'suspended') {
-          ctx.resume().catch(function () {});
+          ctx.resume().catch(function () { });
         }
-        var dur = 3.0;
+        if (!audioSim.analyser) {
+          audioSim.analyser = ctx.createAnalyser();
+          audioSim.analyser.fftSize = 64;
+        }
+        var dur = 3.5;
         var now = ctx.currentTime;
 
-        // Generate 3-second noise buffer (non-looping)
         var bufLen = Math.floor(ctx.sampleRate * dur);
         var noiseBuf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
         var ch = noiseBuf.getChannelData(0);
@@ -487,107 +625,65 @@
 
         var masterGain = ctx.createGain();
         masterGain.gain.setValueAtTime(0.001, now);
-        masterGain.gain.linearRampToValueAtTime(slideId === 2 ? 0.24 : 0.18, now + 0.65);
-        masterGain.gain.setValueAtTime(slideId === 2 ? 0.22 : 0.17, now + 2.1);
+        masterGain.gain.linearRampToValueAtTime(preset.gain, now + 0.65);
+        masterGain.gain.setValueAtTime(preset.gain * 0.92, now + 2.4);
         masterGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
 
-        if (slideId === 2) {
-          // Slide 02: Jet Flyover Doppler Roar (3.0s)
-          var bp = ctx.createBiquadFilter();
-          bp.type = 'bandpass';
-          bp.Q.setValueAtTime(1.1, now);
-          bp.frequency.setValueAtTime(190, now);
-          bp.frequency.exponentialRampToValueAtTime(660, now + 1.15);
-          bp.frequency.exponentialRampToValueAtTime(135, now + dur);
+        var bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.Q.setValueAtTime(presetKey === 'chapter14' ? 1.6 : 1.1, now);
+        bp.frequency.setValueAtTime(preset.bpStart, now);
+        bp.frequency.exponentialRampToValueAtTime(preset.bpPeak, now + 1.3);
+        bp.frequency.exponentialRampToValueAtTime(preset.bpEnd, now + dur);
 
-          var lp = ctx.createBiquadFilter();
-          lp.type = 'lowpass';
-          lp.frequency.setValueAtTime(1100, now);
-          lp.frequency.exponentialRampToValueAtTime(380, now + dur);
+        var lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(preset.lpFreq, now);
 
-          var rumble = ctx.createOscillator();
-          rumble.type = 'sawtooth';
-          rumble.frequency.setValueAtTime(74, now);
-          rumble.frequency.exponentialRampToValueAtTime(46, now + dur);
-          var rumbleGain = ctx.createGain();
-          rumbleGain.gain.setValueAtTime(0.14, now);
+        var rumble = ctx.createOscillator();
+        rumble.type = presetKey === 'chapter14' ? 'triangle' : 'sawtooth';
+        rumble.frequency.setValueAtTime(preset.rumbleFreq, now);
+        rumble.frequency.exponentialRampToValueAtTime(Math.max(40, preset.rumbleFreq * 0.65), now + dur);
+        var rumbleGain = ctx.createGain();
+        rumbleGain.gain.setValueAtTime(presetKey === 'urban' ? 0.06 : 0.16, now);
 
-          noiseSrc.connect(bp);
-          bp.connect(lp);
-          lp.connect(masterGain);
-          rumble.connect(rumbleGain);
-          rumbleGain.connect(lp);
-          masterGain.connect(ctx.destination);
+        noiseSrc.connect(bp);
+        bp.connect(lp);
+        rumble.connect(rumbleGain);
+        rumbleGain.connect(lp);
+        lp.connect(masterGain);
+        masterGain.connect(audioSim.analyser);
+        audioSim.analyser.connect(ctx.destination);
 
-          noiseSrc.start(now);
-          noiseSrc.stop(now + dur);
-          rumble.start(now);
-          rumble.stop(now + dur);
-          audioSim.activeNodes.push(noiseSrc, rumble, bp, lp, rumbleGain, masterGain);
-        } else {
-          // Slide 04: High-Bypass Turbofan Blade Pass + Intake Whine (3.0s)
-          var fanFilter = ctx.createBiquadFilter();
-          fanFilter.type = 'bandpass';
-          fanFilter.frequency.setValueAtTime(340, now);
-          fanFilter.Q.setValueAtTime(1.6, now);
-
-          var bladeOsc = ctx.createOscillator();
-          bladeOsc.type = 'triangle';
-          bladeOsc.frequency.setValueAtTime(145, now);
-          bladeOsc.frequency.linearRampToValueAtTime(168, now + 1.5);
-          bladeOsc.frequency.linearRampToValueAtTime(138, now + dur);
-
-          var lfo = ctx.createOscillator();
-          lfo.type = 'sine';
-          lfo.frequency.setValueAtTime(22, now);
-          var lfoDepth = ctx.createGain();
-          lfoDepth.gain.setValueAtTime(0.08, now);
-
-          var bladeGain = ctx.createGain();
-          bladeGain.gain.setValueAtTime(0.22, now);
-
-          var whine = ctx.createOscillator();
-          whine.type = 'sine';
-          whine.frequency.setValueAtTime(1120, now);
-          whine.frequency.linearRampToValueAtTime(1240, now + 1.4);
-          whine.frequency.linearRampToValueAtTime(980, now + dur);
-          var whineGain = ctx.createGain();
-          whineGain.gain.setValueAtTime(0.035, now);
-
-          lfo.connect(lfoDepth);
-          lfoDepth.connect(bladeGain.gain);
-          bladeOsc.connect(bladeGain);
-          bladeGain.connect(fanFilter);
-          noiseSrc.connect(fanFilter);
-          fanFilter.connect(masterGain);
-          whine.connect(whineGain);
-          whineGain.connect(masterGain);
-          masterGain.connect(ctx.destination);
-
-          noiseSrc.start(now);
-          noiseSrc.stop(now + dur);
-          bladeOsc.start(now);
-          bladeOsc.stop(now + dur);
-          lfo.start(now);
-          lfo.stop(now + dur);
-          whine.start(now);
-          whine.stop(now + dur);
-          audioSim.activeNodes.push(
-            noiseSrc,
-            bladeOsc,
-            lfo,
-            whine,
-            fanFilter,
-            lfoDepth,
-            bladeGain,
-            whineGain,
-            masterGain
-          );
-        }
+        noiseSrc.start(now);
+        noiseSrc.stop(now + dur);
+        rumble.start(now);
+        rumble.stop(now + dur);
+        audioSim.activeNodes.push(noiseSrc, rumble, bp, lp, rumbleGain, masterGain);
       } catch (_) {}
     }
 
-    audioSim.timer = setTimeout(stopAudioSimulation, 3050);
+    startAcousticVisualizer(presetKey);
+    audioSim.timer = setTimeout(stopAudioSimulation, 3550);
+  }
+
+  function triggerSlideAudioSimulation(slideId) {
+    stopAudioSimulation();
+    var panel = document.getElementById('acoustic-panel');
+    var showPanel = slideId === 2 || slideId === 4;
+    if (panel) panel.hidden = !showPanel;
+    if (!showPanel) return;
+
+    var defaultPreset = slideId === 2 ? 'takeoff' : 'chapter14';
+    audioSim.activePreset = defaultPreset;
+    var p = ACOUSTIC_PRESETS[defaultPreset];
+    updateAcousticMeterUI(p.targetDb, p.color, 'Chọn ngưỡng để nghe thử (3.5s)');
+    drawAcousticIdle(defaultPreset);
+
+    if (!audioSim.playedSlides[slideId]) {
+      audioSim.playedSlides[slideId] = true;
+      playAcousticPreset(defaultPreset, slideId);
+    }
   }
 
   /* ---- Slide Navigation & Spatial Continuity Animation ---- */
@@ -684,7 +780,7 @@
     document.documentElement.setAttribute('data-theme', appState.theme);
     try {
       global.localStorage.setItem(STORAGE_THEME_KEY, appState.theme);
-    } catch (_) {}
+    } catch (_) { }
 
     var labelEl = document.getElementById('hud-theme-label');
     if (labelEl) {
@@ -702,7 +798,44 @@
     applyTheme(appState.theme === 'dark' ? 'light' : 'dark');
   }
 
-  /* ---- 3D Inspect Mode (Phím H) ---- */
+  /* ---- Toast Notification Helper ---- */
+  var toastTimer = null;
+  function showToast(msg, type) {
+    var el = document.getElementById('toast-msg');
+    if (!el) return;
+    el.textContent = msg;
+    el.className = 'toast-msg' + (type === 'error' ? ' is-error' : ' is-success');
+    el.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.hidden = true;
+    }, 3200);
+  }
+
+  /* ---- 3D Inspect Mode (Phím H) + Live Projected Noise Callouts ---- */
+  var inspectRafId = null;
+
+  function updateInspectCalloutLoop() {
+    if (!appState.hideCard) {
+      inspectRafId = null;
+      return;
+    }
+    inspectRafId = requestAnimationFrame(updateInspectCalloutLoop);
+    if (!AeroDeck.Scene3D || typeof AeroDeck.Scene3D.getNoiseCalloutPositions !== 'function') return;
+    var coords = AeroDeck.Scene3D.getNoiseCalloutPositions();
+    if (!coords) return;
+    document.querySelectorAll('.noise-pin').forEach(function (pin) {
+      var key = pin.getAttribute('data-source');
+      var pt = coords[key];
+      if (!pt || !pt.visible) {
+        pin.style.opacity = '0';
+        return;
+      }
+      pin.style.opacity = '1';
+      pin.style.transform = 'translate3d(' + pt.x.toFixed(1) + 'px, ' + pt.y.toFixed(1) + 'px, 0)';
+    });
+  }
+
   function toggleHideCard() {
     appState.hideCard = !appState.hideCard;
     document.body.classList.toggle('hide-card', appState.hideCard);
@@ -711,13 +844,127 @@
     if (AeroDeck.Scene3D && typeof AeroDeck.Scene3D.setOrbitEnabled === 'function') {
       AeroDeck.Scene3D.setOrbitEnabled(appState.hideCard);
     }
+    if (appState.hideCard) {
+      if (!inspectRafId) inspectRafId = requestAnimationFrame(updateInspectCalloutLoop);
+    } else {
+      if (inspectRafId) {
+        cancelAnimationFrame(inspectRafId);
+        inspectRafId = null;
+      }
+      document.querySelectorAll('.inspect-cam-btn').forEach(function (b) {
+        b.classList.remove('is-active');
+      });
+      if (AeroDeck.Scene3D && typeof AeroDeck.Scene3D.goToSlide === 'function') {
+        AeroDeck.Scene3D.goToSlide(appState.currentIndex + 1, false);
+      }
+    }
+  }
+
+  /* ---- Quick Slide Navigator Drawer (Phím G / Click 01/15) ---- */
+  var SLIDE_CHAPTERS = [
+    { title: '1. Tổng quan & Cơ sở vật lý âm học', ids: [1, 2] },
+    { title: '2. Khung pháp lý Quốc tế ICAO', ids: [3, 4, 5] },
+    { title: '3. Pháp luật Việt Nam & Chế tài', ids: [6, 7, 8, 9] },
+    { title: '4. Giải pháp, Án lệ & Hàng không Xanh', ids: [10, 11, 12, 13, 14] },
+    { title: '5. Minigame Ôn tập (Buồng lái)', ids: [15] }
+  ];
+
+  function openSlideDrawer() {
+    var drawer = document.getElementById('slide-drawer');
+    var body = document.getElementById('slide-drawer-body');
+    if (!drawer || !body) return;
+
+    var slides = AeroDeck.SLIDES || [];
+    var presenters = AeroDeck.PRESENTERS || [];
+    body.innerHTML = SLIDE_CHAPTERS.map(function (chap) {
+      var cards = chap.ids.map(function (id) {
+        var idx = id - 1;
+        var s = slides[idx];
+        if (!s) return '';
+        var p = presenters[s.presenterIndex];
+        var activeCls = idx === appState.currentIndex ? ' is-current' : '';
+        return (
+          '<button class="drawer-slide-item' + activeCls + '" data-slide-idx="' + idx + '" type="button">' +
+            '<span class="drawer-slide-num">' + String(s.id).padStart(2, '0') + '</span>' +
+            '<span class="drawer-slide-meta">' +
+              '<strong>' + escapeHtml(s.title) + '</strong>' +
+              '<small>' + escapeHtml(p ? (p.role ? p.role + ' · ' + (p.fullName || p.name) : (p.fullName || p.name)) : 'Tổ bay') + ' · ' + escapeHtml(s.cameraLabel || '') + '</small>' +
+            '</span>' +
+          '</button>'
+        );
+      }).join('');
+      return (
+        '<section class="drawer-chapter">' +
+          '<h3 class="drawer-chapter-title">' + escapeHtml(chap.title) + '</h3>' +
+          '<div class="drawer-slide-grid">' + cards + '</div>' +
+        '</section>'
+      );
+    }).join('');
+
+    body.querySelectorAll('.drawer-slide-item').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var idx = Number(btn.getAttribute('data-slide-idx'));
+        if (typeof drawer.close === 'function' && drawer.open) drawer.close();
+        goToSlide(idx);
+      });
+    });
+
+    if (typeof drawer.showModal === 'function') {
+      if (!drawer.open) drawer.showModal();
+    } else {
+      drawer.setAttribute('open', 'open');
+    }
+  }
+
+  function toggleSlideDrawer() {
+    var drawer = document.getElementById('slide-drawer');
+    if (!drawer) return;
+    if (drawer.open) {
+      drawer.close();
+    } else {
+      openSlideDrawer();
+    }
+  }
+
+  /* ---- Verified Primary References Modal ---- */
+  function openReferencesModal() {
+    var modal = document.getElementById('references-modal');
+    var body = document.getElementById('references-body');
+    if (!modal || !body) return;
+
+    var refs = AeroDeck.REFERENCES || [];
+    body.innerHTML = refs.map(function (group) {
+      var tagCls = group.badge === 'VN' ? 'citation-tag--vn' : 'citation-tag--intl';
+      var list = (group.items || []).map(function (item) {
+        return (
+          '<li>' +
+            '<a class="ref-item-link" href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer">' +
+              '<span class="citation-tag ' + tagCls + '">' + escapeHtml(group.badge) + '</span>' +
+              '<span>' + escapeHtml(item.title) + '</span>' +
+            '</a>' +
+          '</li>'
+        );
+      }).join('');
+      return (
+        '<section class="drawer-chapter">' +
+          '<h3 class="drawer-chapter-title">' + escapeHtml(group.category) + '</h3>' +
+          '<ul class="refs-list">' + list + '</ul>' +
+        '</section>'
+      );
+    }).join('');
+
+    if (typeof modal.showModal === 'function') {
+      if (!modal.open) modal.showModal();
+    } else {
+      modal.setAttribute('open', 'open');
+    }
   }
 
   function toggleFullscreen() {
     if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen().catch(function () {});
+      document.documentElement.requestFullscreen().catch(function () { });
     } else {
-      document.exitFullscreen().catch(function () {});
+      document.exitFullscreen().catch(function () { });
     }
   }
 
@@ -727,6 +974,11 @@
     var btnNext = document.getElementById('btn-next');
     var btn3d = document.getElementById('btn-toggle-3d');
     var btnTheme = document.getElementById('btn-toggle-theme');
+    var btnDrawer = document.getElementById('btn-open-drawer');
+    var btnCloseDrawer = document.getElementById('btn-close-drawer');
+    var btnRefs = document.getElementById('btn-open-refs');
+    var btnCloseRefs = document.getElementById('btn-close-refs');
+    var hudCounter = document.getElementById('hud-counter');
     var btnSettings = document.getElementById('btn-open-settings');
     var btnFs = document.getElementById('btn-fullscreen');
 
@@ -734,6 +986,21 @@
     if (btnNext) btnNext.addEventListener('click', function () { goToSlide(appState.currentIndex + 1); });
     if (btn3d) btn3d.addEventListener('click', toggleHideCard);
     if (btnTheme) btnTheme.addEventListener('click', toggleTheme);
+    if (btnDrawer) btnDrawer.addEventListener('click', toggleSlideDrawer);
+    if (hudCounter) hudCounter.addEventListener('click', toggleSlideDrawer);
+    if (btnCloseDrawer) {
+      btnCloseDrawer.addEventListener('click', function () {
+        var d = document.getElementById('slide-drawer');
+        if (d && d.open) d.close();
+      });
+    }
+    if (btnRefs) btnRefs.addEventListener('click', openReferencesModal);
+    if (btnCloseRefs) {
+      btnCloseRefs.addEventListener('click', function () {
+        var r = document.getElementById('references-modal');
+        if (r && r.open) r.close();
+      });
+    }
     if (btnFs) btnFs.addEventListener('click', toggleFullscreen);
     if (btnSettings) {
       btnSettings.addEventListener('click', function () {
@@ -741,10 +1008,32 @@
       });
     }
 
+    document.querySelectorAll('.inspect-cam-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var view = btn.getAttribute('data-view');
+        document.querySelectorAll('.inspect-cam-btn').forEach(function (b) {
+          b.classList.toggle('is-active', b === btn);
+        });
+        if (AeroDeck.Scene3D && typeof AeroDeck.Scene3D.setInspectView === 'function') {
+          AeroDeck.Scene3D.setInspectView(view);
+        }
+      });
+    });
+
+    document.querySelectorAll('.acoustic-preset-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        playAcousticPreset(btn.getAttribute('data-preset'));
+      });
+    });
+
     document.addEventListener('keydown', function (e) {
       var tag = (e.target && e.target.tagName) || '';
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       if (AeroDeck.SlotMachine && AeroDeck.SlotMachine.isModalOpen()) return;
+      var drawer = document.getElementById('slide-drawer');
+      var refsModal = document.getElementById('references-modal');
+      if (drawer && drawer.open && e.key !== 'g' && e.key !== 'G' && e.key !== 'Escape') return;
+      if (refsModal && refsModal.open && e.key !== 'Escape') return;
 
       var slides = AeroDeck.SLIDES || [];
       var currentSlide = slides[appState.currentIndex];
@@ -762,6 +1051,9 @@
       } else if (e.key === 'h' || e.key === 'H') {
         e.preventDefault();
         toggleHideCard();
+      } else if (e.key === 'g' || e.key === 'G') {
+        e.preventDefault();
+        toggleSlideDrawer();
       } else if (e.key === 't' || e.key === 'T') {
         e.preventDefault();
         toggleTheme();
@@ -791,7 +1083,7 @@
     try {
       var t = global.localStorage.getItem(STORAGE_THEME_KEY);
       if (t === 'light' || t === 'dark') savedTheme = t;
-    } catch (_) {}
+    } catch (_) { }
     applyTheme(savedTheme);
 
     buildProgressBar();
@@ -803,6 +1095,10 @@
     goToSlide: goToSlide,
     toggleTheme: toggleTheme,
     toggleHideCard: toggleHideCard,
+    toggleSlideDrawer: toggleSlideDrawer,
+    openReferencesModal: openReferencesModal,
+    playAcousticPreset: playAcousticPreset,
+    showToast: showToast,
     getState: function () { return appState; },
     getAudioSimState: function () {
       return {

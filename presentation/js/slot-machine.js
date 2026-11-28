@@ -103,7 +103,7 @@
       try { audioCtx = new Ctx(); } catch (_) { return null; }
     }
     if (audioCtx.state === 'suspended') {
-      audioCtx.resume().catch(function () {});
+      audioCtx.resume().catch(function () { });
     }
     return audioCtx;
   }
@@ -226,7 +226,7 @@
       if (savedNoRepeat !== null) {
         state.excludeWinners = savedNoRepeat === 'true';
       }
-    } catch (_) {}
+    } catch (_) { }
 
     var loadedRoster = null;
     try {
@@ -235,7 +235,7 @@
         var parsed = parseRosterText(savedRoster);
         if (parsed.length > 0) loadedRoster = parsed;
       }
-    } catch (_) {}
+    } catch (_) { }
     state.roster = loadedRoster || getDefaultRoster();
 
     var loadedQuestions = null;
@@ -247,7 +247,7 @@
           loadedQuestions = arr.map(normalizeQuestion);
         }
       }
-    } catch (_) {}
+    } catch (_) { }
     state.questions = loadedQuestions || getDefaultQuestions();
 
     syncQuestionStates();
@@ -339,11 +339,11 @@
         var mark = isCorrect ? SVG_CHECK : isWrong ? SVG_CROSS : '';
         return (
           '<button class="' + cls + '" type="button" data-option-key="' + escapeHtml(opt.key) + '">' +
-            '<span class="slot-option-top">' +
-              '<span class="slot-option-key">' + escapeHtml(opt.key) + '</span>' +
-              '<span class="slot-option-mark">' + mark + '</span>' +
-            '</span>' +
-            '<span class="slot-option-body">' + escapeHtml(opt.text) + '</span>' +
+          '<span class="slot-option-top">' +
+          '<span class="slot-option-key">' + escapeHtml(opt.key) + '</span>' +
+          '<span class="slot-option-mark">' + mark + '</span>' +
+          '</span>' +
+          '<span class="slot-option-body">' + escapeHtml(opt.text) + '</span>' +
           '</button>'
         );
       })
@@ -352,10 +352,10 @@
     var basisHtml =
       (qState.answerRevealed || qState.solvedCorrect) && q.legalBasis
         ? '<div class="slot-answer-basis" id="slot-answer-basis"><strong>Đáp án ' +
-          escapeHtml(q.answerKey) +
-          ' · Căn cứ pháp lý:</strong> ' +
-          escapeHtml(q.legalBasis) +
-          '</div>'
+        escapeHtml(q.answerKey) +
+        ' · Căn cứ pháp lý:</strong> ' +
+        escapeHtml(q.legalBasis) +
+        '</div>'
         : '';
 
     var slot1Text = qState.winner ? qState.winner.ho : 'HỌ';
@@ -381,45 +381,45 @@
 
     state.mountEl.innerHTML =
       '<div class="cockpit-quiz-shell">' +
-        /* Top Question Arch above the 4 Curved Windshield Panes */
-        '<div class="cockpit-question-arch" id="cockpit-question-arch">' +
-          '<div class="slot-top-bar">' +
-            '<div class="slot-q-meta">' +
-              '<span class="slot-q-badge">CÂU ' + qNum + ' / ' + qTotal + '</span>' +
-              '<span class="slot-q-topic">' + escapeHtml(q.topic) + '</span>' +
-            '</div>' +
-          '</div>' +
-          '<p class="slot-question-text">' + escapeHtml(q.question) + '</p>' +
-        '</div>' +
+      /* Top Question Arch above the 4 Curved Windshield Panes */
+      '<div class="cockpit-question-arch" id="cockpit-question-arch">' +
+      '<div class="slot-top-bar">' +
+      '<div class="slot-q-meta">' +
+      '<span class="slot-q-badge">CÂU ' + qNum + ' / ' + qTotal + '</span>' +
+      '<span class="slot-q-topic">' + escapeHtml(q.topic) + '</span>' +
+      '</div>' +
+      '</div>' +
+      '<p class="slot-question-text">' + escapeHtml(q.question) + '</p>' +
+      '</div>' +
 
-        /* 4 Curved 3D Windshield Glass Panes (A · B · C · D) */
-        '<div class="windshield-arch-stage" id="cockpit-windshield">' +
-          '<div class="slot-options-grid">' + optionsHtml + '</div>' +
-        '</div>' +
+      /* 4 Curved 3D Windshield Glass Panes (A · B · C · D) */
+      '<div class="windshield-arch-stage" id="cockpit-windshield">' +
+      '<div class="slot-options-grid">' + optionsHtml + '</div>' +
+      '</div>' +
 
-        /* Open Middle Gap exposing 3D FCU & 6 Glass Cockpit Screens */
-        '<div class="cockpit-instrument-gap">' + basisHtml + '</div>' +
+      /* Open Middle Gap exposing 3D FCU & 6 Glass Cockpit Screens */
+      '<div class="cockpit-instrument-gap">' + basisHtml + '</div>' +
 
-        /* Lower Pedestal Console (Slot Machine + Red-Amber Lever) */
-        '<div class="cockpit-console" id="cockpit-console">' +
-          '<div class="slot-cabinet-row">' +
-            '<div class="slot-cabinet' + (qState.winner ? ' is-winner' : '') + '" id="slot-cabinet">' +
-              '<div class="slot-reels-wrap">' +
-                '<div class="slot-payline" aria-hidden="true"></div>' +
-                '<div class="reel-window" id="reel-win-0"><div class="reel-strip" id="reel-strip-0"><div class="reel-item' + idleClass + '">' + escapeHtml(slot1Text) + '</div></div></div>' +
-                '<div class="reel-window" id="reel-win-1"><div class="reel-strip" id="reel-strip-1"><div class="reel-item' + idleClass + '">' + escapeHtml(slot2Text) + '</div></div></div>' +
-                '<div class="reel-window" id="reel-win-2"><div class="reel-strip" id="reel-strip-2"><div class="reel-item' + idleClass + '">' + escapeHtml(slot3Text) + '</div></div></div>' +
-              '</div>' +
-            '</div>' +
+      /* Lower Pedestal Console (Slot Machine + Red-Amber Lever) */
+      '<div class="cockpit-console" id="cockpit-console">' +
+      '<div class="slot-cabinet-row">' +
+      '<div class="slot-cabinet' + (qState.winner ? ' is-winner' : '') + '" id="slot-cabinet">' +
+      '<div class="slot-reels-wrap">' +
+      '<div class="slot-payline" aria-hidden="true"></div>' +
+      '<div class="reel-window" id="reel-win-0"><div class="reel-strip" id="reel-strip-0"><div class="reel-item' + idleClass + '">' + escapeHtml(slot1Text) + '</div></div></div>' +
+      '<div class="reel-window" id="reel-win-1"><div class="reel-strip" id="reel-strip-1"><div class="reel-item' + idleClass + '">' + escapeHtml(slot2Text) + '</div></div></div>' +
+      '<div class="reel-window" id="reel-win-2"><div class="reel-strip" id="reel-strip-2"><div class="reel-item' + idleClass + '">' + escapeHtml(slot3Text) + '</div></div></div>' +
+      '</div>' +
+      '</div>' +
 
-            '<div class="lever-mount">' +
-              '<button class="lever-btn" id="slot-lever-btn" type="button" aria-label="Gạt cần chọn sinh viên"' + (canSpin ? '' : ' disabled') + '>' +
-                '<span class="lever-base" aria-hidden="true"></span>' +
-                '<span class="lever-arm" aria-hidden="true"><span class="lever-knob"></span></span>' +
-              '</button>' +
-              '<span class="lever-caption" id="slot-lever-caption">' + (pool.length === 0 ? 'Hết SV' : 'Gạt cần') + '</span>' +
-            '</div>' +
-          '</div>' +
+      '<div class="lever-mount">' +
+      '<button class="lever-btn" id="slot-lever-btn" type="button" aria-label="Gạt cần chọn sinh viên"' + (canSpin ? '' : ' disabled') + '>' +
+      '<span class="lever-base" aria-hidden="true"></span>' +
+      '<span class="lever-arm" aria-hidden="true"><span class="lever-knob"></span></span>' +
+      '</button>' +
+      '<span class="lever-caption" id="slot-lever-caption">' + (pool.length === 0 ? 'Hết SV' : 'Gạt cần') + '</span>' +
+      '</div>' +
+      '</div>' +
 
           '<div class="slot-footer-row">' +
             '<div class="' + statusClass + '" id="slot-status-banner">' + escapeHtml(statusText) + '</div>' +
@@ -427,7 +427,7 @@
               (pool.length === 0
                 ? '<button class="btn-amber" id="slot-btn-refill" type="button">Mở lại vòng quay</button>'
                 : '<button class="btn-amber" id="slot-btn-spin" type="button"' + (canSpin ? '' : ' disabled') + '>' + (qState.winner ? 'Quay tiếp (Enter)' : 'Gạt cần quay (Enter)') + '</button>') +
-              '<button class="btn-primary" id="slot-btn-reveal" type="button">' + (qState.answerRevealed ? 'Ẩn đáp án' : 'Hiện đáp án') + '</button>' +
+              '<button class="btn-primary" id="slot-btn-reveal" type="button">' + (qState.answerRevealed ? 'Ẩn đáp án' : 'Hiện đáp án &amp; Giải thích pháp lý') + '</button>' +
               '<button class="btn-ghost" id="slot-btn-prev-q" type="button"' + (state.currentQ === 0 ? ' disabled' : '') + '>Câu trước</button>' +
               '<button class="btn-ghost" id="slot-btn-next-q" type="button"' + (state.currentQ >= state.questions.length - 1 ? ' disabled' : '') + '>Câu tiếp</button>' +
             '</div>' +
@@ -650,10 +650,10 @@
         var cls = s.wordCount >= 4 ? ' class="is-four-word"' : '';
         return (
           '<tr' + cls + '>' +
-            '<td>' + (idx + 1) + '</td>' +
-            '<td>' + escapeHtml(s.ho) + '</td>' +
-            '<td>' + escapeHtml(s.dem) + '</td>' +
-            '<td>' + escapeHtml(s.ten) + '</td>' +
+          '<td>' + (idx + 1) + '</td>' +
+          '<td>' + escapeHtml(s.ho) + '</td>' +
+          '<td>' + escapeHtml(s.dem) + '</td>' +
+          '<td>' + escapeHtml(s.ten) + '</td>' +
           '</tr>'
         );
       })
@@ -670,6 +670,7 @@
     var closeBtn = document.getElementById('btn-close-modal');
     var tabs = modal.querySelectorAll('.modal-tab');
     var rosterTa = document.getElementById('roster-textarea');
+    var rosterFileInput = document.getElementById('roster-file-input');
     var chkNoRepeat = document.getElementById('chk-no-repeat');
     var btnSaveRoster = document.getElementById('btn-save-roster');
     var btnResetRoster = document.getElementById('btn-reset-roster');
@@ -706,18 +707,60 @@
       });
     }
 
+    if (rosterFileInput) {
+      rosterFileInput.addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var content = String((ev.target && ev.target.result) || '');
+          var lines = content.split(/\r?\n/).filter(function (l) {
+            var low = l.trim().toLowerCase();
+            return low && low.indexOf('họ và tên') === -1 && low.indexOf('fullname') === -1;
+          });
+          var cleaned = lines.map(function (l) {
+            var parts = l.split(/[,;\t]/).map(function (p) { return p.trim().replace(/^["']|["']$/g, ''); });
+            var best = parts[0] || '';
+            for (var i = 0; i < parts.length; i++) {
+              if (/[a-zA-ZÀ-ỹ]/.test(parts[i]) && parts[i].length >= best.length) {
+                best = parts[i];
+              }
+            }
+            return best;
+          }).join('\n');
+          if (rosterTa) {
+            rosterTa.value = cleaned;
+            renderRosterPreview(cleaned);
+          }
+          if (global.AeroDeck && global.AeroDeck.App && global.AeroDeck.App.showToast) {
+            global.AeroDeck.App.showToast('Đã nạp ' + parseRosterText(cleaned).length + ' sinh viên từ file ' + file.name, 'success');
+          }
+        };
+        reader.readAsText(file, 'UTF-8');
+        rosterFileInput.value = '';
+      });
+    }
+
     if (btnSaveRoster) {
       btnSaveRoster.addEventListener('click', function () {
         var parsed = parseRosterText(rosterTa.value);
-        if (parsed.length === 0) return;
+        if (parsed.length === 0) {
+          if (global.AeroDeck && global.AeroDeck.App && global.AeroDeck.App.showToast) {
+            global.AeroDeck.App.showToast('Danh sách trống hoặc không hợp lệ — vui lòng nhập ít nhất 1 tên.', 'error');
+          }
+          return;
+        }
         state.roster = parsed;
         state.excludeWinners = Boolean(chkNoRepeat && chkNoRepeat.checked);
         try {
           global.localStorage.setItem(STORAGE_ROSTER_KEY, rosterTa.value);
           global.localStorage.setItem(STORAGE_NO_REPEAT_KEY, String(state.excludeWinners));
-        } catch (_) {}
+        } catch (_) { }
         render();
         modal.close();
+        if (global.AeroDeck && global.AeroDeck.App && global.AeroDeck.App.showToast) {
+          global.AeroDeck.App.showToast('Đã lưu ' + parsed.length + ' sinh viên vào Slot Machine.', 'success');
+        }
       });
     }
 
@@ -725,7 +768,7 @@
       btnResetRoster.addEventListener('click', function () {
         state.roster = getDefaultRoster();
         state.usedWinners = {};
-        try { global.localStorage.removeItem(STORAGE_ROSTER_KEY); } catch (_) {}
+        try { global.localStorage.removeItem(STORAGE_ROSTER_KEY); } catch (_) { }
         var text = state.roster.map(function (s) { return s.full; }).join('\n');
         if (rosterTa) rosterTa.value = text;
         renderRosterPreview(text);
@@ -753,7 +796,7 @@
           syncQuestionStates();
           try {
             global.localStorage.setItem(STORAGE_QUESTIONS_KEY, JSON.stringify(state.questions));
-          } catch (_) {}
+          } catch (_) { }
           render();
           modal.close();
         } catch (err) {
@@ -769,7 +812,7 @@
       btnResetQ.addEventListener('click', function () {
         state.questions = getDefaultQuestions();
         syncQuestionStates();
-        try { global.localStorage.removeItem(STORAGE_QUESTIONS_KEY); } catch (_) {}
+        try { global.localStorage.removeItem(STORAGE_QUESTIONS_KEY); } catch (_) { }
         if (questionsTa) questionsTa.value = JSON.stringify(state.questions, null, 2);
         render();
       });
@@ -794,6 +837,7 @@
     if (!modal) return;
 
     var rosterTa = document.getElementById('roster-textarea');
+    var rosterFileInput = document.getElementById('roster-file-input');
     var chkNoRepeat = document.getElementById('chk-no-repeat');
     var questionsTa = document.getElementById('questions-textarea');
 

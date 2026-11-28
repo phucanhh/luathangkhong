@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vấn đề Ô nhiễm Tiếng ồn Hàng không — Luật Hàng không (HUST)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap&subset=vietnamese" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap&subset=vietnamese"
+    rel="stylesheet">
   <link rel="stylesheet" href="css/main.css">
 </head>
+
 <body>
   <!-- Layer 0: Fullscreen 3D WebGL Canvas -->
   <canvas id="bg-3d" aria-hidden="true"></canvas>
@@ -22,8 +26,10 @@
   <!-- Layer 3A: Persistent Top HUD -->
   <header class="hud-top">
     <div class="hud-brand">
-      <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+      <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path
+          d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
       </svg>
       <span class="hud-course">Luật Hàng không · HUST</span>
       <span class="hud-sep" aria-hidden="true">/</span>
@@ -37,57 +43,140 @@
       </div>
 
       <button id="btn-toggle-theme" class="hud-btn" type="button" title="Chuyển chế độ Tối / Sáng (Phím T)">
-        <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"/>
-          <path d="M12 2v2"/><path d="M12 20v2"/>
-          <path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
-          <path d="M2 12h2"/><path d="M20 12h2"/>
-          <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+        <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2" />
+          <path d="M12 20v2" />
+          <path d="m4.93 4.93 1.41 1.41" />
+          <path d="m17.66 17.66 1.41 1.41" />
+          <path d="M2 12h2" />
+          <path d="M20 12h2" />
+          <path d="m6.34 17.66-1.41 1.41" />
+          <path d="m19.07 4.93-1.41 1.41" />
         </svg>
         <span id="hud-theme-label">Sáng (T)</span>
       </button>
 
       <button id="btn-toggle-3d" class="hud-btn" type="button" title="Ẩn/hiện thẻ để xem 3D (Phím H)">
-        <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
-          <circle cx="12" cy="12" r="3"/>
+        <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+          <circle cx="12" cy="12" r="3" />
         </svg>
         <span>3D (H)</span>
       </button>
 
-      <button id="btn-open-settings" class="hud-btn" type="button" title="Cài đặt danh sách lớp & câu hỏi (Phím R)">
-        <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="3"/>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      <button id="btn-open-drawer" class="hud-btn" type="button" title="Mục lục nhanh 15 slides (Phím G)">
+        <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1" />
+          <rect x="14" y="3" width="7" height="7" rx="1" />
+          <rect x="3" y="14" width="7" height="7" rx="1" />
+          <rect x="14" y="14" width="7" height="7" rx="1" />
+        </svg>
+        <span>Mục lục (G)</span>
+      </button>
+
+      <button id="btn-open-refs" class="hud-btn" type="button" title="Tài liệu tham khảo &amp; Nguồn chính thức">
+        <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+        </svg>
+        <span>Nguồn</span>
+      </button>
+
+      <button id="btn-open-settings" class="hud-btn" type="button" title="Cài đặt danh sách lớp &amp; câu hỏi (Phím R)">
+        <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3" />
+          <path
+            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
         </svg>
         <span>Lớp (R)</span>
       </button>
 
       <button id="btn-fullscreen" class="hud-btn" type="button" title="Toàn màn hình (Phím F)">
-        <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M8 3H5a2 2 0 0 0-2 2v3"/>
-          <path d="M21 8V5a2 2 0 0 0-2-2h-3"/>
-          <path d="M3 16v3a2 2 0 0 0 2 2h3"/>
-          <path d="M16 21h3a2 2 0 0 0 2-2v-3"/>
+        <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+          <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+          <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+          <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
         </svg>
       </button>
     </div>
   </header>
 
-  <!-- Floating Hint when 3D Inspection Mode (H) is active -->
-  <div id="orbit-hint" class="orbit-hint" aria-hidden="true">
-    Kéo chuột để xoay quanh máy bay 3D · Nhấn <strong>H</strong> để hiện lại nội dung slide
+  <!-- WebGL Fallback Notice (shown only if WebGL is unavailable) -->
+  <div id="webgl-fallback" class="webgl-fallback" hidden>
+    Trình duyệt hoặc thiết bị hiện không hỗ trợ WebGL 3D — đang hiển thị chế độ nền tĩnh tối ưu hiệu năng.
   </div>
 
-  <!-- 3-Second Aviation Audio Simulation Badge (Slide 02 & Slide 04) -->
-  <div id="audio-sim-badge" class="audio-sim-badge" hidden>
-    <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
-    </svg>
-    <span id="audio-sim-text">Đang mô phỏng âm thanh (3s)...</span>
+  <!-- 3D Inspection Mode HUD (Phím H): Camera Presets + Live Noise Source Callouts -->
+  <div id="inspect-callouts" class="inspect-callouts" aria-hidden="true">
+    <div class="noise-pin" data-source="fan">
+      <span class="noise-pin-dot"></span>
+      <div class="noise-pin-card">
+        <strong>Fan Noise (Quạt trước)</strong>
+        <span>Âm rít tần số cao (1–4 kHz) · Giảm nhờ High-Bypass</span>
+      </div>
+    </div>
+    <div class="noise-pin" data-source="exhaust">
+      <span class="noise-pin-dot"></span>
+      <div class="noise-pin-card">
+        <strong>Jet Exhaust (Luồng khí xả)</strong>
+        <span>Gầm tần số thấp (50–500 Hz) · Giảm nhờ răng cưa Chevron</span>
+      </div>
+    </div>
+    <div class="noise-pin" data-source="airframe">
+      <span class="noise-pin-dot"></span>
+      <div class="noise-pin-card">
+        <strong>Airframe Noise (Khí động)</strong>
+        <span>Cánh tà &amp; càng đáp khi hạ cánh · Giảm nhờ CDO</span>
+      </div>
+    </div>
   </div>
+
+  <div id="inspect-hud" class="inspect-hud" aria-hidden="true">
+    <div class="inspect-hud-row">
+      <span class="inspect-hud-label">Góc nhìn 3D:</span>
+      <button class="hud-btn inspect-cam-btn" data-view="engine" type="button">Động cơ</button>
+      <button class="hud-btn inspect-cam-btn" data-view="wing" type="button">Cánh tà</button>
+      <button class="hud-btn inspect-cam-btn" data-view="overview" type="button">Toàn cảnh</button>
+      <button class="hud-btn inspect-cam-btn" data-view="runway" type="button">Đường cất hạ cánh</button>
+      <span class="inspect-hud-sep">Kéo chuột xoay · Nhấn <strong>H</strong> thoát</span>
+    </div>
+  </div>
+
+  <!-- Acoustic Simulator Panel (Slide 02 & Slide 04: Real-time dB Meter + Spectrum + 3 Presets) -->
+  <aside id="acoustic-panel" class="acoustic-panel" hidden aria-label="Mô phỏng âm thanh hàng không">
+    <div class="acoustic-header">
+      <div class="acoustic-title-wrap">
+        <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+        <span id="acoustic-status-text">Mô phỏng Âm học (3.5s)</span>
+      </div>
+      <div class="acoustic-db-readout"><span id="acoustic-db-value">85</span> <small>dB</small></div>
+    </div>
+    <div class="acoustic-meter-track">
+      <div id="acoustic-meter-fill" class="acoustic-meter-fill"></div>
+    </div>
+    <canvas id="acoustic-canvas" class="acoustic-canvas" width="280" height="44"></canvas>
+    <div class="acoustic-presets">
+      <button class="acoustic-preset-btn" data-preset="urban" type="button">Đô thị (~60 dB)</button>
+      <button class="acoustic-preset-btn" data-preset="chapter14" type="button">Chapter 14 (~85 dB)</button>
+      <button class="acoustic-preset-btn" data-preset="takeoff" type="button">Cất cánh (~135 dB)</button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="toast-msg" class="toast-msg" hidden role="status" aria-live="polite"></div>
 
   <!-- Layer 3B: Persistent Bottom Progress HUD -->
   <footer class="hud-bottom">
@@ -95,14 +184,17 @@
 
     <div class="hud-nav">
       <button id="btn-prev" class="nav-btn" type="button" aria-label="Slide trước">
-        <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="m15 18-6-6 6-6"/>
+        <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m15 18-6-6 6-6" />
         </svg>
       </button>
-      <span id="hud-counter" class="hud-counter">01 / 15</span>
+      <button id="hud-counter" class="hud-counter hud-counter-btn" type="button"
+        title="Mở mục lục nhanh 15 slides (Phím G)">01 / 15</button>
       <button id="btn-next" class="nav-btn" type="button" aria-label="Slide tiếp theo">
-        <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="m9 18 6-6-6-6"/>
+        <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 18 6-6-6-6" />
         </svg>
       </button>
     </div>
@@ -117,28 +209,35 @@
       </div>
 
       <div class="modal-tabs" role="tablist">
-        <button class="modal-tab is-active" data-tab="roster" type="button" role="tab" aria-selected="true">Danh sách Sinh viên</button>
-        <button class="modal-tab" data-tab="questions" type="button" role="tab" aria-selected="false">Bộ Câu hỏi Ôn tập</button>
+        <button class="modal-tab is-active" data-tab="roster" type="button" role="tab" aria-selected="true">Danh sách
+          Sinh viên</button>
+        <button class="modal-tab" data-tab="questions" type="button" role="tab" aria-selected="false">Bộ Câu hỏi Ôn
+          tập</button>
       </div>
 
       <div id="tab-roster" class="modal-panel is-active">
         <div class="roster-grid">
           <div class="roster-input-col">
-            <label for="roster-textarea" class="field-label">Dán danh sách lớp (mỗi dòng 1 tên — tự lọc STT/MSSV):</label>
-            <textarea id="roster-textarea" class="modal-textarea" rows="12" placeholder="VD:&#10;1. Nguyễn Trần Minh Anh&#10;2. Trần Bình&#10;3. Nguyễn Văn An"></textarea>
+            <label for="roster-textarea" class="field-label">Dán danh sách lớp (mỗi dòng 1 tên — tự lọc
+              STT/MSSV):</label>
+            <textarea id="roster-textarea" class="modal-textarea" rows="12"
+              placeholder="VD:&#10;1. Nguyễn Trần Minh Anh&#10;2. Trần Bình&#10;3. Nguyễn Văn An"></textarea>
             <label class="checkbox-row">
               <input id="chk-no-repeat" type="checkbox" checked>
               <span>Không quay trùng sinh viên đã trúng trong buổi học</span>
             </label>
             <div class="modal-actions">
               <button id="btn-save-roster" class="btn-primary" type="button">Lưu danh sách</button>
-              <button id="btn-reset-roster" class="btn-ghost" type="button">Khôi phục 30 SV mặc định</button>
-              <button id="btn-reset-pool" class="btn-ghost" type="button">Mở lại vòng quay tên</button>
+              <label class="btn-ghost file-upload-btn" for="roster-file-input">Tải file .TXT / .CSV</label>
+              <input id="roster-file-input" type="file" accept=".txt,.csv,text/plain,text/csv" hidden>
+              <button id="btn-reset-roster" class="btn-ghost" type="button">Khôi phục 30 SV</button>
+              <button id="btn-reset-pool" class="btn-ghost" type="button">Mở lại vòng quay</button>
             </div>
           </div>
 
           <div class="roster-preview-col">
-            <div class="field-label">Xem trước tách 3 cuộn (<span id="roster-count-preview">0</span> sinh viên — tên 4 tiếng vào Slot 3):</div>
+            <div class="field-label">Xem trước tách 3 cuộn (<span id="roster-count-preview">0</span> sinh viên — tên 4
+              tiếng vào Slot 3):</div>
             <div class="preview-table-wrap">
               <table class="preview-table">
                 <thead>
@@ -157,7 +256,8 @@
       </div>
 
       <div id="tab-questions" class="modal-panel">
-        <label for="questions-textarea" class="field-label">Danh sách câu hỏi (JSON — có thể chỉnh sửa trực tiếp hoặc dán bộ câu hỏi mới):</label>
+        <label for="questions-textarea" class="field-label">Danh sách câu hỏi (JSON — có thể chỉnh sửa trực tiếp hoặc
+          dán bộ câu hỏi mới):</label>
         <textarea id="questions-textarea" class="modal-textarea modal-textarea--code" rows="13"></textarea>
         <div id="questions-error" class="form-error" hidden></div>
         <div class="modal-actions">
@@ -166,6 +266,35 @@
           <button id="btn-reset-all-spins" class="btn-danger" type="button">Reset toàn bộ lượt quay</button>
         </div>
       </div>
+    </div>
+  </dialog>
+
+  <!-- Layer 3D: Quick Slide Navigator Drawer (Toggle: G or click 01 / 15) -->
+  <dialog id="slide-drawer" class="slide-drawer">
+    <div class="drawer-shell">
+      <div class="modal-header">
+        <div>
+          <h2 class="drawer-title">Mục lục Nhanh — 15 Slides</h2>
+          <p class="drawer-subtitle">Chọn bất kỳ slide nào để chuyển nhanh khi giảng viên hỏi đáp (Phím tắt: G)</p>
+        </div>
+        <button id="btn-close-drawer" class="hud-btn" type="button">Đóng (Esc)</button>
+      </div>
+      <div id="slide-drawer-body" class="drawer-chapters"></div>
+    </div>
+  </dialog>
+
+  <!-- Layer 3E: Verified References & Primary Legal Sources Modal -->
+  <dialog id="references-modal" class="slide-drawer">
+    <div class="drawer-shell">
+      <div class="modal-header">
+        <div>
+          <h2 class="drawer-title">Hệ thống Tài liệu Tham khảo &amp; Nguồn Pháp lý</h2>
+          <p class="drawer-subtitle">Phân biệt rõ Văn bản pháp luật Việt Nam, Chuẩn quốc tế ICAO/WHO và Án lệ ECHR/EU
+          </p>
+        </div>
+        <button id="btn-close-refs" class="hud-btn" type="button">Đóng (Esc)</button>
+      </div>
+      <div id="references-body" class="refs-body"></div>
     </div>
   </dialog>
 
@@ -180,4 +309,5 @@
   <script src="js/slot-machine.js"></script>
   <script src="js/app.js"></script>
 </body>
+
 </html>
