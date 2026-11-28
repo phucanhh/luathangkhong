@@ -281,6 +281,11 @@
     while (state.timers.length) {
       clearTimeout(state.timers.pop());
     }
+    var stageEl = document.getElementById('slide-stage');
+    if (stageEl) {
+      stageEl.classList.remove('shake-spin-1', 'shake-spin-2', 'shake-spin-3');
+      stageEl.removeAttribute('data-shake-phase');
+    }
   }
 
   function escapeHtml(str) {
@@ -570,12 +575,25 @@
     }
 
     var fields = ['ho', 'dem', 'ten'];
-    var durations = [1350, 1900, 2550];
+    var durations = [2200, 3400, 4700];
+    var spinShakeClasses = ['shake-spin-1', 'shake-spin-2', 'shake-spin-3'];
     var shakeClasses = ['shake-light', 'shake-medium', 'shake-heavy'];
-    var shakeIntensities = [0.3, 0.6, 1.0];
+    var shakeIntensities = [0.45, 0.75, 1.0];
     var shakeDurations = [180, 220, 340];
     var itemHeight = 76;
-    var stripLen = 26;
+    var stripLen = 42;
+
+    function setContinuousShake(phaseIdx) {
+      var stageEl = document.getElementById('slide-stage');
+      if (!stageEl) return;
+      stageEl.classList.remove('shake-spin-1', 'shake-spin-2', 'shake-spin-3');
+      if (phaseIdx >= 0 && spinShakeClasses[phaseIdx]) {
+        stageEl.classList.add(spinShakeClasses[phaseIdx]);
+        stageEl.setAttribute('data-shake-phase', spinShakeClasses[phaseIdx]);
+      } else {
+        stageEl.removeAttribute('data-shake-phase');
+      }
+    }
 
     function triggerDomShake(stepIdx) {
       var stageEl = document.getElementById('slide-stage');
@@ -596,6 +614,10 @@
     }
 
     clearSpinTimers();
+    setContinuousShake(0);
+    if (aero.Scene3D && typeof aero.Scene3D.triggerShake === 'function') {
+      aero.Scene3D.triggerShake(0.25);
+    }
 
     fields.forEach(function (field, i) {
       var winEl = root ? root.querySelector('#reel-win-' + i) : null;
@@ -616,18 +638,41 @@
 
       var targetY = (items.length - 1) * itemHeight;
       stripEl.style.transition =
-        'transform ' + durations[i] + 'ms cubic-bezier(0.14, 0.86, 0.24, 1.03)';
+        'transform ' + durations[i] + 'ms cubic-bezier(0.12, 0.88, 0.2, 1.02)';
       stripEl.style.transform = 'translate3d(0, -' + targetY + 'px, 0)';
 
       var stopTimer = setTimeout(function () {
         winEl.classList.remove('is-spinning');
-        triggerDomShake(i);
         if (i < 2) {
+          setContinuousShake(i + 1);
+          if (aero.Scene3D && typeof aero.Scene3D.triggerShake === 'function') {
+            aero.Scene3D.triggerShake(shakeIntensities[i]);
+          }
           playReelStop(i);
+        } else {
+          setContinuousShake(-1);
+          triggerDomShake(i);
         }
       }, durations[i]);
       state.timers.push(stopTimer);
     });
+
+    var pulseTimer1 = setTimeout(function () {
+      if (state.isSpinning && aero.Scene3D && typeof aero.Scene3D.triggerShake === 'function') {
+        aero.Scene3D.triggerShake(0.35);
+      }
+    }, 1100);
+    var pulseTimer2 = setTimeout(function () {
+      if (state.isSpinning && aero.Scene3D && typeof aero.Scene3D.triggerShake === 'function') {
+        aero.Scene3D.triggerShake(0.6);
+      }
+    }, 2800);
+    var pulseTimer3 = setTimeout(function () {
+      if (state.isSpinning && aero.Scene3D && typeof aero.Scene3D.triggerShake === 'function') {
+        aero.Scene3D.triggerShake(0.85);
+      }
+    }, 4050);
+    state.timers.push(pulseTimer1, pulseTimer2, pulseTimer3);
 
     var doneTimer = setTimeout(function () {
       state.isSpinning = false;
