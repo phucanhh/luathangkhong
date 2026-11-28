@@ -1256,12 +1256,12 @@
     // Overhead Luggage Bins (left & right, leaving wide center ceiling aisle)
     var binGeo = new THREE.BoxGeometry(0.72, 0.42, 19.8);
     var binL = new THREE.Mesh(binGeo, matOverheadBin);
-    binL.position.set(-1.12, 1.32, 0.8);
+    binL.position.set(-1.04, 1.24, 0.8);
     binL.rotation.z = 0.25;
     interiorCabinGroup.add(binL);
 
     var binR = new THREE.Mesh(binGeo, matOverheadBin);
-    binR.position.set(1.12, 1.32, 0.8);
+    binR.position.set(1.04, 1.24, 0.8);
     binR.rotation.z = -0.25;
     interiorCabinGroup.add(binR);
 
@@ -1358,16 +1358,16 @@
 
     // Forward Bulkhead at z = +11.2 with real center doorway cutout + Sliding Cockpit Door
     var bulkheadMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.65, metalness: 0.15 });
-    var bhLeft = new THREE.Mesh(new THREE.BoxGeometry(1.35, 2.35, 0.14), bulkheadMat);
-    bhLeft.position.set(-1.16, 0.62, 11.2);
+    var bhLeft = new THREE.Mesh(new THREE.BoxGeometry(1.06, 1.72, 0.14), bulkheadMat);
+    bhLeft.position.set(-1.01, 0.28, 11.2);
     interiorCabinGroup.add(bhLeft);
 
-    var bhRight = new THREE.Mesh(new THREE.BoxGeometry(1.35, 2.35, 0.14), bulkheadMat);
-    bhRight.position.set(1.16, 0.62, 11.2);
+    var bhRight = new THREE.Mesh(new THREE.BoxGeometry(1.06, 1.72, 0.14), bulkheadMat);
+    bhRight.position.set(1.01, 0.28, 11.2);
     interiorCabinGroup.add(bhRight);
 
     var bhTop = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.42, 0.14), bulkheadMat);
-    bhTop.position.set(0, 1.62, 11.2);
+    bhTop.position.set(0, 1.54, 11.2);
     interiorCabinGroup.add(bhTop);
 
     // Sliding Cockpit Door (slides to x = +0.95 on Slide 10)
@@ -1531,8 +1531,8 @@
     //    Overhead Panel (Amber) + Central Pillar + FCU + 6 Screens + Throttle
     // ==================================================================
     // Cockpit Floor
-    var ckFloor = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.1, 5.4), matCabinFloor);
-    ckFloor.position.set(0, -0.60, 14.0);
+    var ckFloor = new THREE.Mesh(new THREE.BoxGeometry(2.35, 0.1, 4.4), matCabinFloor);
+    ckFloor.position.set(0, -0.60, 13.4);
     cockpitGroup.add(ckFloor);
 
     // Pilot Seats (Captain x=-0.78, First Officer x=+0.78, framing bottom corners of 72-deg wide-angle S15)
@@ -1741,7 +1741,7 @@
     // --- Overhead Panel (Compact Angled Top Brow strictly inside R < 1.95) ---
     var overheadGroup = new THREE.Group();
     overheadGroup.name = 'overheadPanel';
-    overheadGroup.position.set(0, 1.54, 14.55);
+    overheadGroup.position.set(0, 1.46, 14.55);
     overheadGroup.rotation.x = 0.48;
 
     var ovhHousing = new THREE.Mesh(new THREE.BoxGeometry(1.76, 0.60, 0.09), matAirbusPanel);
@@ -1783,15 +1783,15 @@
     upperBrow.position.set(0, 1.48, 15.32);
     cockpitGroup.add(upperBrow);
 
-    var sideBrowGeo = new THREE.BoxGeometry(0.66, 0.08, 0.12);
+    var sideBrowGeo = new THREE.BoxGeometry(0.56, 0.08, 0.11);
     var leftBrow = new THREE.Mesh(sideBrowGeo, matMatteBlack);
-    leftBrow.position.set(-1.12, 1.42, 14.98);
+    leftBrow.position.set(-1.04, 1.38, 14.94);
     leftBrow.rotation.y = 0.72;
     leftBrow.rotation.z = 0.08;
     cockpitGroup.add(leftBrow);
 
     var rightBrow = new THREE.Mesh(sideBrowGeo, matMatteBlack);
-    rightBrow.position.set(1.12, 1.42, 14.98);
+    rightBrow.position.set(1.04, 1.38, 14.94);
     rightBrow.rotation.y = -0.72;
     rightBrow.rotation.z = -0.08;
     cockpitGroup.add(rightBrow);
@@ -1821,7 +1821,7 @@
     cockpitGroup.add(outerRightPillar);
 
     var windshieldGlass = new THREE.Mesh(
-      new THREE.PlaneGeometry(2.20, 0.96),
+      new THREE.PlaneGeometry(1.78, 0.84),
       new THREE.MeshBasicMaterial({
         color: 0x38bdf8,
         transparent: true,
@@ -1830,7 +1830,7 @@
         depthWrite: false
       })
     );
-    windshieldGlass.position.set(0, 1.15, 15.70);
+    windshieldGlass.position.set(0, 1.08, 15.56);
     windshieldGlass.rotation.x = -0.32;
     cockpitGroup.add(windshieldGlass);
 
