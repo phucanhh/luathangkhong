@@ -949,26 +949,48 @@ body.hide-card .orbit-hint {
   padding-top: 7px;
 }
 
-/* Table of Contents Grid (Slide 02 — 6 Clickable Cards in Top-Bottom Zone) */
+/* Table of Contents Centered Shell & Grid (Slide 02 — Nội dung chính) */
+.toc-shell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 2.4vh, 30px);
+}
+
+.toc-header-bar {
+  padding: clamp(10px, 1.3vw, 16px) clamp(26px, 3vw, 40px);
+}
+
+.toc-header-bar .slide-title {
+  margin: 0;
+  font-size: clamp(2.1rem, 3vw, 3.1rem);
+}
+
 .toc-grid {
+  pointer-events: auto;
+  width: min(1240px, 90vw);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: clamp(14px, 1.5vw, 20px);
 }
 
 .toc-card {
   text-align: left;
   cursor: pointer;
+  background: var(--surface-elevated);
   color: var(--ink-primary);
-  padding: clamp(11px, 1.2vw, 16px) clamp(14px, 1.4vw, 18px);
-  gap: 6px;
-  transition: transform 0.16s ease-out, border-color 0.16s ease-out, background-color 0.16s ease-out;
+  padding: clamp(16px, 1.8vw, 24px) clamp(18px, 2vw, 26px);
+  gap: 8px;
+  transition: transform 0.16s ease-out, border-color 0.16s ease-out;
 }
 
 .toc-card:hover {
   transform: translateY(-2px);
   border-color: var(--border-active);
-  background: rgba(15, 35, 64, 0.88);
+  background: rgba(15, 35, 64, 0.9);
 }
 
 .toc-card:active {
@@ -987,7 +1009,7 @@ body.hide-card .orbit-hint {
 .toc-card-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 8px;
 }
 
@@ -995,17 +1017,17 @@ body.hide-card .orbit-hint {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 30px;
-  height: 24px;
-  padding: 0 7px;
-  border-radius: 6px;
+  min-width: 36px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 7px;
   font-family: var(--font-display);
-  font-size: 0.88rem;
+  font-size: 1rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  background: rgba(56, 189, 248, 0.15);
+  background: rgba(56, 189, 248, 0.16);
   color: var(--accent-icao-cyan);
-  border: 1px solid rgba(56, 189, 248, 0.35);
+  border: 1px solid rgba(56, 189, 248, 0.36);
 }
 
 .toc-card.content-block--amber .toc-num {
@@ -1026,24 +1048,17 @@ body.hide-card .orbit-hint {
   border-color: rgba(16, 185, 129, 0.36);
 }
 
-.toc-presenter {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--ink-muted);
-  white-space: nowrap;
-}
-
 .toc-card-title {
   margin: 0;
-  font-size: clamp(1.02rem, 1.14vw, 1.2rem);
+  font-size: clamp(1.24rem, 1.46vw, 1.56rem);
   line-height: 1.24;
   text-wrap: balance;
 }
 
 .toc-card-desc {
   margin: 0;
-  font-size: clamp(0.9rem, 0.98vw, 1.04rem);
-  line-height: 1.32;
+  font-size: clamp(1.04rem, 1.18vw, 1.26rem);
+  line-height: 1.38;
   color: var(--ink-secondary);
   text-wrap: pretty;
 }
@@ -2066,9 +2081,18 @@ html[data-theme="light"] .nav-btn:hover {
 [data-theme="light"] .content-block--red .penalty-num { color: #DC2626; }
 [data-theme="light"] .content-block--cyan .penalty-num { color: #0369A1; }
 [data-theme="light"] .case-media-cap { background: rgba(241, 246, 252, 0.95); color: #1E3A5F; }
-[data-theme="light"] .toc-card { background: rgba(255, 255, 255, 0.9); color: var(--ink-primary); }
-[data-theme="light"] .toc-card:hover { background: #FFFFFF; }
-[data-theme="light"] .toc-presenter { color: #475569; }
+html[data-theme="light"] .toc-card {
+  background: rgba(255, 255, 255, 0.94) !important;
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(15, 35, 61, 0.2) !important;
+  color: #0B192C !important;
+}
+html[data-theme="light"] .toc-card:hover {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+}
+html[data-theme="light"] .toc-card-title { color: #0B192C !important; }
+html[data-theme="light"] .toc-card-desc { color: #1E3A5F !important; }
 [data-theme="light"] .toc-num { background: rgba(2, 132, 199, 0.12); color: #0369A1; border-color: rgba(2, 132, 199, 0.35); }
 [data-theme="light"] .toc-card.content-block--amber .toc-num { background: rgba(217, 119, 6, 0.14); color: #B45309; border-color: rgba(217, 119, 6, 0.35); }
 [data-theme="light"] .toc-card.content-block--red .toc-num { background: rgba(220, 38, 38, 0.12); color: #DC2626; border-color: rgba(220, 38, 38, 0.32); }
@@ -2666,10 +2690,14 @@ html[data-theme="light"] .hud-counter-btn {
   .slide-card--left .bullet-list { gap: 6px; }
   .slide-card--left .bullet-item { font-size: clamp(0.88rem, 0.98vw, 1.04rem); line-height: 1.24; }
 
-  .toc-grid { gap: 9px; }
-  .toc-card { padding: 9px 12px; gap: 4px; }
-  .toc-card-title { font-size: clamp(0.96rem, 1.08vw, 1.12rem); }
-  .toc-card-desc { font-size: clamp(0.84rem, 0.92vw, 0.96rem); line-height: 1.26; }
+  .toc-shell { gap: 12px; }
+  .toc-header-bar { padding: 8px 22px; }
+  .toc-header-bar .slide-title { font-size: clamp(1.6rem, 2.2vw, 2.2rem); }
+  .toc-grid { gap: 11px; }
+  .toc-card { padding: 12px 15px; gap: 6px; }
+  .toc-num { min-width: 32px; height: 24px; font-size: 0.9rem; }
+  .toc-card-title { font-size: clamp(1.06rem, 1.22vw, 1.26rem); }
+  .toc-card-desc { font-size: clamp(0.92rem, 1.02vw, 1.08rem); line-height: 1.3; }
   .slide-card[data-slide-id="9"] .slide-title,
   .slide-card[data-slide-id="11"] .slide-title,
   .slide-card[data-slide-id="19"] .slide-title,

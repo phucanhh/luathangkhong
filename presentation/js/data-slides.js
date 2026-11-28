@@ -74,14 +74,14 @@
       transitionCue: null
     },
 
-    /* ======================== SLIDE 02 — TABLE OF CONTENTS ==================== */
+    /* ======================== SLIDE 02 — NỘI DUNG CHÍNH ==================== */
     {
       id: 2,
       presenterIndex: 0,
-      badge: 'TABLE OF CONTENTS · BỐ CỤC 6 CHUYÊN ĐỀ',
+      badge: 'NỘI DUNG CHÍNH',
       layout: 'toc',
-      title: 'Bố cục Bài Thuyết trình (6 Chuyên đề)',
-      subtitle: 'Nhấn trực tiếp vào từng chuyên đề để di chuyển nhanh đến phần nội dung tương ứng.',
+      title: 'Nội dung chính',
+      subtitle: null,
       heroStat: null,
       tocItems: [
         {
@@ -89,7 +89,6 @@
           targetSlide: 3,
           title: 'Nghị định & Điều luật Trách nhiệm',
           desc: 'Chicago 1944, Luật HKDDVN 130/2025 (Đ7, Đ9), Luật BVMT 2020 & Thông tư 52/2022.',
-          presenter: 'Cơ trưởng · S03–S06',
           accent: 'cyan'
         },
         {
@@ -97,7 +96,6 @@
           targetSlide: 7,
           title: 'Phương pháp Đo & Bản đồ Tiếng ồn',
           desc: 'EPNdB vs Lden/Lnight, WHO 2018, QĐ 554/QĐ-CHK, Doc 9911 & QCVN 26:2025/BNNMT.',
-          presenter: 'Cơ trưởng · S07–S09',
           accent: 'cyan'
         },
         {
@@ -105,7 +103,6 @@
           targetSlide: 10,
           title: 'Tiêu chuẩn Tiếng ồn Từng Loại Máy bay',
           desc: 'Phản lực (Ch. 3/4/14), cánh quạt (> / ≤ 8.618 kg), trực thăng (Ch. 8/11) & GCN ồn.',
-          presenter: 'Cơ phó 1 · S10–S12',
           accent: 'amber'
         },
         {
@@ -113,7 +110,6 @@
           targetSlide: 13,
           title: 'Mức Xử phạt Vi phạm Tiếng ồn HK',
           desc: 'Chế tài song song NĐ 162/2018 (Đ14–15), Điều 22 NĐ 45/2022 & bồi thường dân sự.',
-          presenter: 'Cơ phó 1 · S13–S15',
           accent: 'red'
         },
         {
@@ -121,7 +117,6 @@
           targetSlide: 16,
           title: 'Biện pháp Giảm thiểu Tiếng ồn',
           desc: 'Balanced Approach 4 trụ cột (Doc 9829), động cơ High-Bypass, Chevron & bay CDO.',
-          presenter: 'Cơ phó 2 · S16–S18',
           accent: 'green'
         },
         {
@@ -129,20 +124,19 @@
           targetSlide: 19,
           title: 'Các Vụ kiện Thực tế & Liên hệ VN',
           desc: 'Hatton v. UK (2001/2003), chuỗi án lệ Schiphol (2023–2025) & Nội Bài / Long Thành.',
-          presenter: 'Cơ phó 2 · S19–S22',
           accent: 'amber'
         }
       ],
       blocks: [],
       table: null,
-      citation: 'Tổng cộng 24 slides: Bìa (S01) · Mục lục (S02) · 6 Chuyên đề (S03–S22) · Tổng kết (S23) · Slot Machine (S24)',
+      citation: null,
       cameraLabel: 'Toàn cảnh Tàu bay trên Bầu trời',
       speakerNotes: [
-        '- **Mục 1 (S03–06):** Cơ sở pháp lý quốc tế và Việt Nam quy định trách nhiệm kiểm soát tiếng ồn hàng không.',
-        '- **Mục 2 (S07–09):** Phương pháp xác định tiếng ồn, bản đồ quan trắc quanh cảng và QCVN 26:2025/BNNMT.',
-        '- **Mục 3 (S10–12):** Phân loại tiêu chuẩn tiếng ồn theo từng dòng tàu bay (Phản lực, Cánh quạt, Trực thăng, Siêu thanh).',
-        '- **Mục 4 (S13–15):** Hệ thống mức xử phạt hành chính và trách nhiệm khắc phục, bồi thường.',
-        '- **Mục 5–6 (S16–22):** Cách tiếp cận cân bằng, giải pháp kỹ thuật và các vụ kiện thực tế (*Hatton*, *Schiphol*, liên hệ VN).'
+        '- **Mục 1:** Cơ sở pháp lý quốc tế và Việt Nam quy định trách nhiệm kiểm soát tiếng ồn hàng không.',
+        '- **Mục 2:** Phương pháp xác định tiếng ồn, bản đồ quan trắc quanh cảng và QCVN 26:2025/BNNMT.',
+        '- **Mục 3:** Phân loại tiêu chuẩn tiếng ồn theo từng dòng tàu bay (Phản lực, Cánh quạt, Trực thăng, Siêu thanh).',
+        '- **Mục 4:** Hệ thống mức xử phạt hành chính và trách nhiệm khắc phục, bồi thường.',
+        '- **Mục 5–6:** Cách tiếp cận cân bằng, giải pháp kỹ thuật và các vụ kiện thực tế (*Hatton*, *Schiphol*, liên hệ VN).'
       ].join('\n'),
       transitionCue: null
     },

@@ -246,7 +246,7 @@
       );
     }
 
-    /* ---- Zone: top-bottom (S02 TOC, S06, S16, S23 — Middle Aircraft Band Open) ---- */
+    /* ---- Zone: top-bottom (S02 Centered TOC, S06, S16, S23) ---- */
     if (zone === 'top-bottom') {
       if (slide.layout === 'toc') {
         var tocHtml = (slide.tocItems || [])
@@ -256,7 +256,6 @@
               '<button class="toc-card content-block' + accentCls + '" type="button" data-target-slide="' + Number(item.targetSlide) + '">' +
               '<div class="toc-card-top">' +
               '<span class="toc-num">' + escapeHtml(item.num) + '</span>' +
-              '<span class="toc-presenter">' + escapeHtml(item.presenter) + '</span>' +
               '</div>' +
               '<h3 class="block-title toc-card-title">' + escapeHtml(item.title) + '</h3>' +
               '<p class="block-body toc-card-desc">' + escapeHtml(item.desc) + '</p>' +
@@ -265,15 +264,11 @@
           })
           .join('');
         return (
-          '<div class="top-bottom-shell toc-shell">' +
-          '<div class="zone-panel zone-header-bar">' +
+          '<div class="toc-shell">' +
+          '<div class="zone-panel zone-header-bar toc-header-bar">' +
           '<h1 class="slide-title">' + escapeHtml(slide.title) + '</h1>' +
-          (slide.subtitle ? '<p class="slide-subtitle">' + formatRichText(slide.subtitle) + '</p>' : '') +
           '</div>' +
-          '<div class="top-bottom-deck">' +
-          '<div class="toc-grid" role="navigation" aria-label="Bố cục 6 chuyên đề">' + tocHtml + '</div>' +
-          renderCitation(slide, true) +
-          '</div>' +
+          '<div class="toc-grid" role="navigation" aria-label="Nội dung chính 6 chuyên đề">' + tocHtml + '</div>' +
           '</div>'
         );
       }
