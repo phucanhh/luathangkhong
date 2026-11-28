@@ -46,6 +46,7 @@
   AeroDeck.QUESTIONS = [
     {
       id: 1,
+      legalRefSlides: [4],
       topic: 'Mục 1 · Luật HKDDVN 130/2025 & TT 52/2022',
       question:
         'Theo Luật HKDDVN 130/2025/QH15 (hiệu lực 01/07/2026), điều luật nào quy định trực tiếp việc hạn chế tiếng ồn tàu bay?',
@@ -61,6 +62,7 @@
     },
     {
       id: 2,
+      legalRefSlides: [8],
       topic: 'Mục 2 · Bản đồ Tiếng ồn & QCVN 26:2025',
       question:
         'Theo Điều 8 Thông tư 52/2022/TT-BGTVT, chủ thể nào có trách nhiệm lập Bản đồ tiếng ồn cảng hàng không liền kề khu dân cư?',
@@ -76,6 +78,7 @@
     },
     {
       id: 3,
+      legalRefSlides: [7, 10],
       topic: 'Mục 3 · Tiêu chuẩn Tiếng ồn Tàu bay (Annex 16)',
       question:
         'Đơn vị chuẩn dùng để đo chứng nhận tiếng ồn tại 3 điểm (bên, bay qua, tiếp cận) cho tàu bay phản lực theo ICAO Annex 16 Quyển I là gì?',
@@ -91,6 +94,7 @@
     },
     {
       id: 4,
+      legalRefSlides: [13],
       topic: 'Mục 4 · Xử phạt NĐ 162/2018 & NĐ 45/2022',
       question:
         'Hành vi khai thác cảng hàng không không có Bản đồ tiếng ồn bị xử phạt theo điều khoản nào của Nghị định 162/2018/NĐ-CP?',
@@ -106,6 +110,7 @@
     },
     {
       id: 5,
+      legalRefSlides: [16, 21],
       topic: 'Mục 5 & 6 · Balanced Approach & Án lệ Thực tế',
       question:
         'Trong 4 trụ cột Balanced Approach (ICAO Doc 9829), biện pháp "hạn chế khai thác" (cắt giảm chuyến bay đêm) được áp dụng khi nào?',

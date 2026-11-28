@@ -1095,6 +1095,33 @@
     }
   }
 
+  function formatLegalRichText(str) {
+    return escapeHtml(str)
+      .replace(/\*\*(.+?)\*\*/g, '<mark class="legal-highlight">$1</mark>')
+      .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+      .replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
+  }
+
+  function renderLegalArticlesHtml(entries) {
+    return entries.map(function (entry) {
+      var tagCls = entry.badge === 'VN' ? 'citation-tag--vn' : 'citation-tag--intl';
+      var tagLbl = entry.badge === 'VN' ? 'PHÁP LUẬT VIỆT NAM' : 'QUỐC TẾ & ÁN LỆ';
+      var clausesHtml = (entry.clauses || []).map(function (cl) {
+        return '<li class="legal-clause-item">' + formatLegalRichText(cl) + '</li>';
+      }).join('');
+      return (
+        '<article class="legal-article-card">' +
+        '<div class="legal-article-head">' +
+        '<span class="citation-tag ' + tagCls + '">' + tagLbl + '</span>' +
+        '<span class="legal-article-doc">' + escapeHtml(entry.citationTitle) + '</span>' +
+        '</div>' +
+        '<h3 class="legal-article-title">' + escapeHtml(entry.articleTitle) + '</h3>' +
+        '<ul class="legal-clause-list">' + clausesHtml + '</ul>' +
+        '</article>'
+      );
+    }).join('');
+  }
+
   function openLegalModal(slideId) {
     var modal = document.getElementById('legal-text-modal');
     var titleEl = document.getElementById('legal-modal-title');
@@ -1115,27 +1142,77 @@
       titleEl.textContent = slide.title;
     }
 
-    body.innerHTML = entries.map(function (entry) {
-      var tagCls = entry.badge === 'VN' ? 'citation-tag--vn' : 'citation-tag--intl';
-      var tagLbl = entry.badge === 'VN' ? 'PHÁP LUẬT VIỆT NAM' : 'QUỐC TẾ & ÁN LỆ';
-      var clausesHtml = (entry.clauses || []).map(function (cl) {
-        return '<li class="legal-clause-item">' + escapeHtml(cl) + '</li>';
-      }).join('');
-      return (
-        '<article class="legal-article-card">' +
-        '<div class="legal-article-head">' +
-        '<span class="citation-tag ' + tagCls + '">' + tagLbl + '</span>' +
-        '<span class="legal-article-doc">' + escapeHtml(entry.citationTitle) + '</span>' +
-        '</div>' +
-        '<h3 class="legal-article-title">' + escapeHtml(entry.articleTitle) + '</h3>' +
-        '<ul class="legal-clause-list">' + clausesHtml + '</ul>' +
-        '</article>'
-      );
-    }).join('');
+    body.innerHTML = renderLegalArticlesHtml(entries);
 
     if (linksEl) {
       var links = (slide && Array.isArray(slide.citations)) ? slide.citations : [];
       linksEl.innerHTML = links.map(function (c) {
+        var tagCls = c.type === 'VN' ? 'citation-tag--vn' : 'citation-tag--intl';
+        var tagLbl = c.type === 'VN' ? 'VN' : 'QT';
+        return (
+          '<a class="citation-link" href="' + escapeHtml(c.url) + '" target="_blank" rel="noopener noreferrer">' +
+          '<span class="citation-tag ' + tagCls + '">' + tagLbl + '</span>' +
+          '<span>Nguồn gốc: ' + escapeHtml(c.text) + '</span>' +
+          '</a>'
+        );
+      }).join('');
+    }
+
+    if (typeof modal.showModal === 'function') {
+      if (!modal.open) modal.showModal();
+    } else {
+      modal.setAttribute('open', 'open');
+    }
+  }
+
+  var QUIZ_LEGAL_FALLBACK = { 1: [4], 2: [8], 3: [7, 10], 4: [13], 5: [16, 21] };
+
+  function openLegalModalForQuiz(questionObj) {
+    var modal = document.getElementById('legal-text-modal');
+    var titleEl = document.getElementById('legal-modal-title');
+    var body = document.getElementById('legal-modal-body');
+    var linksEl = document.getElementById('legal-modal-links');
+    if (!modal || !body) return;
+
+    var q = questionObj || {};
+    var slideIds = Array.isArray(q.legalRefSlides) && q.legalRefSlides.length
+      ? q.legalRefSlides
+      : (QUIZ_LEGAL_FALLBACK[Number(q.id)] || [4]);
+
+    var entries = [];
+    var allLinks = [];
+    var seenUrls = {};
+    var slides = AeroDeck.SLIDES || [];
+
+    slideIds.forEach(function (sid) {
+      var list = AeroDeck.LEGAL_TEXTS && AeroDeck.LEGAL_TEXTS[Number(sid)];
+      if (Array.isArray(list)) {
+        list.forEach(function (e) { entries.push(e); });
+      }
+      var sObj = slides.find(function (s) { return Number(s.id) === Number(sid); });
+      if (sObj && Array.isArray(sObj.citations)) {
+        sObj.citations.forEach(function (c) {
+          if (!seenUrls[c.url]) {
+            seenUrls[c.url] = true;
+            allLinks.push(c);
+          }
+        });
+      }
+    });
+
+    if (!entries.length) {
+      showToast('Câu hỏi này chưa có văn bản điều luật liên kết.', 'error');
+      return;
+    }
+
+    if (titleEl) {
+      titleEl.textContent = 'Câu ' + String(q.id || 1).padStart(2, '0') + ' · ' + (q.topic || 'Căn cứ pháp lý');
+    }
+
+    body.innerHTML = renderLegalArticlesHtml(entries);
+
+    if (linksEl) {
+      linksEl.innerHTML = allLinks.map(function (c) {
         var tagCls = c.type === 'VN' ? 'citation-tag--vn' : 'citation-tag--intl';
         var tagLbl = c.type === 'VN' ? 'VN' : 'QT';
         return (
@@ -1162,6 +1239,12 @@
     }
     var slides = AeroDeck.SLIDES || [];
     var currentSlide = slides[appState.currentIndex];
+    if (currentSlide && currentSlide.layout === 'slot-machine' && AeroDeck.SlotMachine) {
+      var st = AeroDeck.SlotMachine.getState();
+      var q = st && st.questions ? st.questions[st.currentQ] : null;
+      if (q) openLegalModalForQuiz(q);
+      return;
+    }
     if (currentSlide && AeroDeck.LEGAL_TEXTS && AeroDeck.LEGAL_TEXTS[currentSlide.id]) {
       openLegalModal(currentSlide.id);
     }
@@ -1330,6 +1413,7 @@
     toggleSlideDrawer: toggleSlideDrawer,
     openReferencesModal: openReferencesModal,
     openLegalModal: openLegalModal,
+    openLegalModalForQuiz: openLegalModalForQuiz,
     closeLegalModal: closeLegalModal,
     playAcousticPreset: playAcousticPreset,
     showToast: showToast,

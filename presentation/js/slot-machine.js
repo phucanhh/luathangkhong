@@ -388,6 +388,10 @@
       '<span class="slot-q-badge">CÂU ' + qNum + ' / ' + qTotal + '</span>' +
       '<span class="slot-q-topic">' + escapeHtml(q.topic) + '</span>' +
       '</div>' +
+      '<button class="btn-legal-detail btn-legal-detail--slot" id="slot-btn-legal" type="button" title="Xem đầy đủ điều luật liên quan (Phím L)">' +
+      '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m5 7-2 7h4l-2-7Z"/><path d="m19 7-2 7h4l-2-7Z"/><path d="M8 21h8"/></svg>' +
+      '<span>Xem điều luật đầy đủ (L)</span>' +
+      '</button>' +
       '</div>' +
       '<p class="slot-question-text">' + escapeHtml(q.question) + '</p>' +
       '</div>' +
@@ -454,10 +458,19 @@
     var revealBtn = root.querySelector('#slot-btn-reveal');
     var prevQBtn = root.querySelector('#slot-btn-prev-q');
     var nextQBtn = root.querySelector('#slot-btn-next-q');
+    var legalBtn = root.querySelector('#slot-btn-legal');
     var muteBtn = root.querySelector('#slot-btn-mute');
     var settingsBtn = root.querySelector('#slot-btn-settings');
 
     if (leverBtn) leverBtn.addEventListener('click', spin);
+    if (legalBtn) {
+      legalBtn.addEventListener('click', function () {
+        var q = state.questions[state.currentQ];
+        if (global.AeroDeck && global.AeroDeck.App && global.AeroDeck.App.openLegalModalForQuiz) {
+          global.AeroDeck.App.openLegalModalForQuiz(q);
+        }
+      });
+    }
     if (spinBtn) spinBtn.addEventListener('click', spin);
     if (refillBtn) {
       refillBtn.addEventListener('click', function () {
