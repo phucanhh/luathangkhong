@@ -321,7 +321,7 @@
           '<div class="zone-panel zone-header-bar toc-header-bar">' +
           '<h1 class="slide-title">' + escapeHtml(slide.title) + '</h1>' +
           '</div>' +
-          '<div class="toc-grid" role="navigation" aria-label="Nội dung chính 6 chuyên đề">' + tocHtml + '</div>' +
+          '<div class="toc-grid" role="navigation" aria-label="Nội dung chính 6 phần">' + tocHtml + '</div>' +
           '</div>'
         );
       }
