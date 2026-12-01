@@ -417,11 +417,13 @@
         })
         .join('');
 
+      var blkList = slide.blocks || [];
+      var blkCls = blkList.length === 1 ? 'stack-col' : 'grid-2';
       return (
         header +
         inlineStatHtml +
         '<table class="data-table"><thead>' + headHtml + '</thead><tbody>' + rowsHtml + '</tbody></table>' +
-        '<div class="grid-2">' + (slide.blocks || []).map(renderBlock).join('') + '</div>' +
+        '<div class="' + blkCls + '">' + blkList.map(renderBlock).join('') + '</div>' +
         renderCitation(slide, false)
       );
     }

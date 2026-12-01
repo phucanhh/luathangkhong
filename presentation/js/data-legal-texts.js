@@ -146,12 +146,13 @@
     12: [
       {
         badge: 'VN',
-        citationTitle: 'Thông tư số 01/2011/TT-BGTVT ngày 27/01/2011 của Bộ Giao thông vận tải (Bộ Quy chế An toàn hàng không dân dụng)',
-        articleTitle: 'Điều 4.033 (Phần 4, Chương B) & Phần 21 — Điều kiện cấp, công nhận, gia hạn Giấy chứng nhận tiếng ồn',
+        citationTitle: 'Thông tư số 52/2022/TT-BGTVT & Bộ Quy chế An toàn hàng không dân dụng (VARs – Phần 4 & Phần 21; Thông tư số 51/2026/TT-BXD ngày 30/06/2026 thay thế Thông tư 01/2011/TT-BGTVT từ 01/07/2026)',
+        articleTitle: 'Quy định pháp luật Việt Nam về tiêu chuẩn tiếng ồn tàu bay & Giấy chứng nhận tiếng ồn',
         clauses: [
-          '**Điều kiện cấp và công nhận:** **Cục Hàng không Việt Nam** cấp, công nhận hoặc gia hạn hiệu lực **Giấy chứng nhận tiếng ồn** cho tàu bay mang quốc tịch Việt Nam hoặc tàu bay nước ngoài khai thác theo Giấy chứng nhận người khai thác tàu bay (AOC) khi đáp ứng đủ hai điều kiện: **(1) Phù hợp với Giấy chứng nhận loại** đã được Cục Hàng không Việt Nam phê chuẩn/công nhận; **(2) Trong trạng thái bảo đảm khai thác an toàn**.',
-          '**Thời hạn và hiệu lực:** Giấy chứng nhận tiếng ồn được cấp, công nhận và gia hạn hiệu lực **đồng thời với Giấy chứng nhận đủ điều kiện bay** của tàu bay.',
-          '**Tàu bay siêu thanh (Phụ lục 16 Quyển I, Chương 12):** Kiểm soát tiếng ồn xung quanh sân bay và **phòng ngừa tác động của sóng nổ siêu thanh (Sonic Boom)** đối với mặt đất khi bay vượt tốc độ âm thanh.'
+          '**Tiêu chuẩn áp dụng (Điều 3 Thông tư 52/2022/TT-BGTVT):** Việt Nam **áp dụng trực tiếp các giới hạn tiếng ồn theo Phụ ước 16 (Annex 16 – Quyển I) Công ước Chicago** đối với tất cả tàu bay hoạt động tại Việt Nam.',
+          '**Thẩm quyền cấp phép:** **Cục Hàng không Việt Nam (CAAV)** thực hiện cấp hoặc công nhận hiệu lực **Giấy chứng nhận tiếng ồn** đối với tàu bay mang quốc tịch Việt Nam hoặc tàu bay khai thác theo Giấy chứng nhận người khai thác tàu bay (AOC) Việt Nam.',
+          '**Quy trình & Thời hạn hiệu lực:** Giấy chứng nhận tiếng ồn được cấp **đồng thời với Giấy chứng nhận đủ điều kiện bay**; có giá trị **không thời hạn nếu tàu bay không thay đổi cấu hình làm tăng độ ồn** (và luôn phải bảo đảm trạng thái khai thác an toàn).',
+          '**Trách nhiệm tại cảng hàng không:** Người khai thác cảng hàng không, sân bay phải **lập bản đồ tiếng ồn, tổ chức quan trắc định kỳ và triển khai giải pháp giảm thiểu tiếng ồn** cho khu vực lân cận.'
         ]
       }
     ],
@@ -179,7 +180,8 @@
         clauses: [
           '**Khoản 2 Điều 6:** Mức phạt tiền đối với **tổ chức** vi phạm hành chính trong lĩnh vực bảo vệ môi trường **bằng 02 lần mức phạt tiền đối với cá nhân** có cùng hành vi vi phạm.',
           '**Điều 22 (Vi phạm các quy định về tiếng ồn — khung cá nhân):** **Phạt cảnh cáo** nếu vượt dưới 02 dBA; **1–5 triệu đồng** (2 đến dưới 5 dBA); **5–20 triệu đồng** (5 đến dưới 10 dBA); **20–40 triệu đồng** (10 đến dưới 15 dBA); **40–60 triệu đồng** (15 đến dưới 20 dBA); tăng đến tối đa **140.000.000 – 160.000.000 đồng** nếu vượt từ **40 dBA trở lên** (tức **tổ chức bị phạt tối đa 280.000.000 – 320.000.000 đồng**).',
-          '**Biện pháp khắc phục hậu quả:** **Buộc thực hiện biện pháp giảm thiểu tiếng ồn** đạt quy chuẩn kỹ thuật và **buộc chi trả kinh phí trưng cầu giám định, đo đạc**. *(Phân biệt: đình chỉ hoạt động 6–12 tháng tại Điểm b Khoản 4 Điều 33 không phải hình thức phạt mặc định tại Điều 22)*.'
+          '**Hình thức xử phạt bổ sung (Khoản 11 Điều 22):** **Đình chỉ hoạt động gây ô nhiễm tiếng ồn từ 03 đến 06 tháng** (khi vượt quy chuẩn từ `10 dBA` đến dưới `30 dBA`, Khoản 4–7) hoặc **từ 06 đến 12 tháng** (khi vượt quy chuẩn từ `30 dBA` đến `40 dBA` trở lên, Khoản 8–10).',
+          '**Biện pháp khắc phục hậu quả (Khoản 12 Điều 22):** **Buộc thực hiện biện pháp giảm thiểu tiếng ồn** đạt quy chuẩn kỹ thuật trong thời hạn ấn định và **buộc chi trả kinh phí trưng cầu giám định, kiểm định, đo đạc và phân tích mẫu môi trường** theo định mức, đơn giá hiện hành.'
         ]
       },
       {

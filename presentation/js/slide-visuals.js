@@ -163,26 +163,27 @@
     },
 
     12: {
-      kicker: 'CHỨNG NHẬN KHAI THÁC · ĐIỀU 4.033',
-      title: 'Giấy Chứng nhận Tiếng ồn & Siêu thanh',
+      kicker: 'CHỨNG NHẬN KHAI THÁC · VARS PHẦN 4 & 21',
+      title: 'Quy định Pháp luật VN & Giấy Chứng nhận Ồn',
       svg:
-        '<svg viewBox="0 0 440 240" class="sv-svg" role="img" aria-label="Mẫu Giấy chứng nhận Tiếng ồn tàu bay và Sonic Boom">' +
+        '<svg viewBox="0 0 440 240" class="sv-svg" role="img" aria-label="Mẫu Giấy chứng nhận Tiếng ồn tàu bay theo VARs và Annex 16">' +
         '<rect x="28" y="18" width="236" height="202" rx="10" class="sv-box sv-amber"/>' +
         '<text x="146" y="44" text-anchor="middle" class="sv-t-main">NOISE CERTIFICATE</text>' +
-        '<text x="146" y="64" text-anchor="middle" class="sv-t-sub">Cục HKVN · Đ4.033 / Phần 21</text>' +
+        '<text x="146" y="64" text-anchor="middle" class="sv-t-sub">Cục HKVN (CAAV) · VARs Phần 4 &amp; 21</text>' +
         '<line x1="48" y1="78" x2="244" y2="78" class="sv-axis"/>' +
-        '<text x="48" y="102" text-anchor="middle" class="sv-t-sub" dx="82">• Đạt GCN loại được công nhận</text>' +
-        '<text x="48" y="124" text-anchor="middle" class="sv-t-sub" dx="84">• Trạng thái khai thác an toàn</text>' +
-        '<text x="48" y="146" text-anchor="middle" class="sv-t-sub" dx="84">• Gia hạn cùng GCN đủ ĐK bay</text>' +
+        '<text x="48" y="102" text-anchor="middle" class="sv-t-sub" dx="82">• Áp dụng chuẩn Annex 16 Quyển I</text>' +
+        '<text x="48" y="124" text-anchor="middle" class="sv-t-sub" dx="84">• Cấp cùng GCN đủ ĐK bay</text>' +
+        '<text x="48" y="146" text-anchor="middle" class="sv-t-sub" dx="84">• Không tăng ồn: giữ hiệu lực</text>' +
         '<rect x="52" y="166" width="188" height="36" rx="6" class="sv-box sv-green"/>' +
         '<text x="146" y="189" text-anchor="middle" class="sv-t-main">HỒ SƠ BẮT BUỘC KHI BAY</text>' +
-        '<rect x="280" y="34" width="142" height="170" rx="10" class="sv-box sv-red"/>' +
-        '<text x="351" y="66" text-anchor="middle" class="sv-t-main">Ch. 12 Siêu thanh</text>' +
-        '<path d="M312 126 L388 94 M312 126 L388 158" class="sv-flight"/>' +
-        '<circle cx="312" cy="126" r="5" class="sv-dot-red"/>' +
-        '<text x="351" y="182" text-anchor="middle" class="sv-t-sub">Kiểm soát Sonic Boom</text>' +
+        '<rect x="280" y="34" width="142" height="170" rx="10" class="sv-box sv-cyan"/>' +
+        '<text x="351" y="66" text-anchor="middle" class="sv-t-main">Cảng Hàng không</text>' +
+        '<text x="351" y="96" text-anchor="middle" class="sv-t-sub">• Lập bản đồ ồn</text>' +
+        '<text x="351" y="122" text-anchor="middle" class="sv-t-sub">• Quan trắc định kỳ</text>' +
+        '<text x="351" y="148" text-anchor="middle" class="sv-t-sub">• Giảm ồn lân cận</text>' +
+        '<text x="351" y="182" text-anchor="middle" class="sv-t-val">TT 52/2022</text>' +
         '</svg>',
-      caption: 'Thủ tục chứng nhận tạo chốt chặn pháp lý trước khi tàu bay vào khai thác tại Việt Nam.'
+      caption: 'Cục Hàng không Việt Nam (CAAV) cấp/công nhận Giấy chứng nhận tiếng ồn; Cảng lập bản đồ & quan trắc.'
     },
 
     13: {

@@ -448,23 +448,37 @@
       id: 10,
       presenterIndex: 1,
       badge: 'MỤC 3 · TIÊU CHUẨN TIẾNG ỒN TÀU BAY',
-      layout: 'big-stat',
+      layout: 'two-col',
       title: '3.1. Kiểm soát Tại nguồn (Annex 16: Ch. 2 → 14)',
       subtitle: null,
-      heroStat: [
-        { value: '−17', unit: 'EPNdB', label: 'Chapter 14 giảm tích lũy 3 điểm đo so với Chapter 3', accent: 'cyan' }
-      ],
+      heroStat: null,
       blocks: [
         {
+          label: 'ĐƠN VỊ ĐO CHUẨN',
+          heading: 'EPNdB (Effective Perceived Noise dB)',
+          text: 'Đơn vị đo mức tiếng ồn cảm nhận hiệu dụng, dùng chuyên biệt để đánh giá và chứng nhận tiếng ồn máy bay theo tiêu chuẩn **ICAO**.',
+          icon: 'sound',
+          accent: 'cyan'
+        },
+        {
+          label: 'CHỈ SỐ KHỐI LƯỢNG',
+          heading: 'MTOM (Maximum Take-Off Mass)',
+          text: 'Khối lượng cất cánh tối đa mà máy bay được phép có khi bắt đầu cất cánh theo giới hạn chứng nhận an toàn & môi trường.',
+          icon: 'plane',
+          accent: 'amber'
+        },
+        {
+          label: 'PHƯƠNG THỨC ĐO 3 ĐIỂM',
           heading: 'Ngưỡng phụ thuộc MTOM & số động cơ',
           text: 'Giới hạn **EPNdB** cộng gộp tại 3 điểm (*Lateral, Flyover, Approach*) theo **MTOM**, thay vì một mức dBA cứng.',
           icon: 'scale',
           accent: 'amber'
         },
         {
+          label: 'LỘ TRÌNH SIẾT CHUẨN',
           heading: 'Lộ trình Chapter 2 → 3 → 4 → 14',
-          text: '**Ch. 4** (2006) giảm ≥ 10\u00A0EPNdB so với Ch.3; **Ch. 14** (2017/2020) giảm thêm ≥ 7\u00A0EPNdB (tổng ≥ 17\u00A0EPNdB).',
-          icon: 'sound',
+          text: '**Ch. 4** (2006) giảm ≥ 10\u00A0EPNdB so với Ch.3; **Ch. 14** (2017/2020) giảm thêm ≥ 7\u00A0EPNdB (tổng ≥ **17\u00A0EPNdB**).',
+          icon: 'shield',
           accent: 'green'
         }
       ],
@@ -475,7 +489,8 @@
       ],
       cameraLabel: '3. Tiêu chuẩn Tiếng ồn Từng Loại Máy bay',
       speakerNotes: [
-        '- **Giải thích cho sinh viên:** Đây là hàng rào kỹ thuật–pháp lý ngay từ khâu thiết kế. Bấm **Acoustic Simulator** góc phải dưới để nghe khác biệt giữa Chapter 14 và động cơ phản lực cũ khi cất cánh.'
+        '- **Giải thích khái niệm mới trên slide:** Làm rõ **EPNdB** (cảm nhận hiệu dụng theo cường độ, tần số và thời lượng) và **MTOM** (khối lượng cất cánh tối đa).',
+        '- **Acoustic Simulator:** Bấm nghe khác biệt giữa Chapter 14 và động cơ phản lực cũ khi cất cánh.'
       ].join('\n'),
       transitionCue: null
     },
@@ -489,14 +504,14 @@
       heroStat: null,
       blocks: [
         {
-          heading: 'Ranh giới MTOM 8.618\u00A0kg (19.000\u00A0lb)',
-          text: 'Cánh quạt `> 8.618\u00A0kg` đo **EPNdB** như phản lực; máy bay nhẹ `≤ 8.618\u00A0kg` đo bằng **dB(A) LAmax**.',
-          icon: 'book',
+          heading: 'dB(A) LAmax (Cánh quạt ≤ 8.618\u00A0kg)',
+          text: 'Mức âm thanh lớn nhất có áp dụng trọng số A (**A-weighted Maximum Sound Level**) được ghi nhận trong quá trình đo.',
+          icon: 'sound',
           accent: 'cyan'
         },
         {
-          heading: 'Trực thăng (Chapter 8 & Chapter 11)',
-          text: 'Kiểm soát tiếng đập cánh quay theo mốc `3.175\u00A0kg`: dùng **EPNdB** (Ch.8) hoặc **SEL dB(A)** (Ch.11).',
+          heading: 'SEL dB(A) (Trực thăng ≤ 3.175\u00A0kg)',
+          text: 'Mức phơi nhiễm âm thanh (**Sound Exposure Level**), đánh giá tổng năng lượng tiếng ồn của một sự kiện âm thanh có trọng số A.',
           icon: 'plane',
           accent: 'amber'
         }
@@ -510,13 +525,13 @@
           ['Trực thăng (> / ≤ 3.175 kg)', 'Ch. 8 & Ch. 11', 'EPNdB (Ch.8) / SEL dBA (Ch.11)']
         ]
       },
-      citation: 'ICAO Annex 16 Vol I (Part II) · Điều 3 TT 52/2022 · Phần 21 QCATHK',
+      citation: 'ICAO Annex 16 Vol I (Part II) · Điều 3 TT 52/2022 · Phần 21 VARs',
       citations: [
         { text: 'ICAO Annex 16 Vol I', type: 'INTL', url: 'https://www.icao.int/' }
       ],
       cameraLabel: '3. Tiêu chuẩn Tiếng ồn Từng Loại Máy bay',
       speakerNotes: [
-        '- **Lưu ý kỹ thuật đủ dùng cho Luật:** Phân ngưỡng khối lượng `8.618 kg` và `3.175 kg` nhằm áp dụng phương pháp đo đơn giản hay phức hợp tương xứng với mức độ tác động tiếng ồn.'
+        '- **Lưu ý kỹ thuật:** Phân ngưỡng khối lượng `8.618 kg` và `3.175 kg` nhằm áp dụng phương pháp đo phù hợp; làm rõ 2 đơn vị **dB(A) LAmax** và **SEL dB(A)**.'
       ].join('\n'),
       transitionCue: null
     },
@@ -525,40 +540,39 @@
       presenterIndex: 1,
       badge: 'MỤC 3 · TIÊU CHUẨN TIẾNG ỒN TÀU BAY',
       layout: 'two-col',
-      title: '3.3. Tàu bay Siêu thanh & Giấy Chứng nhận Tiếng ồn',
+      title: '3.3. Quy định pháp luật Việt Nam về tiêu chuẩn tàu bay',
       subtitle: null,
       heroStat: null,
       blocks: [
         {
-          label: 'Đ3 TT 52/2022 & Đ4.033 TT 01/2011',
-          heading: 'Giấy chứng nhận tiếng ồn VN',
+          label: 'CĂN CỨ & TIÊU CHUẨN ÁP DỤNG',
+          heading: 'Cơ sở pháp lý & Phụ ước 16',
           items: [
-            '**Cục HKVN** cấp/công nhận đồng thời với **GCN đủ điều kiện bay**.',
-            'Điều kiện: đạt **GCN loại** (Annex 16) và trạng thái khai thác an toàn.',
-            'Thiếu hoặc vượt ngưỡng bị phạt theo **Điều 14 NĐ 162/2018**.'
+            '**Cơ sở pháp lý:** Luật HKDDVN `130/2025`, **TT 52/2022/TT-BGTVT** & **VARs** (Phần 4 & Phần 21; TT `51/2026/TT-BXD`).',
+            '**Tiêu chuẩn áp dụng:** Việt Nam áp dụng trực tiếp giới hạn **Annex 16 – Quyển I** cho mọi tàu bay khai thác tại Việt Nam.'
           ],
           icon: 'book',
           accent: 'cyan'
         },
         {
-          label: 'CHƯƠNG 12 ANNEX 16 VOL I',
-          heading: 'Tàu bay Siêu thanh & Sonic Boom',
+          label: 'CẤP PHÉP & TRÁCH NHIỆM CẢNG HK',
+          heading: 'Giấy chứng nhận & Quan trắc cảng',
           items: [
-            'Điều chỉnh riêng tiếng ồn cất/hạ cánh của tàu bay siêu thanh.',
-            'Kiểm soát **sóng nổ siêu thanh (*sonic boom*)**, hạn chế bay siêu âm trên đất liền.'
+            '**Thẩm quyền:** **Cục HKVN (CAAV)** cấp hoặc công nhận hiệu lực đồng thời với GCN đủ điều kiện bay.',
+            '**Hiệu lực & Cảng HK:** Vô thời hạn nếu không đổi cấu hình tăng ồn; Cảng lập bản đồ & giảm ồn lân cận.'
           ],
-          icon: 'plane',
+          icon: 'shield',
           accent: 'amber'
         }
       ],
       table: null,
-      citation: 'Đ3 TT 52/2022 · Đ4.033 TT 01/2011/TT-BGTVT · Phần 21 QCATHK · Annex 16 Ch.12',
+      citation: 'Luật HKDDVN 130/2025 · TT 52/2022 · VARs Phần 4 & 21 (TT 51/2026/TT-BXD)',
       citations: [
-        { text: 'TT 01/2011/TT-BGTVT (Đ4.033)', type: 'VN', url: 'https://vanban.chinhphu.vn/' }
+        { text: 'TT 52/2022 & VARs (TT 51/2026)', type: 'VN', url: 'https://vanban.chinhphu.vn/' }
       ],
       cameraLabel: '3. Tiêu chuẩn Tiếng ồn Từng Loại Máy bay',
       speakerNotes: [
-        '- **Ý nghĩa GCN tiếng ồn:** Là "hộ chiếu môi trường" bắt buộc mang theo tàu bay khi khai thác thương mại tại Việt Nam, tách biệt với Giấy chứng nhận đủ điều kiện bay (*CofA*).'
+        '- **Nội dung bổ sung:** Việt Nam áp dụng trực tiếp chuẩn Annex 16 Quyển I; Cục HKVN (CAAV) cấp/công nhận GCN tiếng ồn cùng GCN đủ điều kiện bay; lưu ý TT 51/2026/TT-BXD thay thế TT 01/2011 từ 01/07/2026.'
       ].join('\n'),
       transitionCue: null
     },
@@ -568,41 +582,37 @@
       id: 13,
       presenterIndex: 1,
       badge: 'MỤC 4 · TRÁCH NHIỆM PHÁP LÝ & XỬ PHẠT',
-      layout: 'two-col',
+      layout: 'stat-table',
       title: '4.1. Xử phạt Chuyên ngành Hàng không (NĐ 162/2018)',
-      subtitle: null,
+      subtitle: 'Căn cứ: Khoản 1 Điều 3, Điều 14 & Điều 15 Nghị định 162/2018/NĐ-CP (cập nhật NĐ 17/2026).',
       heroStat: null,
       blocks: [
         {
-          label: 'ĐIỀU 14 · NGOẠI LỆ K1 Đ3 (CÁ NHÂN → ×2)',
-          heading: 'Người khai thác tàu bay',
+          label: 'KHẮC PHỤC HẬU QUẢ & NĐ 17/2026',
+          heading: 'Biện pháp khắc phục hậu quả liên quan',
           items: [
-            '**Điểm b K1 Đ14** (vượt GCN ồn): `10–20\u00A0tr` cá nhân → **Tổ chức `20–40\u00A0tr`**.',
-            '**Điểm a K2 Đ14** (thiếu GCN ồn): `20–40\u00A0tr` cá nhân → **Tổ chức `40–80\u00A0tr`**.'
-          ],
-          icon: 'plane',
-          accent: 'amber'
-        },
-        {
-          label: 'ĐIỀU 15 · MỨC TỔ CHỨC K1 Đ3',
-          heading: 'Người khai thác cảng HK',
-          items: [
-            '**K6 Đ15** (thiếu bản đồ/giải pháp ồn): **Tổ chức `40–60\u00A0tr`**.',
-            '**K7 Đ15** (thiếu hạ tầng BVMT): **Tổ chức `80–100\u00A0tr`**.',
-            '**NĐ 17/2026** (01/03/2026) bổ sung thẩm quyền, giữ khung tiền.'
+            'Buộc thực hiện biện pháp **giảm thiểu tiếng ồn** đạt quy chuẩn / giới hạn cho phép.',
+            'Buộc chi trả **kinh phí trưng cầu giám định, đo đạc** khi có vi phạm; **NĐ 17/2026** bổ sung thẩm quyền, giữ khung tiền.'
           ],
           icon: 'shield',
           accent: 'cyan'
         }
       ],
-      table: null,
-      citation: 'NĐ 162/2018/NĐ-CP (K1 Đ3, Đ14, Đ15) · NĐ 123/2021 · NĐ 17/2026 (02/VBHN-BXD)',
+      table: {
+        headers: ['Hành vi vi phạm (NĐ 162/2018)', 'Cá nhân', 'Tổ chức'],
+        rows: [
+          ['Vượt giới hạn GCN tiếng ồn (Đ14.1b)', '10–20 triệu', '20–40 triệu'],
+          ['Không có GCN tiếng ồn hợp lệ (Đ14.2a)', '20–40 triệu', '40–80 triệu'],
+          ['Cảng HK thiếu bản đồ & giải pháp ồn (Đ15.6)', 'Không áp dụng', '40–60 triệu']
+        ]
+      },
+      citation: 'NĐ 162/2018/NĐ-CP (K1 Đ3, Đ14, Đ15) · NĐ 17/2026 (02/VBHN-BXD)',
       citations: [
         { text: 'NĐ 162/2018 & NĐ 17/2026', type: 'VN', url: 'https://vanban.chinhphu.vn/' }
       ],
       cameraLabel: '4. Mức Xử phạt Vi phạm Tiếng ồn HK',
       speakerNotes: [
-        '- **Điểm nhấn chính xác nhất Mục 4:** Tại K1 Đ3 NĐ 162/2018, mức Chương II là mức Tổ chức **TRỪ** điểm b K1 Đ14 & điểm a K2 Đ14 (nên Đ14 phải ×2 cho tổ chức thành 20–40 tr và 40–80 tr), còn K6 & K7 Đ15 là mức Tổ chức sẵn.'
+        '- **Điểm nhấn bảng phạt:** Giải thích rõ cột Cá nhân vs Tổ chức theo K1 Đ3 NĐ 162/2018 (Đ14 là ngoại lệ mức cá nhân nên tổ chức ×2; Đ15 áp dụng sẵn mức tổ chức) kèm biện pháp buộc giảm ồn và chi trả phí đo đạc.'
       ].join('\n'),
       transitionCue: null
     },
@@ -611,39 +621,39 @@
       presenterIndex: 1,
       badge: 'MỤC 4 · TRÁCH NHIỆM PHÁP LÝ & XỬ PHẠT',
       layout: 'two-col',
-      title: '4.2. Xử phạt Môi trường (Đ22 NĐ 45/2022) & Phân ranh',
+      title: '4.2. Xử phạt Tiếng ồn Môi trường (Đ22 NĐ 45/2022)',
       subtitle: null,
       heroStat: null,
       blocks: [
         {
-          label: 'Đ22 & K2 Đ6 NĐ 45/2022/NĐ-CP',
-          heading: 'Vượt QCVN (Tổ chức ×2)',
+          label: 'K2 Đ6 & Đ22 NĐ 45/2022/NĐ-CP',
+          heading: 'Mức xử phạt chính (đối với cá nhân)',
           items: [
-            '**10 khung:** Cảnh cáo (`<2\u00A0dBA`) đến **140–160\u00A0tr** (`≥40\u00A0dBA`) cá nhân; **Tổ chức tới `320\u00A0tr`**.',
-            'Đình chỉ **3–6\u00A0tháng** (`10–<30\u00A0dBA`), **6–12\u00A0tháng** (`≥30\u00A0dBA`) + trả phí đo đạc.'
+            '`< 02\u00A0dBA`: Cảnh cáo · `2–<5\u00A0dBA`: **1–5\u00A0tr** · `5–<10\u00A0dBA`: **5–20\u00A0tr** · `10–<15\u00A0dBA`: **20–40\u00A0tr**.',
+            '`≥ 40\u00A0dBA`: Cá nhân **140–160\u00A0tr** (**Tổ chức `280–320\u00A0tr`** theo K2 Đ6).'
           ],
           icon: 'court',
           accent: 'red'
         },
         {
-          label: 'NGUYÊN TẮC KHÔNG PHẠT TRÙNG',
-          heading: 'NĐ 162/2018 vs NĐ 45/2022',
+          label: 'K11–12 Đ22 & PHÂN RANH XLVPHC',
+          heading: 'Phạt bổ sung, Khắc phục & Phân ranh',
           items: [
-            '**Điểm d K1 Đ3 Luật XLVPHC:** Một hành vi **chỉ bị xử phạt 1 lần**.',
-            '**NĐ 162** phạt *thiếu GCN / bản đồ HK*; **NĐ 45** phạt *nguồn mặt đất vượt QCVN*.'
+            '**Đình chỉ có thời hạn** (`3–6\u00A0tháng` từ 10–<30 dBA; `6–12\u00A0tháng` từ ≥30 dBA); buộc giảm ồn & trả phí đo đạc.',
+            '**Điểm d K1 Đ3 Luật XLVPHC:** Không phạt trùng giữa NĐ 162 (hàng không) và NĐ 45 (mặt đất vượt QCVN).'
           ],
           icon: 'scale',
           accent: 'amber'
         }
       ],
       table: null,
-      citation: 'Đ22 & K2 Đ6 NĐ 45/2022/NĐ-CP · Điểm d K1 Đ3 Luật Xử lý VPHC',
+      citation: 'Đ22 (K1–K12) & K2 Đ6 NĐ 45/2022/NĐ-CP · Điểm d K1 Đ3 Luật Xử lý VPHC',
       citations: [
         { text: 'NĐ 45/2022/NĐ-CP (Đ6, Đ22)', type: 'VN', url: 'https://vanban.chinhphu.vn/' }
       ],
       cameraLabel: '4. Mức Xử phạt Vi phạm Tiếng ồn HK',
       speakerNotes: [
-        '- **Giải thích phân ranh:** Không phạt trùng 2 nghị định cho cùng 1 hành vi; chỉ xử phạt độc lập khi chủ thể thực hiện 2 hành vi vi phạm khác nhau.'
+        '- **Làm rõ Khoản 11 & 12 Điều 22 NĐ 45/2022:** Đình chỉ hoạt động 03–06 tháng (vượt 10 đến dưới 30 dBA) hoặc 06–12 tháng (vượt từ 30 dBA trở lên), kèm buộc giảm ồn và chi trả phí đo đạc; tuyệt đối không phạt trùng hai nghị định cho cùng một hành vi.'
       ].join('\n'),
       transitionCue: null
     },
